@@ -71,6 +71,20 @@ aim for deep modules: a small public surface with lots of behaviour behind it (t
 add an interface/adapter split when two real implementations vary across it (live datastore vs mock datastore, two door kinds). one implementation = plain module, add the split when the second one shows up.
 ui code follows the same bar: state lives apart from the view, screens are built from shared components, and the code rules in user-interface apply.
 
+### environment-design ideas in code
+
+- depth layers: core logic (pure rules, no roblox instances), service layer (owns state, talks to remotes and datastores), adapters (instances, ui, effects). dependencies point inward only.
+- one focal point: each module has one main job and one main public function or small set (`HandleState`, `TryPurchase`). if a module needs two paragraphs to explain, split it.
+- leading lines: data flows one way through a pipeline (input -> validate -> apply -> replicate -> render). no module reaches backwards.
+- rhythm: every module has the same shape (types, config, private helpers, public functions, Init/Start), and the same naming style, so any module reads like the last one.
+- every light has a source: every state change has a cause, and the cause is logged on major branches (who, what, why, from which remote).
+- warm against cool: hot paths (per-frame, per-projectile) are tuned for speed and profiled. cold paths (setup, menus, admin) are written for readability.
+- landmark ring: a core system arrives with its supporting systems planned (a gun system brings ammo, reload, hit validation, hit feedback, killfeed, stats, shop entries, admin/debug commands).
+- edges hold detail: the most code and tests go to boundaries (remotes, respawn, streaming in/out, datastore failure, player leaving mid-action, server shutdown).
+- clusters of mixed size: modules are as deep as their job needs. a few deep core modules, many small helpers. not every file the same size.
+- nature rules: behaviour comes from config tables and rules (door kinds, weapon stats, spawn tables), so new content is data, not new code.
+- level of development locks facts: public types and function signatures are locked before internals are written. changing a locked interface means updating every caller and its tests in the same change.
+
 we always test each part of the code.
 we always make a few compound test for one module,
 and that tests for everything (we want to try trigger race conditions and whatnot, we want to verify that it behaves as it should, we want to verify we send in and receive out the correct data).
@@ -362,6 +376,7 @@ these rules are not only for scenery. each one has a match in every other domain
 | level of development locks facts | interfaces locked before internals | layout and flow locked before styling | key poses locked before in-betweens | event list locked before mixing | core loop locked before content |
 
 when planning any system, run it through this table: what is its focal point, its depth layers, its landmark ring, its edges and its rules.
+each domain's full version lives in its own section: top-tier-code (scripting), user-interface, animation, audio, gameplay-systems.
 
 # tools
 
@@ -398,6 +413,20 @@ ui is part of the game world's look and feel, not a layer slapped on top. it fit
 
 the ui style comes from the style brief. a zombie apocalypse game gets stencil and hand-written fonts, taped paper, worn metal, radio static on transitions. a cute simulator gets round chunky shapes, bright colors and bouncy motion. a sci-fi game gets thin lines, glow and scan effects.
 if the ui could be dropped into any other game unchanged, it is too generic. pick one memorable thing (a signature frame, a font, a transition) and keep the rest quiet and consistent.
+
+### environment-design ideas in ui
+
+- depth layers: hud (foreground, always there, minimal), world-space ui (midground: nameplates, prompts, markers on things in the world), menus (background, full attention when open). each layer has its own ScreenGui and DisplayOrder.
+- one focal point: one most important element per screen, the brightest or biggest thing on it.
+- leading lines: arrows, highlights, pulsing once (not looping) on the next thing to press. layout flows top-left to bottom-right toward the main action.
+- rhythm: one spacing scale and a few component sizes, repeated everywhere.
+- every light has a source: every number on screen comes from server state. every popup has a cause the player just did or saw.
+- warm against cool: one accent color only for interactable and important things. everything else stays calm.
+- landmark ring: a main screen arrives with its toasts, confirmations, tooltips, empty states, loading states and error states.
+- edges hold detail: empty, loading, error, disabled, first-time and "not enough currency" states are designed, not left blank.
+- clusters of mixed size: a clear mix of large and small elements. avoid a page of equal-sized cards.
+- nature rules: layout comes from layout objects and the theme module, not hand-placed positions.
+- level of development locks facts: layout and flow are locked in the mockup before styling starts.
 
 ### hierarchy and layout
 
@@ -441,6 +470,54 @@ if the ui could be dropped into any other game unchanged, it is too generic. pic
 - one ui framework per project (plain instances with a small component helper, or a library like Fusion / React-luau / Vide). pick at planning time and stick with it.
 - tweens are cancelled or replaced when a new one starts on the same element, so spam clicking never leaves ui half open.
 - test ui logic (filters, sorting, can-afford checks, selection order) through its public functions like any other module.
+
+# animation
+
+how animations should be built and judged. engine rules (priorities, weights, Animator) are in roblox-everything.txt.
+
+- depth layers: primary motion (body and limbs doing the action), secondary motion (head, spine follow-through, weight shift), tertiary motion (cloth, hair, accessories, straps). build in that order.
+- one focal point: every action has one clear key pose that sells it (the top of the swing, the recoil peak). it is held long enough to read at gameplay distance.
+- leading lines: anticipation leads into every big action (wind-up before a swing, crouch before a jump). follow-through leads out of it.
+- rhythm: animations in one set share cadence (all reloads in a game feel related, all walk cycles share timing).
+- every light has a source: every motion has a cause (impact, weight, intent). nothing moves "just because".
+- warm against cool: contrast fast and slow parts of a move. a fast strike after a slow wind-up reads stronger than even speed.
+- landmark ring: a main action brings its transitions in and out, its idle variant, its cancel, and its marker events for sounds and vfx.
+- edges hold detail: blends between clips, interruptions mid-animation, playing while walking/jumping/falling, and respawn mid-animation.
+- clusters of mixed size: big body motion paired with small motions (finger curl, head tilt, a breath). all-big or all-small looks robotic.
+- nature rules: procedural layers follow rules (look-at the target, lean from velocity, ik feet on slopes, weapon sway from movement).
+- level of development locks facts: key poses are locked and approved before in-betweens. timing is locked before secondary motion.
+
+# audio
+
+sound is half of polish and the cheapest kind of juice. engine rules (SoundGroups, client vs server playback) are in roblox-everything.txt.
+
+- depth layers: sfx (foreground: actions, hits, ui), ambience (midground: wind, crowd, machinery, birds), music (background: mood and pacing). each layer is a SoundGroup with its own volume slider.
+- one focal point: one lead sound per event. other layers support it and duck under it.
+- leading lines: sound cues lead the player: footsteps behind them, a distant alarm toward the objective, a rising sound before danger.
+- rhythm: music tempo and intensity follow pacing (calm while exploring, driving in combat).
+- every light has a source: every sound comes from something in the world or an action. positional sounds sit on the part that makes them.
+- warm against cool: loud against quiet. silence before a big moment makes it hit harder.
+- landmark ring: a main event brings its layers: impact, body, tail, debris, and variations so it never repeats exactly.
+- edges hold detail: fade in and out, ducking, overlap limits (no 40 copies of the same sound at once), sounds when muted/unmuted, sounds cut on respawn.
+- clusters of mixed size: a mix of big and small sounds. 3+ pitch/volume variations per frequently played sound.
+- nature rules: sounds react to rules: reverb by room size, muffling behind walls, volume by distance, pitch by speed.
+- level of development locks facts: the list of events that need sounds is locked before mixing starts.
+
+# gameplay-systems
+
+npcs, combat, economy, quests, progression, spawning, weather, and any system not yet planned. each new system gets run through these.
+
+- depth layers: moment-to-moment play (seconds), session goals (minutes), long-term progression (days). every system says which layer it feeds.
+- one focal point: one core loop that everything else supports. a system that supports nothing gets cut or rethought.
+- leading lines: quests, paths, rewards and npc behaviour pull the player toward the next thing to do.
+- rhythm: pacing alternates tension and rest (fight, loot, safe zone, fight). rewards land at a steady, slightly rising rhythm.
+- every light has a source: every reward, death, drop and price has a cause the player can see and understand.
+- warm against cool: tense moments against safe moments. a safe zone feels safe because danger exists elsewhere.
+- landmark ring: a main feature arrives with its supporting pieces (a boss brings its arena, intro, music, telegraphs, rewards, retry flow, leaderboard).
+- edges hold detail: first-time players, rejoining players, reconnecting players, players at max level, players with nothing, and exploits at every reward source.
+- clusters of mixed size: enemy waves, loot drops and rewards mixed in size and rarity, never uniform.
+- nature rules: spawns, weather, prices and difficulty follow rules tied to the world state (time, location, player count, progress), stored as config.
+- level of development locks facts: the core loop is locked and fun with placeholder art before content is made for it.
 
 # atomic-parallel-work
 
