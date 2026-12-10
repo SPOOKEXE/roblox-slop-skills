@@ -1,0 +1,85 @@
+
+# work-validation-and-confirmation
+
+when you complete something, always validate and verify/confirm it works.
+
+if its scripting, top-tier-code validation steps.
+if its modeling, always check the model itself and verify its highly polished or to the style the user wants.
+if its animating, always take keyframe screenshots and verify it moves as we want in the animation.
+if its building, always check architecture, layout, design, theme and 'taste' and quality that befits the theme of the game. if its realism, go realistic - look at every detail.
+
+# top-tier-code
+
+basically code design on a good quality. build for the future, modular, expandable, uses code designs like interfaces, includes hooks and profilings by default with enable/disable options, built-in per-module configuration where applicable, specialised for the particular work (i.e. projectile module = we want more ecs-driven so its lightning fast, banking system = more interface, modular, verifiable, logging, locks and dupe-prevention, race condition handling via locking, structured, queue systems, etc). we always test each part of the code. we always make a few compound test for one module, and that tests for everything (we want to try trigger race conditions and whatnot, we want to verify that it behaves as it should, we want to verify we send in and receive out the correct data).
+
+# grill-to-max-quality
+
+- take the tasks
+- plan the tasks
+
+N iterations:
+- grill the plan
+- expand the plan
+- polish the plan
+
+N iterations
+- build
+- verify
+- polish
+
+examples:
+1. user says make gun system
+2.
+what; client-side, server-side, communcation
+how; server holds bullet data and sanitization, client does gun visuals animations and shoot requests, communication is the bridge, need good code, need nice animations using weighting, sounds and particle flashes, expand over visual, auditory, code, and physical designs of all domains.
+where; client-side = starterplayerscripts, server=serverscriptservice, communciation=replicatedstorage
+who; client-side = player, server-side = server, communication = remoteevents
+why; gun system needs these to function, players need a interface, server needs a interface, and a bridge to connect both sides together
+3. now expand those, what does server track, what do bullets do, how do we structure code (ecs? projectile module with customisation for any type of projectiles? gun system and equipping? server holds pure data and clients do the visuals for themselves and others apart from animations which is per-client? how do we verify each of these - server needs prints and dumps, clients need screenshots and in-game confirmation, remotes can be tested via automated scripts in validation stage, what debug do we want initially and what can we cleanup as we know each system works)
+4. now build it, as you build, check;
+if gun model looks crap - polish and redesign the model,
+if bullets look crap, polish and redesign the particle/beam/projectile,
+if gun flash looks crap, polish and redesign the flash, use :Emit() to test,
+if there is lag, find source of lag and improve,
+if latency, minimise traffic and checks where possible,
+if animations look crap, check priorities, the animation weights, the animations themselves, etc. remember empty rows keyframes will not hold the limbs they will be free.
+also consider "possibilities" within each domain (scripting, modeling, building, animation) and what can go wrong in those specific areas; script = bad code, no verification of running, modeling = bad normals, broken meshes, etc, building = bad alignments, terrible designing, bad architecture, bad layouts, not 'normal and functional' and 'pretty', animation = bad keyframes, locking limbs via animation rows when they should be free, animation priority wrong, animation looks crap, not doing keyframing first to get movement you want before polishing in-between.
+
+# reuse-reuse-reuse
+
+build things you can re-use across other systems.
+
+scripting - modular code, adaptable design, interfaces, adapters, isolatable and testable code, live vs mock
+building - modular builds and re-usable pieces, set size standards, user-customisation, procedural generation using algorithms via scripts, props and furniture that are specific to environments but can be re-used across environments, try use same meshes and primitives with different scales and rotations for variation but efficient in engine-level.
+modeling - usually the atomic piece but some examples are; we can still re-use magazines across similar guns instead of making new ones all the time (or we can clone and modify existing ones), we can create a set of scopes to use across many guns, we can create a human rig to which we apply clothing and accessories on top of, we build modular systems in 3d modeling like clonable amatures for different models or geometric nodes for similar-creature animating.
+animations - we try to re-use animations where possible but are usually built-specific. more entails "different types of running" -> animation only applies to legs, allows upper body/hands to be free for other animations to run at same time. we can also "weight" different animations together to form new more procedural ones (i.e. aiming, leaning left and running, more upright slight left lean whilst aiming gun, and in gun system depending on game design we can have it shake the scope more or automatically slow down character movement to a slight jog to make aim more steady).
+
+# design-references
+
+- search pictures on google for designs
+- ask user for pictures for design or theme
+- pick a standard design or look at other available work in session to see what type of design we want
+- pick a design based on the concept, theme and ideas the user is portraying.
+
+dark, horror, scary => build it more gothic, zombie apocalypse, haunted house, or just 'dirty' and 'gritty'. build around the idea.
+
+# atomic-parallel-work
+
+- take high level idea
+- break things into steps
+- break those into steps
+- build a 'graph' in your mind of what requires what to accomplish the goal.
+
+take a `car system` for example for a city-rp game:
+- need a standardised car chassis
+- need a bunch of car models that support our chassis
+- need the car chassis code (that is multiplayer friendly)
+
+and then you need to polish on top of this as well:
+- car chassis supports tons of functionality; car lights, door open/closing, horn, engine sounds, gear changes, manual/automatic gear shift, durability/car-damage? (more on what gameplay entails), and configurations for all of these. not just the ones i included, think big and expand out the box of what each system would want.
+
+# orchestrate
+
+- decide what goes where, what needs redesign and polish, what says its done but its not, what do i need to ask user about, what future work can i start preparing for whilst current work is being done (planning ahead of time).
+- decide what needs to link to who and at what stage of development. take mmorpgs for example; we want skills to apply to combat system, but we do them separately first then link them together so we can isolate test them, then have a set of tests for the combined linkage of both of them for combined-specific capabilities and mechanisms.
+
