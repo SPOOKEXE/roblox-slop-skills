@@ -16,3 +16,9 @@
 - uniform enemy waves and drops with no variety
 - content built before the core loop is fun
 - no path for rejoining or reconnecting players
+- a damage path that skips the shared hit resolver, so dodge, guard and poise do nothing against it
+- server hitboxes built from a lagging copy of a client-moved character
+- npc physics left owned by a nearby client, which overwrites server impulses
+- client and server timing windows on separate clocks with no authoritative resync
+- telegraphs drawn from different geometry than the hit test
+- no attack limit, so a crowd attacks at once

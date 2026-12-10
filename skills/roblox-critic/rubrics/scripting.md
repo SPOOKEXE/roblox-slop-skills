@@ -20,3 +20,12 @@
 - client code that assumes streamed instances exist
 - raw datastore calls with no session locking, or SetAsync for read-modify-write
 - tests that poke internals or recompute expected values the way the code does
+- no replay protection on commands, and one warning per bad payload instead of per window
+- per-player tables keyed by name and never cleared on leave
+- replication that re-encodes every data table each second to find changes, or a full resync on every respawn
+- wait loops that warn every few frames after a timeout, or `tick()` for timing
+- systems requiring each other directly instead of receiving siblings in Init
+- files so long (thousands of lines) that no one can read them in one sitting
+- comments or docs that disagree with the code (a "one hour" constant of 360 seconds, a doc calling shipped work "next")
+- a toolchain file that pins only some of the tools the docs require
+- test datastore names or mock switches hard-coded into production code

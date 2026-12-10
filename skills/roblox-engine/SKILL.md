@@ -107,6 +107,13 @@ pick one per job and stick with it.
 - send small data. ids and enums over full tables, deltas over full state.
 - state that every client needs, especially on instances, goes in attributes or replicated values, not remotes.
 
+### commands and replies
+
+- for systems with many actions, send a numeric action plus a payload with a CommandId that only goes up per session. anything at or below the last id is a replay.
+- every request gets a correlated reply, including refusals and no-op writes, so the client can confirm or roll back.
+- count malformed payloads per window and warn once per window, never once per payload. a log flood is its own lag spike.
+- when client and server disagree on timing (combo windows, cancels), the server recomputes from its own record, replies with the authoritative value, and the client resyncs.
+
 ### attributes
 
 - Instance:SetAttribute / GetAttribute / GetAttributeChangedSignal. attributes replicate server -> client and stream in with their instance.
@@ -126,6 +133,18 @@ pick one per job and stick with it.
 - Model.ModelStreamingMode: Atomic (streams in whole), Persistent (always present for everyone), PersistentPerPlayer (present for chosen players).
 - Player:RequestStreamAroundAsync before teleporting a player far away.
 - the server always has everything. streaming never changes server code.
+
+### client-claimed hits
+
+- for melee, the client sweeps what it sees and sends the victims it hit. the server re-checks each one against its own positions, timing window and facing, with a slack of `math.min(player:GetNetworkPing(), 0.3)`.
+- hitboxes the server builds from its own lagging copy of a client-moved character miss moving targets, especially when the active window is shorter than the ping.
+- cap hits per victim and distinct victims per action, then send every accepted hit through the one shared hit resolver.
+
+### replicated timers and secrets
+
+- timed states store an end time from `workspace:GetServerTimeNow()` in an attribute. clients compute the remaining time themselves, with no per-frame traffic.
+- unreleased or secret config stays in ServerStorage. each player is sent only the rows they own, as bundle/add/remove messages.
+- replicated data updates say which top-level keys changed, and unchanged records keep their table identity, so listeners can skip work.
 
 ## players and characters
 
@@ -150,6 +169,14 @@ pick one per job and stick with it.
 - each key has a size limit (4 MB). keep data compact and versioned, with a migration step when the format changes.
 - studio does not write to live datastores unless "Enable Studio Access to API Services" is on. then it writes to the real game's data, so use a separate test place or ProfileStore's mock mode.
 - only types datastores can serialize go in saved data (no instances, no Vector3/CFrame directly, no mixed tables). convert to plain tables first.
+
+### data sessions
+
+- kick the player when their session is released elsewhere, unless they are mid-teleport.
+- if the player left while their data was loading, release the session right away.
+- migrations are gated by a save version number in the data.
+- defaults are reconciled by deep copy, so two saves never share a nested table.
+- tests that change data use a fixture save or a separate test place, never a live save. mock mode is a config flag, not code commented in and out.
 
 ### other data services
 
@@ -179,6 +206,15 @@ pick one per job and stick with it.
 - player text (chat, names for pets, signs) must be filtered with TextService before other players see it.
 - PolicyService for region rules (paid random items, ads, links).
 - teleport data from the client is not trusted. pass anything important through the server or a datastore.
+
+## physics
+
+- set an npc's root network owner to the server (`SetNetworkOwner(nil)`) before applying impulses. otherwise a nearby client owns it and overwrites them.
+- collision groups keep npc and player bodies from colliding when they should pass through each other.
+- zero horizontal velocity before a launch, so knockups go straight up.
+- shorten dashes with a spherecast so they stop before walls.
+- movers pressing into the floor store force and fling the body when released. lift slightly or cancel the force first.
+- judge "airborne" by height above standing height, not by FloorMaterial alone.
 
 ## animation
 
@@ -255,3 +291,5 @@ example code and templates. copy and adapt them, they are starting points, not f
 - [artifacts/character-lifecycle.client.luau](artifacts/character-lifecycle.client.luau): LocalScript that rebinds on every respawn and cleans up
 - [artifacts/players-bootstrap.server.luau](artifacts/players-bootstrap.server.luau): PlayerAdded plus already-joined players, saving on leave and BindToClose
 - [artifacts/process-receipt.server.luau](artifacts/process-receipt.server.luau): developer products granted exactly once
+- [artifacts/hit-claim.luau](artifacts/hit-claim.luau): pure server check of a client-claimed hit: window, reach, height, facing
+- [artifacts/command-intake.luau](artifacts/command-intake.luau): one remote per system: action routes, replay ids, rate limits, correlated replies, malformed budget

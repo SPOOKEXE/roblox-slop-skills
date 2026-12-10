@@ -36,6 +36,14 @@ then expand again:
 - how is each part verified: server prints and dumps, client screenshots, automated remote tests?
 - what debug output is needed first, and what gets cleaned up once each part works?
 
+### plan essentials
+
+- before rewriting a system, measure why the old one fails and write the causes down with numbers (e.g. "1 of 5 chained inputs landed"). plan against those causes.
+- write an authority table: each piece of state or motion, and which side simulates it and which side has the final say (e.g. the client runs its own attack timeline and hit sweep, the server validates and owns npc physics and every consequence).
+- list what is out of scope for this pass and what is deliberately left out, and where each would slot in later.
+- a new content kind is an existing kind plus a field (a boss is an enemy with a boss id), not a parallel pipeline.
+- the first build is a stub that proves the data shape end to end (a boss that only uses the basic attack), before any features.
+
 ### the design lenses
 
 run every system through these lenses. each domain skill has the full version.

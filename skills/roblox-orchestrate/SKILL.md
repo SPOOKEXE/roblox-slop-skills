@@ -36,6 +36,11 @@ one folder per game project, `docs/game/`. every agent reads it at the start of 
 - `pieces.md`: every piece, its domain, what blocks it, its polish tier, its current ladder step and status.
 - `scores.md`: critic score tables per piece per round, so progress and stalls are visible.
 - `decisions.md`: user decisions and the reason behind each, one line each.
+- `evidence/<feature>.md`: a check | result table per feature, with honest caveats (simulator, not a device; lint not warning-free; baseline and final measured different things), plus the temporary test hooks that were removed.
+
+## repo agent guide
+
+each game repo keeps an agent guide (AGENTS.md or CLAUDE.md) with the folder layout, naming and comment rules, the toolchain commands (build, lint, test), and 3 to 5 named reference files that show the house style. every brief points at it. keep it current: a guide or doc that describes something as "next" after it shipped misleads every agent that reads it.
 
 ## the brief
 

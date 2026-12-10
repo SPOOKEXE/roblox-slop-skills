@@ -21,3 +21,7 @@
 - hud covering the action
 - offset-only sizing that breaks on other screens
 - numbers on screen that do not come from server state
+- phone layouts made by walking descendants and stripping constraints instead of building a phone layout
+- two separate optimistic-update mechanisms in one project
+- data updates that create new gui instances instead of updating existing ones
+- menus that leave gameplay or touch controls usable underneath, or leave a held action stuck

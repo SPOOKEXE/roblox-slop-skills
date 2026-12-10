@@ -21,6 +21,11 @@ sound is half of polish and the cheapest kind of juice. engine rules (SoundGroup
 - nature rules: sounds react to rules: reverb by room size, muffling behind walls, volume by distance, pitch by speed.
 - level of development locks facts: the list of events that need sounds is locked before mixing starts.
 
+## sound that carries meaning
+
+- pitch tells the player something: each combo step raises the swing pitch, heavy hits play lower, and every hit gets about ±8% random pitch.
+- one-shot impacts play on an attachment at the hit point and are destroyed after their TimeLength.
+
 ## done
 
 done = every event on the sound list has its sound, checked in a playtest with the mix balanced across SoundGroups: nothing too loud, nothing missing, no stacking, volume sliders work.

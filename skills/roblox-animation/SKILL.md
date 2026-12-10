@@ -35,6 +35,12 @@ polishing in-betweens before the key poses are right wastes the work.
 - blend tracks with weights to make new procedural motion: aim + lean left + run becomes an upright slight lean while aiming. game design can add rules on top (more scope shake while running, or slowing the character to a jog to steady the aim).
 - reuse where the motion is truly shared. most animations are specific to their rig and action.
 
+## combat animation
+
+- hitstop: freeze the attack track with `AdjustSpeed(0)` for the hitstop time, then resume only if the same track is still playing. procedural poses freeze the same way.
+- every action slot always plays something: a procedural pose per slot until an authored clip replaces it through a config map.
+- other clients draw a player's swing from a broadcast "started" event, and enemy windups from the telegraph event, so everyone sees the same timing.
+
 ## done
 
 done = a frame strip of every keyframe plus mid-tweens, from at least two angles, played alone and layered with what else runs at the same time (walk + aim, idle + reload), with priority and weights checked. freeze the camera and compare first and last frames to confirm what should move does move.

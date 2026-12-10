@@ -67,6 +67,13 @@ a main screen arrives with all its states designed: default, hover, pressed, sel
 - input prompts change with the active input (show "E" on keyboard, "X" on gamepad, a button on touch).
 - color is never the only signal (rarity also gets an icon or label). a reduced motion / reduced camera shake option exists.
 
+## menus and modals
+
+- full-screen modals sit on a full-screen Active backing frame, so clicks never reach what is behind them, and modal ScreenGuis have a DisplayOrder above every menu.
+- any open menu hides gameplay buttons and core touch controls. this is reference-counted: closing one of two open menus keeps them hidden.
+- hiding a control releases any action it was holding (e.g. block), so nothing stays stuck on.
+- phone pages are designed at phone size, not patched from the desktop layout by walking descendants. draft state lives outside the view, so rebuilding the layout when the input type changes keeps what the player typed or picked.
+
 ## code
 
 - GuiButton.Activated for clicks, so mouse, touch and gamepad all work.
@@ -76,6 +83,9 @@ a main screen arrives with all its states designed: default, hover, pressed, sel
 - one ui framework per project (plain instances with a small component helper, or Fusion / React-luau / Vide), picked at planning and kept.
 - a new tween on an element cancels or replaces the old one, so spam clicking never leaves ui half open.
 - ui logic (filters, sorting, can-afford checks, selection order) is tested through its public functions.
+- edits that wait on the server are optimistic: show the change at once, track it by request id, and reconcile with the server's save revision so a stale snapshot never undoes a confirmed edit. one prediction mechanism per project.
+- listeners skip updates whose changed keys they do not use. hidden pages freeze their data version and catch up when shown.
+- a data change creates zero new gui instances. reuse and update existing ones, and measure it.
 
 ## done
 
@@ -86,3 +96,4 @@ done = screenshots in the Device Emulator on phone, tablet, desktop and console,
 example code and templates. copy and adapt them, they are starting points, not finished systems.
 - [artifacts/theme.luau](artifacts/theme.luau): the theme module every screen reads from
 - [artifacts/button.luau](artifacts/button.luau): themed button with every state, press pop, sound and tween cancelling
+- [artifacts/prediction.luau](artifacts/prediction.luau): optimistic edits with request ids, save revision, expiry and reset

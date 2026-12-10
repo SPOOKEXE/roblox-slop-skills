@@ -55,6 +55,50 @@ every round records part count, triangle count where relevant, and frame rate in
 
 detail that breaks a budget is swapped for cheaper detail (decals over parts, meshes over unions, fewer shadow-casting lights, streaming-friendly grouping). to find a cause, change one setting per test and measure before and after.
 
+## checklists
+
+### optimistic ui and remotes
+
+- inject a 0.6s server delay: the change shows at once and stays after acceptance.
+- inject a refusal: the ui rolls back to the saved value.
+- two rapid edits: the newest wins, the older reply cannot overwrite it.
+- a lost reply expires at its deadline.
+- an ack followed by a stale snapshot does not undo the change.
+- a no-op write does not bump the revision.
+- a reset invalidates old request ids.
+
+### ui performance
+
+- measure ms and new gui instances over about 1s after a data update. compare baseline to final, and say so when the two measured different operations.
+
+### phone and menus
+
+run in the Device Emulator, and say it is the emulator, not a physical device.
+- small phone landscape and portrait, a notched phone (safe area), a tablet, then back to desktop.
+- scroll to the bottom of every page.
+- lists with empty data, zero quantity, duplicates and invalid rows.
+- switch between touch and desktop mid-flow: drafts survive and menus stay open.
+- put a temporary button behind each modal: 0 clicks reach it while covered, 1 when uncovered.
+- opening a menu hides gameplay and touch controls. closing the last menu restores them, closing one of two keeps them hidden.
+- hold a control, then open a menu: the held action is released.
+- the close button works through the full-screen backing frame.
+
+### combat
+
+- scripted input sequences against test dummies, logging positions, health, state and server-accepted actions every frame.
+- a scenario matrix: each combo, dodge through a charge, parry, poise stagger, and "a group of enemies cannot flinch-lock the player".
+- pose captures of every limb and the weapon tip from front, side and top.
+
+### static checks
+
+- unit tests (lune for pure modules), type check, lint with the real warning count, a rojo build, `git diff --check`.
+
+### cleanup
+
+- remove fault-injection hooks, gate bypasses and test buttons, and turn the emulator off.
+- restore anything changed during testing. server-changing tests use a fixture save, never a live one.
+- list what was removed in the feature's evidence doc.
+
 ## hand off
 
 put the evidence where the orchestrator expects it, then call `roblox-critic` for scores.

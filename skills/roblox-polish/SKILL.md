@@ -46,6 +46,15 @@ no single detail makes a scene. many small ones together do. check every finishe
 
 each layer gets its own enable/disable option and a performance check, since particles, lights and shadows cost frame rate first.
 
+## starting feel numbers
+
+tune from these, then adjust by feel in a playtest:
+- hitstop: 0.05s on light hits, 0.09s on heavy hits.
+- camera shake: 3 discrete offsets over 0.1s, then reset. no per-frame loop.
+- hit flash: 0.07s white Highlight on the victim.
+- fov punch: +4, eased back over 0.22s, with a flag so overlapping punches never ratchet the base fov.
+- the attacking player draws their own impact at once. the server's confirmation only draws it for other players, so nothing is drawn twice.
+
 ## polish alone, then in place
 
 each piece gets critic rounds twice: isolated, then placed in its real surroundings. a wrecked car polished alone can be too clean, the wrong color for the district, or the wrong size next to the buildings. same for code: a module passing its own tests still needs the linked tests.
