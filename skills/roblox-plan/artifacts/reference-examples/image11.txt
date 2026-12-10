@@ -1,0 +1,39 @@
+reference sheet: stylised head, face topology (example)
+
+the user's ask (practice, assumed): "a stylised character head like the right one, ready to rig and animate"
+references: image11.png (516x387, the same cartoon head twice as wireframe: left marked bad, right marked good)
+reading of the ask: keep the right head's loop layout; the look (big eye sockets, small nose, wide flat mouth, swept hair) is the style. confirmed with the user: assumed, default stated.
+
+EXPANSION
+- subject and purpose: a stylised head that will deform: blink, talk, smile.
+- left, bad: the surface is triangulated. edges run in every direction, so no loop circles the eyes or the mouth. it renders fine when still; it creases and tears when the face moves, and nobody can select a clean loop to fix it.
+- right, good: all quads, in loops that follow the face:
+  - concentric loops around each eye socket and around the mouth, so lids and lips open and close along them.
+  - a loop running from the nose bridge, around the mouth corners, to the chin (the smile line), so a smile folds where a real face folds.
+  - even, slightly larger quads on the forehead and cheeks, where little moves.
+  - the hair as separate clumps, each with its own flow along the strand direction.
+  - density highest at the eyes and mouth, lowest at the back of the head.
+- proportions (style): eyes large and set low, the nose small and centered between them, the mouth wide and thin, the forehead tall.
+- signature details: eye and mouth loops, the smile line, hair clumps that follow their strands.
+
+JUDGEMENT
+| trait | good or bad | why | action |
+| loops around eyes and mouth | good | deformations follow the loops; clean blinks and lip shapes | keep |
+| quads everywhere | good | predictable subdivision and smoothing, easy to select and edit | keep |
+| density where it moves | good | detail where the animation needs it, cheap elsewhere | keep |
+| triangulated deforming face | bad | creases and spikes when rigged, impossible to edit by loops | never on a face or a joint |
+
+ROBLOX FIT
+- roblox imports triangles either way. quads matter for the modeling and rigging work in blender, and for where the triangles end up.
+- dynamic heads (FACS face animation) need the loops: each face pose moves vertices along the eye and mouth loops.
+- blocky or low-poly avatars that never deform can skip this; say which one the style brief uses.
+
+THE DELTA
+- keep: the right head's loops and density.
+- change: nothing.
+- fix: the left head's triangulation, everywhere it deforms.
+- add: extra loops at the mouth corners for wide expressions; the same rule at elbows, knees, shoulders and fingers on the body.
+- remove: nothing.
+
+ONE-PARAGRAPH SPEC
+a stylised head in all quads: concentric loops around each eye and the mouth, a smile line from the nose to the chin, larger even quads on the forehead and cheeks, the densest mesh at the eyes and mouth, and hair as separate clumps flowing along the strands. large low eyes, a small nose, a wide thin mouth. ready for face poses with no creasing.

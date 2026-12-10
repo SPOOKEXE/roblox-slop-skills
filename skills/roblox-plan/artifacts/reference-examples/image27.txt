@@ -1,0 +1,43 @@
+reference sheet: the design order infographic (example, process reference)
+
+the user's ask (practice, assumed): "plan our game in this order"
+references: image27.png (1024x559, an infographic of five stages of game design drawn as building a house: foundation, frame, rooms, wiring, paint, with principles along the bottom; its examples name a card game)
+reading of the ask: a process reference. take the order and the rules, map them onto the skills. confirmed with the user: assumed, default stated.
+
+EXPANSION
+- the five stages, each with the house metaphor:
+  1. foundation (engine design): the core loop and its tension, "why is this fun?". prototypes may be ugly and broken; the goal is to find the fun.
+  2. frame (engine development): structure, session length, component types, number ranges, basic exchange rates. learn fast with radical changes (double or halve a value), not small tweaks.
+  3. rooms (component design): define each content kind and its identity (items, weapons, abilities). use spreadsheets: categories, columns, ratings (great, good, ok, bad). constraints breed creativity.
+  4. wiring (component development): balance, one point of power at a time; find and fix degenerate strategies; check that dominant strategies are fun and have answers.
+  5. paint (polish): names, clear text, coherent flavor. polish never saves a broken foundation. two questions: do players want to play, and after playing, do they want to play again?
+- principles:
+  - narrow variance: explore widely early, narrowly at volume. making content at volume while the design still swings wide makes useless content.
+  - stages overlap; the emphasis shifts, the test and learn loop never stops.
+  - "if I spent the next four hours answering only one question about my game, what would it be?" the right question tells you the stage.
+- signature details: the order foundation, frame, rooms, wiring, paint; x2 and /2 changes; narrowing variance; the one-question test.
+
+JUDGEMENT
+| trait | good or bad | why | action |
+| fun before structure before content before polish | good | matches the first slice in greybox and the polish ladder | keep |
+| radical x2 and /2 changes early | good | finds the shape of a number fast | keep, in playtests of the frame |
+| spreadsheets for content | good | the content is data, ratings are comparable | keep (config modules) |
+| narrowing variance | good | stops mass content before the design settles | keep |
+| card-game examples | gap | not our genre | map to loop, zones, items, pets |
+
+ROBLOX FIT
+- foundation: the first slice, one zone, greybox, the loop playable (`roblox-plan` plan essentials).
+- frame: config modules with the number ranges and exchange rates; session length from the loop targets.
+- rooms: content kinds as rows in config; `roblox-new-content-explore` for new kinds.
+- wiring: `roblox-gameplay` balance and pacing, playtests.
+- paint: `roblox-polish` and the words list.
+
+THE DELTA
+- keep: the order and the principles.
+- change: examples to this genre.
+- fix: nothing.
+- add: the skill per stage.
+- remove: nothing.
+
+ONE-PARAGRAPH SPEC
+design in five stages that overlap but keep their order: find the fun in an ugly greybox loop, then frame the structure and number ranges with x2 and /2 changes, then design the content kinds as rows in config with ratings, then wire and balance them against degenerate strategies, then paint names, text and polish. explore widely early and narrow before making content at volume. when unsure of the stage, name the one question worth four hours.

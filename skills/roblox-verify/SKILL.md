@@ -1,6 +1,6 @@
 ---
 name: roblox-verify
-description: Collect evidence that Roblox work actually works and looks right, with tests, playtests, screenshots and performance numbers. Use whenever a Roblox piece or ladder step is finished, before calling anything done.
+description: Collect evidence that Roblox work actually works and looks right, with tests, playtests, screenshots, comparison boards and performance numbers. Use whenever a Roblox piece or ladder step is finished, before calling anything done.
 ---
 
 # roblox-verify
@@ -64,6 +64,16 @@ capture at three sizes, each with its own shots. one size hides problems at the 
 ### reference side by side
 
 place the reference images (or the approved ui mockup) next to the matching screenshots in one image, from the same angles, so the critic compares them directly. list the reference sheet's signature details under the image, each marked present or missing.
+
+### comparison boards
+
+a **comparison board** puts states of the same thing side by side in one image, each panel labelled. it shows progress the user can see at a glance, and lets the user pick instead of describe.
+- before and after: the last round next to this one, for every changed piece. a step that looks no different on the board was not worth doing.
+- progression: round 1, 2, 3 in a row, kept in the game notes, so the user sees the whole climb.
+- variants: one setting tried several ways on the real asset (flat, smooth 60, smooth 80; three palettes; three fog densities), one row per asset, and the user or critic picks per row.
+- every panel from the same shot list camera, the same lighting and the same framing. only the thing being compared changes. label each panel with the state and the value ("now (flat)", "smooth 60", "round 2").
+- the board also shows leftovers: debug lines, helper parts and stray beams that one shot hides stand out next to a clean panel.
+- build it with [artifacts/compare-board.py](artifacts/compare-board.py) from the captured shots.
 
 ## performance
 
@@ -154,3 +164,4 @@ example code and templates. copy and adapt them, they are starting points, not f
 - [artifacts/playtest-check.luau](artifacts/playtest-check.luau): execute_luau snippet: waits for systems, runs checks, counts output errors and warnings, returns one summary line
 - [artifacts/world-audit.luau](artifacts/world-audit.luau): execute_luau snippet for edit mode: floating models, blocked paths and spawns, terrain through roads, z-fighting blocks, as one summary line
 - [artifacts/perf-snapshot.luau](artifacts/perf-snapshot.luau): prints frame rate, frame times, counts and network for the budget check
+- [artifacts/compare-board.py](artifacts/compare-board.py): builds a labelled comparison board (rows of before and after, rounds or variants) from captured shots, run with uv and pillow

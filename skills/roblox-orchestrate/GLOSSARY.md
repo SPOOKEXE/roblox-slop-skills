@@ -87,6 +87,10 @@ _Avoid_: storyboard, timeline
 **Shot list**:
 The fixed camera positions reused every round, so before and after screenshots show the same view.
 
+**Comparison board**:
+One image of labelled panels side by side: before and after, round by round, or variants of one setting, all from the same **Shot list** camera.
+_Avoid_: collage, montage
+
 **Critic**:
 A fresh subagent that scores a **Piece** from its **Evidence**, the **Style brief** and a rubric, without the builder's notes.
 _Avoid_: reviewer, judge

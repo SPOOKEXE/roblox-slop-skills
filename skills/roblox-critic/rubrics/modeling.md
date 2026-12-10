@@ -5,6 +5,8 @@
 | silhouette | recognisable from its outline alone |
 | proportion and scale | right size next to a standard character and other props |
 | topology and cleanliness | normals, no loose verts or holes, sensible triangle count |
+| edge flow | loops follow the form, enough to read round and no more, quads where it deforms, clean rings around round features |
+| shading | smoothing suits the style, highlights run unbroken on a glossy shot, hard edges only where the form turns |
 | materials and textures | pbr reads right in roblox lighting, wear where it belongs |
 | edge detail | bevels catch light, no razor-sharp cg edges where real ones are rounded |
 | pivot and rig readiness | origin and pivot placed for use, rigs and attachments ready |
@@ -16,3 +18,9 @@
 - pivot in the wrong place (a door not pivoting on its hinge)
 - over the per-mesh triangle limit, or far more triangles than the view needs
 - judged only in blender, never in roblox lighting or in context
+- too many loops on a curve (wavy highlight, wasted triangles) or too few (faceted silhouette, dents)
+- long triangles fanned from a hole or boss to the corners of a curved panel
+- triangulated faces or joints on a mesh that deforms; no loops around eyes and mouth
+- a sculpt, boolean or remesh shipped as a dense directionless mesh
+- one smoothing angle for every asset, never compared as variants
+- no wireframe or glossy shot, so shading errors are never seen

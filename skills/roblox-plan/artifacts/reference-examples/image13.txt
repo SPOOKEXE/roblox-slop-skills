@@ -1,0 +1,45 @@
+reference sheet: valley lighting remaster, before and after (example)
+
+the user's ask (practice, assumed): "our valley should feel like the bottom one, not the top one"
+references: image13.png (495x619, the same third-person view of a rider by a mountain stream, the original above and a remaster below, each with a game logo in the corner)
+reading of the ask: same place, same camera, new light and grade. take what changed between the two. confirmed with the user: assumed, default stated.
+
+EXPANSION
+- subject and purpose: an open valley hub: a stream on the left leads the eye to a distant ruined tower, mountains behind.
+- what stayed the same: the camera, the layout, the stream, the tower, the tree positions. every gain below is light, atmosphere, grade and ground cover, no new layout.
+- what changed, top to bottom:
+  - sun: from high, neutral midday to a low warm sun from the right, so every tree and rock gets a lit side and a long shadow side.
+  - sky: from a flat pale blue (#8CACCD) to structured cumulus lit warm underneath (#DFCDB9), with blue only at the top. the sky now has a focal band behind the mountains.
+  - haze: from a thin grey (#5A6160) to a thick warm haze (#836E4C) sitting in the valley floor, so the midground trees fade to silhouettes and the tower stands out against it.
+  - mountains: sharper snow, more blue in the shade (#8493A8), clear separation from the haze.
+  - ground: grass from flat dark green (#313321) to golden lit grass and seed heads (#413515 in shade, much brighter in sun), with more mid-height plants and flowers. the ground has three heights: grass, shrubs, trees.
+  - grade: more contrast and warmth; shadows stay colored (blue-green), not grey.
+- value structure (after): brightest is the sky behind the mountains and the sunlit haze; the rider is a dark silhouette against it.
+- signature details: low warm side sun, warm haze pooled in the valley, lit cloud band, golden ground cover.
+
+JUDGEMENT
+| trait | good or bad | why | action |
+| same camera, same layout, only light changed | good | proves how much light alone does; a fair comparison | keep as the way to judge every lighting pass |
+| low sun from the side | good | form on every object, long shadows, silhouettes | keep |
+| haze pooled in the valley | good | depth layers for almost no cost | keep |
+| structured sky with lit clouds | good | the sky becomes a backdrop, not a blank | keep |
+| ground cover at three heights | good | the flat green carpet becomes a place | keep |
+| grade pushed hard toward orange | bad if everywhere | every zone the same golden hour reads as a filter | per-zone grades; warm here, other zones get their own |
+| haze strong enough to hide the path | bad risk | players lose the route | keep the path and landmark readable through it |
+
+ROBLOX FIT
+- Lighting: ClockTime near sunrise or sunset, GeographicLatitude to set the sun's angle, ShadowSoftness low for crisp long shadows, OutdoorAmbient tinted cool.
+- Atmosphere: Density and Haze up, Color and Decay warm, Glare and Offset so the haze glows toward the sun.
+- Sky: a skybox with structured clouds, or the Clouds object with Cover and Density set, colored to the light.
+- ColorCorrection: small contrast and saturation lift, TintColor warm. SunRays for the glow behind the mountains.
+- ground cover: grass via terrain decoration, plus mesh shrubs and flower clusters (`roblox-environment` nature rules); budget the count on phones.
+
+THE DELTA
+- keep: the before and after method, the low side sun, pooled haze, lit sky, three-height ground cover.
+- change: the warm grade scoped to this zone (a zone config row).
+- fix: route readability through the haze.
+- add: the matching before and after board in the evidence, from the shot list's camera.
+- remove: nothing.
+
+ONE-PARAGRAPH SPEC
+the valley at late afternoon: a low warm sun from the side gives every tree and rock a lit face and a long shadow. warm haze pools in the valley floor so the midground trees fall to silhouettes and the distant tower stands clear. the sky carries cumulus lit warm from below, blue only high up, behind sharp snowy peaks with blue shadows. the ground has golden grass, shrubs and flowers at three heights. shadows stay colored. the path and the tower read through the haze. the change is shown as a before and after pair from the same camera.

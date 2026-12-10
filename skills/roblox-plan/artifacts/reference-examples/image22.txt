@@ -1,0 +1,43 @@
+reference sheet: stone cottage, L-shaped plan (example)
+
+the user's ask (practice, assumed): "a forest cottage interior like this map"
+references: image22.png (640x479, a top-down painted map of a stone-walled cottage in a forest clearing on a square grid)
+reading of the ask: keep the plan and the light; build it walkable in 3d. confirmed with the user: assumed, default stated.
+
+EXPANSION
+- footprint: an L. a wide top row of two rooms, a lower block of two rooms with the entrance between them; the inner corner of the L is open grass on the right. a small cut corner at the top left where the chimney sits.
+- rooms by function:
+  - top left: kitchen and dining, a long table with chairs, a hearth in the cut corner, shelves of pots.
+  - top right: bedroom, a bed, a tub, a fur rug, a dresser.
+  - bottom left: study or ritual room, a round rug with a pedestal, chairs.
+  - bottom right: sitting room, a red sofa, bookshelves, armchairs.
+  - center bottom: a narrow entry hall with a patterned runner rug, stairs out to a path.
+- walls: thick grey stone (#564B44) with posts at every corner and junction; wooden plank floors (#8A5A39); doorways offset from corners.
+- light: warm window glow (#CC8740) where windows meet the outer walls, so pools of light fall inward from the edges.
+- outside: grass (#414925), dense mixed trees close on both sides, a dirt path from the steps.
+- signature details: the L footprint, the cut corner hearth, posts at every wall junction, warm window pools along outer walls.
+
+JUDGEMENT
+| trait | good or bad | why | action |
+| L footprint | good | more outer wall for windows, a sheltered yard, a less boxy roof | keep |
+| one function per room, readable from props | good | players know where they are | keep |
+| furniture against walls, centers clear | good | walkable, readable from above and inside | keep |
+| entry hall between rooms | good | the door leads to a choice, not into a bedroom | keep |
+| posts at junctions | good | hides joins, adds rhythm | keep |
+| narrow hall | bad risk | the camera clips in 3d | widen to fit a character plus camera |
+
+ROBLOX FIT
+- walls on a grid matching the map's squares (one square = 4 studs suits roblox scale; doors 4 to 6 wide, ceilings 12 or more).
+- posts as kit pieces at every junction: they hide wall joins and z-fighting.
+- window light: SurfaceLights or PointLights at windows, not one light per room in the ceiling.
+- the roof: lifts off or fades when the player enters (a local transparency toggle), or the camera is kept inside.
+
+THE DELTA
+- keep: plan, rooms, posts, window light.
+- change: nothing.
+- fix: hall widths for a 3d camera.
+- add: a roof that hides indoors, the yard in the L's corner used for something (a garden, a well).
+- remove: the grid overlay.
+
+ONE-PARAGRAPH SPEC
+an L-shaped stone cottage in a forest clearing. thick grey stone walls with posts at every corner and junction, plank floors. a kitchen and dining room with a hearth in the cut top left corner, a bedroom with a tub and fur rug, a study with a round rug and pedestal, and a sitting room with a red sofa and bookshelves. a runner rug through a central entry hall wide enough for the camera, stairs down to a dirt path. furniture sits against walls, centers stay clear. warm light pools in from the windows. the yard in the L's corner holds a garden.

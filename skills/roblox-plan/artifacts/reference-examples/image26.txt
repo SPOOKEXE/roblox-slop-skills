@@ -1,0 +1,41 @@
+reference sheet: blacksmith shop cutaway concept (example)
+
+the user's ask (practice, assumed): "build this blacksmith shop"
+references: image26.png (791x388, a pencil concept sheet on warm paper: a cutaway of a two-storey blacksmith shop with labelled rooms, and a small exterior view on a base)
+reading of the ask: a concept sheet gives layout and silhouette at once. build both from it. confirmed with the user: assumed, default stated.
+
+EXPANSION
+- the sheet's two views:
+  - cutaway: the roof and front walls cut away so the rooms show, each labelled: forge (left, ground), shop (right, ground), bedroom (upstairs center), entrance (right side, with an arrow and steps).
+  - exterior: the whole building on a small base, the same rooflines from the outside, a bare tree, a hanging sign.
+- silhouette: two tall stone chimneys, one wide and flared on the far left for the forge, one square on the central ridge; steep crossing gables; overhanging eaves with carved brackets.
+- rooms:
+  - forge: a hearth under the big chimney, an anvil, tool racks, a grindstone.
+  - shop: counters, weapons on the walls, a round rug.
+  - bedroom: under the central roof, a bed and a desk.
+  - entrance: a side door with a hanging sign, a short stair.
+- structure: a timber frame with visible beams on every floor, thick walls.
+- signature details: the flared forge chimney, crossing steep gables with bracketed eaves, the side entrance with a hanging sign.
+
+JUDGEMENT
+| trait | good or bad | why | action |
+| labelled cutaway | good | layout, function and flow in one image; the builder knows every room | keep; ask for this format when planning a building |
+| exterior on a base | good | the silhouette check | keep |
+| exaggerated chimneys | good | recognisable from far away | keep |
+| no color | gap | the sheet sets form only | palette from the style brief |
+| no scale | gap | room sizes unknown | set from the building kit (door, floor height) |
+
+ROBLOX FIT
+- build the interior on the kit's floor heights; the cutaway's proportions are drawn, not measured.
+- the chimneys: meshes; forge smoke as particles from the chimney top.
+- an enterable building: interior lights, and the camera checked in the upstairs room under the roof slope.
+
+THE DELTA
+- keep: the rooms, the silhouette, the signature details.
+- change: nothing.
+- fix: scale from the kit, palette from the style brief.
+- add: smoke, forge light through the windows at night, sound of hammering near the forge.
+- remove: nothing.
+
+ONE-PARAGRAPH SPEC
+a two-storey blacksmith shop under steep crossing gables with bracketed overhanging eaves. a wide flared stone chimney rises on the far left over the forge; a square one on the central ridge. ground floor: the forge with hearth, anvil, racks and grindstone on the left; the shop with counters, wall-hung weapons and a round rug on the right; a side entrance with a short stair and a hanging sign. upstairs under the central roof: a bedroom with a bed and a desk. a timber frame shows on every floor. smoke from the forge chimney, orange light through the windows at night, hammering near the forge.

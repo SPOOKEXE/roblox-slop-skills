@@ -1,0 +1,41 @@
+reference sheet: coastal hill scene, before and after (example)
+
+the user's ask (practice, assumed): "our starter area looks like the left one. get it to the right one"
+references: image16.png (1280x720, a scene from a general-purpose engine: left a default-looking shore with a grass slope and a jagged rock; right a farm lane leading to a stone chapel, with an engine logo bottom left)
+reading of the ask: the jump from a default scene to a finished place. take the list of what was added. confirmed with the user: assumed, default stated.
+
+EXPANSION
+- left (before): saturated flat grass (#304A0A) as one carpet, a default blue sky (#8CADF9), a lone dark jagged mountain, a beach with nothing on it. no path, no focal point, no story.
+- right (after):
+  - focal point: a stone chapel with a bell tower on a rocky rise, framed by trees.
+  - leading line: a dirt lane (#BF8E5C) with a crooked post-and-rail fence running from the bottom right toward the chapel.
+  - foreground: wildflowers (white and pink) and tall grass across the bottom, a tree stump, an old cart, the edge of a barn top right.
+  - midground: rocks with moss, bushes, a low wall.
+  - background: a line of conifers fading into a pale haze, a pale sky (#DAE0E3).
+  - light: soft, warm, low contrast; the chapel is the brightest object.
+  - story: a farm next to a chapel, worn fences, a cart left by the lane.
+- signature details: the lane and fence leading to the chapel, flowers in the foreground, the barn edge framing, haze behind.
+
+JUDGEMENT
+| trait | good or bad | why | action |
+| a focal landmark with its ring (lane, farm, fence) | good | the scene has a reason | keep |
+| fence and lane as leading lines | good | the eye and the player go to the chapel | keep |
+| three depth layers | good | foreground flowers, midground rocks, background trees | keep |
+| the left side's single grass carpet | bad | flat, fake | ground cover at three heights, material changes at edges |
+| the left side's lone mountain with no base | bad | a placed object, not a landscape | rocks in clusters, buried, with moss |
+| right side's soft low contrast | ok | pleasant, but the chapel could pop more | slightly warmer light on the chapel |
+
+ROBLOX FIT
+- the lane: terrain Ground or a path mesh; the fence: one post and rail mesh reused with random lean.
+- flowers: clustered meshes or terrain decoration, dense only in the foreground band of the shot list's camera.
+- haze: Atmosphere; trees in the back as cheap meshes.
+
+THE DELTA
+- keep: everything on the right.
+- change: nothing.
+- fix: a touch more light on the chapel.
+- add: the before and after board from the same camera as evidence.
+- remove: the left side's default sky, carpet grass and lone mountain.
+
+ONE-PARAGRAPH SPEC
+a dirt lane lined by a crooked post-and-rail fence leads from the foreground up to a stone chapel with a bell tower on a mossy rocky rise. wildflowers and tall grass fill the foreground, with an old cart and a stump by the lane and the edge of a barn framing the right side. conifers fade into pale haze behind. soft warm light, the chapel the brightest thing in view.

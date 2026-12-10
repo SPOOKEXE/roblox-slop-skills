@@ -1,0 +1,34 @@
+reference sheet: details and palettes (example)
+
+the user's ask (practice, assumed): "our tower builds look flat. like these"
+references: image19.png (1280x720, a block-game thumbnail in two halves: "details" shows a timber ledge with framed panels under an orange wall over water; "palettes" shows a round stone tower with a swatch of four materials)
+reading of the ask: two rules, one per half. confirmed with the user: assumed, default stated.
+
+EXPANSION
+- details half: an orange wall with dark timber windows. a timber ledge sticks out at the floor line, carrying a row of small framed square panels, with a lantern hanging under it. the arrow points at the ledge: one horizontal band that breaks a tall flat wall.
+- palettes half: a round tower in pale stone with a dark crenellated top, timber window frames, on grass. the swatch shows its palette: light grey stone, moss green, dirt brown, dark stone. a gradient from dark at the base and top to light in the middle.
+- the rules shown:
+  - a tall flat wall gets a horizontal band at each floor line (a ledge, a beam, a trim) and a vertical element at corners.
+  - a palette is 3 to 5 materials that share a hue family, with a value range from dark to light; dark materials at the base, the top and the frames.
+- signature details: the ledge band with repeated panels, the dark top and base, a swatch chosen before building.
+
+JUDGEMENT
+| trait | good or bad | why | action |
+| a horizontal band at floor lines | good | scale cues and shadow lines on flat walls | keep |
+| palette picked as a swatch first | good | consistent across builds, easy to brief | keep, in the style brief |
+| dark base and top | good | anchors the building and frames the silhouette | keep |
+| the orange and yellow walls together | bad risk | two saturated walls fight | one saturated color per building |
+
+ROBLOX FIT
+- the palette swatch goes into the style brief as hex values and materials, with MaterialVariants named for each.
+- ledges and bands: one kit piece reused at each floor height.
+
+THE DELTA
+- keep: both rules.
+- change: nothing.
+- fix: one saturated wall color per building.
+- add: the swatch to the style brief.
+- remove: the thumbnail text.
+
+ONE-PARAGRAPH SPEC
+every tall wall gets a band at each floor line (a timber ledge, a trim or a beam) and a vertical element at its corners. every building is built from a swatch of 3 to 5 materials in one hue family, picked before building, with the darkest on the base, the top and the frames. at most one saturated wall color per building.

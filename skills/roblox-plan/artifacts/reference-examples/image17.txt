@@ -1,0 +1,43 @@
+reference sheet: apartment facade, six detail layers (example)
+
+the user's ask (practice, assumed): "city apartment blocks like the last panel"
+references: image17.png (2000x1414, one six-storey block facade built in a block game, shown six times as layers are added: correct proportions, detail, depth, texture, personality, surroundings/life; a creator credit bottom right)
+reading of the ask: the last panel is the target; the six panels are the build order. confirmed with the user: assumed, default stated.
+
+EXPANSION
+- subject and purpose: a turn-of-century city apartment block, six storeys, a shop at street level.
+- the six layers, each kept in the next:
+  1. correct proportions: a tall white block with an orange tiled roof; two slightly wider end bays that rise into curved gables; a 6-column window grid; arched entrance doors at both ends. the grid, floor heights and bay widths are right before anything else is added.
+  2. detail: window sills and small cornices over each window, iron balconies on the end bays at floors 2 and 3, a cornice line under the roof.
+  3. depth: windows recessed and dark with frames standing proud; doors become wood; the ground floor gets dark shopfront glass. the facade now has shadow lines.
+  4. texture: a second, warmer stone mixed in patches across the white walls, so the big flat areas stop reading as one block.
+  5. personality: one unique feature, a colored tile mural band under the top cornice; the shopfront gets red and white awnings.
+  6. surroundings and life: neighbor buildings in other colors on both sides, two street trees casting shadows on the facade, a paved pavement with a kerb, planters at the shop.
+- palette: white render, orange roof tile, dark window glass, warm accent stone, red awnings, one blue and orange mural.
+- signature details: the curved end gables, the end-bay balconies, the mural band, the awnings.
+
+JUDGEMENT
+| trait | good or bad | why | action |
+| proportions first, alone | good | every later layer depends on the grid; fixing it late wastes the rest | keep |
+| depth as its own step | good | recessed windows give the biggest single jump in realism | keep |
+| one personality feature, not ten | good | memorable without noise | keep |
+| surroundings last but required | good | a building alone reads as a model, with neighbors it is a street | keep |
+| texture patches evenly sprinkled | bad risk | noise pattern | patches at the base and corners where wear happens |
+| the same mural on every block | bad risk | breaks variety | one personality feature per block, picked from a list |
+
+ROBLOX FIT
+- recessed windows: the wall as parts around an opening, the glass set back 0.5 to 1 stud, a frame part proud of the wall. or a mesh window kit piece.
+- the grid and floor heights come from the building kit standards (`roblox-environment` building efficiently).
+- texture: two MaterialVariants or colors swapped on a few wall panels; decals for grime.
+- the mural: one texture on a strip part.
+- streets of these: kit pieces, so the whole street costs a few meshes reused.
+
+THE DELTA
+- keep: the six-layer order, all signature details.
+- change: nothing.
+- fix: texture placed where wear would be; personality picked per block.
+- add: a lit interior behind a few windows at night.
+- remove: nothing.
+
+ONE-PARAGRAPH SPEC
+a six-storey white apartment block with an orange tiled roof and slightly wider end bays rising into curved gables. a six-column grid of recessed dark windows with proud frames, sills and small cornices. iron balconies on the end bays at the second and third floors. arched wooden doors at both ends and a shopfront with red and white awnings between them. warm stone patches near the base and corners. a colored tile mural band under the top cornice. neighbors in other colors on both sides, two street trees, a paved pavement and planters. built in six passes: proportions, detail, depth, texture, personality, surroundings.

@@ -1,0 +1,40 @@
+reference sheet: cottage, box to character (example)
+
+the user's ask (practice, assumed): "starter houses like the right one, not the left"
+references: image18.png (1280x720, a block-game thumbnail: a plain gabled house on the left, a reworked cottage on the right, the game's logo and a title across the top)
+reading of the ask: take the list of changes that turn a box into a house with character. confirmed with the user: assumed, default stated.
+
+EXPANSION
+- left (before): one long box, one gabled roof at one pitch, white brick walls, a blue stripe of windows, a door centered in the gable. one roof material, one wall material, no depth.
+- right (after):
+  - the footprint breaks into parts: a front gable wing, a tall stone chimney tower rising through the roof, a side wing.
+  - rooflines vary: a steep front gable with flared eaves, a darker slate roof behind, a fence-like ridge rail.
+  - a timber frame stands out from the walls: posts at corners, beams at the floor line, braces in the gable.
+  - layered materials: a stone base, plaster walls, timber framing, two roof colors, a grey stone chimney.
+  - depth: the gable overhangs the wall, the door sits in a recessed porch, a window box sticks out.
+  - small life: a lantern in the gable, flowers in the window box, vines climbing the chimney.
+- signature details: the chimney tower through the roof, the flared front gable, timber framing over plaster, the window box.
+
+JUDGEMENT
+| trait | good or bad | why | action |
+| footprint broken into wings and a tower | good | an interesting silhouette from every side | keep |
+| varied rooflines | good | the roof is most of a house's silhouette | keep |
+| frame proud of the walls | good | shadow lines and structure | keep |
+| 4 to 5 materials with one dominant | good | rich but unified | keep |
+| a window box, lantern, vines | good | the house looks lived in | keep |
+| left side's one box, one roof, one wall material | bad | reads as a placeholder | never ship it outside blockout |
+
+ROBLOX FIT
+- framing: thin parts or one mesh frame per wall; a kit of beams reused across houses.
+- the flared eave: wedge parts or a roof mesh.
+- vines and flowers: small meshes, clustered, never one per stud.
+
+THE DELTA
+- keep: every change on the right.
+- change: the block style into this game's style.
+- fix: nothing.
+- add: a lit window at night, a path to the door.
+- remove: logo and title.
+
+ONE-PARAGRAPH SPEC
+a cottage whose footprint breaks into a steep front gable wing with flared eaves, a side wing under a darker slate roof, and a tall grey stone chimney tower rising through the roof. a stone base, plaster walls and a dark timber frame of corner posts, floor beams and gable braces standing proud of the plaster. a recessed porch for the door, a window box with flowers, a lantern in the gable, vines up the chimney, a lit window at night and a path to the door.

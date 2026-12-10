@@ -59,7 +59,7 @@ combine the user's change with the judgement into one list:
 
 ## examples
 
-worked expansions in [artifacts/reference-examples/](artifacts/reference-examples/), each an image with its sheet in the matching `.txt`. read the one closest to the reference in hand before writing a new sheet.
+worked expansions in [artifacts/reference-examples/](artifacts/reference-examples/), each an image with its sheet in the matching `.txt`. read the one closest to the reference in hand before writing a new sheet. a before and after or good and bad reference is expanded as what changed between the two, with everything that stayed the same named, so the lesson is clear.
 
 | example | kind | what it shows |
 |---|---|---|
@@ -72,6 +72,24 @@ worked expansions in [artifacts/reference-examples/](artifacts/reference-example
 | image7 | hud, what to fix | overlapping slots, a center warning, a duplicated message, moved into a screen map and a queue |
 | image8 | hud and shop, what to take | the frame around a clear center, a docked list shop, tooltips beside the list |
 | image9 | dense menus, what to take | a pinned comparison row, fixed sortable columns, row anchors, the world kept visible |
+| image10 | topology, curved surface | loops that follow the curve, a quad ring around a boss; too many and too few loops both fail |
+| image11 | topology, face | quads in loops around eyes and mouth for a face that deforms; triangulation creases |
+| image12 | topology, swept shape | a spiral as a sweep with one segment count, not a remeshed blob |
+| image13 | lighting, before and after | same camera: low side sun, pooled haze, lit clouds, three-height ground cover |
+| image14 | lighting, then and now | backlit mist at the trail's end, foliage fading by distance, the goal kept visible |
+| image15 | lighting, off and on | lava as the light source from below, pools and dark gaps, faked bounce on roblox |
+| image16 | scene, before and after | a default scene turned into a place: landmark, leading fence, three depth layers |
+| image17 | building detail ladder | proportions, detail, depth, texture, personality, surroundings, in that order |
+| image18 | house, before and after | breaking the box: wings, a chimney tower, varied roofs, frame over plaster |
+| image19 | details and palettes | a band at each floor line; a 3 to 5 material swatch picked first |
+| image20 | side-view house | stacked rooms by function, a foundation on the slope, a light per room |
+| image21 | interior plan, diagonal | a diagonal stair splitting a hall, a curved counter, rugs marking zones |
+| image22 | floor plan, L shape | rooms by function, posts at junctions, window light, a hall into a choice |
+| image23 | floor plan, diagonal and bay | a diagonal wall cutting a nook, a three-sided bay; no dead triangles |
+| image24 | floor plan, curved wall | a quarter-circle inner corner, story in the layout (a ward of loose cots) |
+| image25 | one-room plan | work zones on walls, the brightest source deepest in |
+| image26 | cutaway concept | labelled rooms plus an exterior view: layout and silhouette in one sheet |
+| image27 | process reference | the design order: foundation, frame, rooms, wiring, paint; narrowing variance |
 
 ## domains
 
@@ -81,6 +99,9 @@ the same steps, with the parts that matter per domain:
 |---|---|---|
 | models | silhouette, parts, materials, palette, wear, scale | one odd shape, an inlay, a material contrast |
 | buildings and places | layout, landmark, depth layers, light sources, palette, density | the landmark, the light color, one repeated accent |
+| interiors and floor plans | footprint shape, rooms by function, walking spine, wall angles and curves, light per room | the odd-shaped room, the brightest source, the centerpiece |
+| topology and shading | loop direction, density, rings around features, smoothing | the edge flow around the hardest feature, the highlight |
+| lighting before and after | sun angle, sky, haze, grade, ground cover, what stayed the same | the light direction, the haze color, the brightest point |
 | ui | layout grid, type, color tokens, shapes, states, motion | the frame shape, the accent color, the button style |
 | vfx | beat sheet, shapes, colors over time, timing, sound | the color pair, the shape language, the impact timing |
 | animation | key poses, timing, weight, arcs, overlap | the anticipation pose, the follow-through, the idle |

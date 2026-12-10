@@ -79,6 +79,7 @@ every reference the user gives (an image, a game, a named asset, a style) is exp
 
 - ask the user for pictures of the design or theme they want.
 - for layout, ask for a top-down sketch with a color legend (red is roads, orange is the shop). it beats any description.
+- for a hero building, ask for (or draw) a top-down floor plan with rooms named by function, or a labelled cutaway. reference-examples image21 to image26 show plans with L shapes, bays, diagonal and curved walls.
 - for structures and props, a real-world reference ("a normal road bridge with low fences", "a pickup like a full-size truck, unbranded") beats mood words, and metaphors get built literally. no brand names or trademarks in the result.
 - search for reference images.
 - look at other work in the session to see what style is wanted.
@@ -126,9 +127,20 @@ repeat until every piece meets its done bar:
 - verify
 - polish
 
+### design order
+
+a whole game moves through five stages in order. they overlap, but the emphasis follows this order, and polish never saves a broken foundation (reference-examples image27):
+1. foundation: the core loop and its tension, "why is this fun?". ugly greybox is fine; the first slice.
+2. frame: structure, session length, content kinds, number ranges, exchange rates, in config. learn fast with radical changes (double or halve a value) in playtests, not small tweaks.
+3. rooms: each content kind and its identity, as rows in config with ratings (great, good, ok, bad). new kinds come from `roblox-new-content-explore`.
+4. wiring: balance and pacing (`roblox-gameplay`). find dominant strategies; keep the fun ones and give them answers, fix the degenerate ones.
+5. paint: names from `words.md`, clear text, flavor, the polish ladder (`roblox-polish`).
+
+explore widely early and narrow before making content at volume: a hundred items made while the loop still changes are a hundred items to remake. when unsure which stage the game is in, ask "if I spent the next four hours on one question about this game, what would it be?". the question names the stage.
+
 ## artifacts
 
 example code and templates. copy and adapt them, they are starting points, not finished systems.
 - [artifacts/reference-sheet.md](artifacts/reference-sheet.md): the reference sheet template, with a worked ice sword: expansion, good and bad, the delta, the one-paragraph spec
-- [artifacts/reference-examples/](artifacts/reference-examples/): nine worked expansions, `imageN.png` with its sheet in `imageN.txt`: an orb field render, a stackable hive diagram, a tycoon authoring plugin, an upgrade panel and tooltip, a night launch pad, an overgrown city, a cluttered danger hud to fix, a framed action hud with a docked shop, dense management windows
+- [artifacts/reference-examples/](artifacts/reference-examples/): twenty-seven worked expansions, `imageN.png` with its sheet in `imageN.txt`, listed in [references.md](references.md): renders and diagrams, game and tool ui, scenes and biomes, mesh topology, lighting before and after, building detail, floor plans with diagonal and curved walls, a cutaway concept, the design order
 - [artifacts/plan-example.md](artifacts/plan-example.md): a finished plan for a door system: decisions, lenses, pieces, tracer bullet

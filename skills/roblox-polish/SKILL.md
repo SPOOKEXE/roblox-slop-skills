@@ -29,7 +29,7 @@ the big jump in quality comes from step 3. one detailed piece looks fine. varian
 
 ### show each step
 
-take the same shots at the end of every step and keep them side by side. each step should look clearly better than the one before. a step that looks no different was not worth doing, or was done wrong.
+take the same shots at the end of every step and keep them side by side on a comparison board (`roblox-verify`). each step should look clearly better than the one before. a step that looks no different was not worth doing, or was done wrong.
 
 ## small details stack into the big picture
 

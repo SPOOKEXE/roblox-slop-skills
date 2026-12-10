@@ -1,0 +1,37 @@
+reference sheet: side-view house, before and after (example)
+
+the user's ask (practice, assumed): "a side-on base for our 2d mode, like the after"
+references: image20.png (686x386, a 2d sandbox game: a plain wooden box house marked with a cross, then a multi-room house on a hill marked with a tick)
+reading of the ask: take what makes the after a home, in a side view. confirmed with the user: assumed, default stated.
+
+EXPANSION
+- before: one rectangle of wooden wall, flat roof, two torches, one table and chair. one room, one material, sitting on flat ground.
+- after:
+  - rooms by function, stacked: a workshop and storage ground floor, a living floor with shelves and a fireplace, an attic under a pitched stone roof.
+  - the house sits on the slope: a stone foundation steps down the hill, so the ground is built into, not flattened.
+  - a frame of darker beams outlines every floor and wall, with lighter fill panels between.
+  - every room has its own light (candles, a fireplace, lanterns), so the house glows in pools.
+  - full shelves, banners, plants: each room readable by its props.
+  - outside: torches lining the path, trees on both sides, the background mountains and forest kept.
+- signature details: stacked rooms by function, a foundation that follows the slope, a dark frame around light panels, a light per room.
+
+JUDGEMENT
+| trait | good or bad | why | action |
+| rooms by function | good | the house reads as lived in, and each room has a use | keep |
+| built into the slope | good | belongs to its terrain | keep |
+| a light per room | good | warm pools, readable at night | keep |
+| every room fully packed | bad risk | busy, hard to read what matters | leave one clear wall per room, keep walking space clear |
+
+ROBLOX FIT
+- a 2d or side view in roblox is a 3d build with a fixed side camera: depth still helps (props in front of and behind the wall plane).
+- foundations: terrain sculpted to meet the stone, or stepped parts.
+
+THE DELTA
+- keep: rooms by function, slope foundation, frame, lights.
+- change: nothing.
+- fix: leave clear walking space and one quiet wall per room.
+- add: a door to each floor, ladders or stairs in view.
+- remove: nothing.
+
+ONE-PARAGRAPH SPEC
+a side-view house of three stacked rooms: a workshop and storage at the bottom, a living floor with a fireplace and shelves, an attic under a pitched stone roof. a stone foundation steps down the hill under it. dark beams frame every floor and wall around lighter panels. each room has its own light and props that name its use, with a clear walkway and one quiet wall. torches line the path; trees stand on both sides.

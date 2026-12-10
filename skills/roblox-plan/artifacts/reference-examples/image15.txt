@@ -1,0 +1,38 @@
+reference sheet: lava temple, lighting off and on (example)
+
+the user's ask (practice, assumed): "a lava temple that glows like the right half"
+references: image15.png (1280x720, a voxel jungle temple over lava at night, split on a diagonal: flat lighting on the left, ray-traced lighting on the right, with a large "RT ON" badge)
+reading of the ask: the right half's light, in this game's style; the voxel build is the source's style, not ours. confirmed with the user: assumed, default stated.
+
+EXPANSION
+- subject and purpose: a stepped stone temple on an island in a lava lake, overgrown with jungle trees, at night.
+- left half (off): every surface lit the same; the lava is orange but lights nothing; the jungle is flat dark green; the night sky is plain. readable, lifeless.
+- right half (on):
+  - the lava lights everything above it: orange bounce on the temple's undersides, the trees and the bridge.
+  - lanterns and fire bowls on the temple throw warm pools; the steps between them stay dark.
+  - lava falls from the temple glow and reflect in the lake.
+  - the temple's top is lit warm from below against a dark blue sky; strong value contrast.
+- signature details: lava as the main light source lighting from below, warm pools at each fire bowl, lava falls, dark gaps between pools.
+
+JUDGEMENT
+| trait | good or bad | why | action |
+| lava lights its surroundings | good | the hazard reads as hot; light from below is dramatic | keep |
+| pools of light with dark gaps | good | rhythm and depth | keep |
+| left half's evenly lit night | bad | no mood, no focal point | never ship flat night |
+| orange everywhere in the right half | bad risk | the temple loses its own shape and color | keep a cool moon fill on the upper temple |
+
+ROBLOX FIT
+- no ray tracing. fake the bounce: PointLights or SurfaceLights a few studs above the lava, orange, large range, shadows off; a few hero lights with shadows only near the temple.
+- lava: Neon or a bright emissive material, a slow scrolling texture, Bloom so it glows; particle embers sparse.
+- lava falls: a mesh or beam with a scrolling texture plus a light at the base.
+- night: Lighting Ambient and OutdoorAmbient dark blue, low Brightness, so the orange lights carry the scene.
+
+THE DELTA
+- keep: light from the lava, pools at fire bowls, dark gaps, lava falls.
+- change: the voxel look into this game's style.
+- fix: the all-orange wash with a cool fill.
+- add: a visible source for every warm pool.
+- remove: the badge, the voxel style.
+
+ONE-PARAGRAPH SPEC
+a stepped stone temple on an island in a lava lake at night. the lava is the main light: orange light from below on the temple's undersides, the trees and the bridge. fire bowls on the terraces throw warm pools with dark steps between them. lava falls pour from the temple, glowing, with a light at each base. a cool blue moon fill keeps the upper temple's stone readable against a dark sky.

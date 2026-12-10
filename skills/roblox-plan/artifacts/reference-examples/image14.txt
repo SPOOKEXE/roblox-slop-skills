@@ -1,0 +1,36 @@
+reference sheet: jungle trail, then and now (example)
+
+the user's ask (practice, assumed): "a jungle trail with the feel of the right side"
+references: image14.png (1280x720, a jungle trail behind an explorer character: an older game on the left, a modern one on the right, both labelled)
+reading of the ask: take the right side's atmosphere and ground; keep the left side's clear path and ruins. confirmed with the user: assumed, default stated.
+
+EXPANSION
+- subject and purpose: a trail through dense jungle toward ruins, third-person camera.
+- left (then): low-texture green hills, a clear stone stair and ruins, a flat grey-green fog (#444137), even foliage (#21311B), the character small in frame.
+- right (now): camera close over the shoulder, the character large and detailed (worn leather, a hat with a crisp silhouette). a dirt path (#415231 around it) winds into bright mist; foliage layers from dark close leaves to pale distant trees (#A4B1A8) dissolving into a white sky (#D5D5D5). light comes through the canopy from behind.
+- value structure (right): dark frame of near leaves and the character, bright mist at the end of the path. the eye goes down the path.
+- signature details: backlit mist at the end of the trail, foliage fading in value with distance, dark foreground leaves framing the view.
+
+JUDGEMENT
+| trait | good or bad | why | action |
+| backlit mist at the trail's end | good | the brightest point is where the player should go | keep |
+| foliage fading by distance | good | three depth layers in one shot | keep |
+| dark foreground framing | good | composition rule in action | keep |
+| left side's clear stair and ruin | good | a readable goal and route | keep; the right side hides its goal |
+| right side's tight camera | bad for play | close cameras hide threats and the route | the game's camera, not the marketing one |
+| white-out sky | bad risk | loses the canopy shape and time of day | keep some sky color and canopy gaps |
+
+ROBLOX FIT
+- the backlit mist: Atmosphere with high Density and a pale Color, the sun behind the trail's end, SunRays on.
+- canopy light: gaps in the canopy where the light falls, a few light shafts as beams or particle planes, never on every tree.
+- density: foliage is the frame rate risk. dense near the trail edges, billboard or low-detail trees deeper in, streaming on.
+
+THE DELTA
+- keep: backlit mist, distance fade, foreground framing, the ruins as the goal.
+- change: the camera to the game's own distance.
+- fix: the white-out sky.
+- add: the ruin or landmark at the end of the trail in the bright mist.
+- remove: nothing.
+
+ONE-PARAGRAPH SPEC
+a dirt trail winds through layered jungle toward a stone ruin standing in bright mist. near leaves are dark and frame the view; each layer of trees behind is paler, the farthest dissolving into the mist. the sun is behind the ruin, so light comes through canopy gaps toward the player. the sky keeps a little color above the canopy. dense planting lines the trail edges, thinning deeper in.

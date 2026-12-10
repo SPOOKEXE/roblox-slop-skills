@@ -1,0 +1,38 @@
+reference sheet: smithy workroom, one-room plan (example)
+
+the user's ask (practice, assumed): "the inside of our smithy, laid out like this"
+references: image25.png (554x554, a top-down painted map of a one-room stone smithy; a map maker's watermark bottom right)
+reading of the ask: take the one-room layout by work zones. confirmed with the user: assumed, default stated.
+
+EXPANSION
+- footprint: a near-square room, thick rough stone walls (#3C3523), checkered stone floor (#6E5D4C), the door at the bottom right with a rug inside it.
+- work zones, around the walls:
+  - top left: a curved stone forge glowing yellow (#CC9F24), a quench barrel and a grinding stone beside it.
+  - top: a long bench with tools and a well or water pit.
+  - center: a long workbench (#B17C41) with blades laid out, freestanding.
+  - right: crates, shields and armor on stands.
+  - bottom left: a weapon rack bench, a helmet on a stand.
+- flow: door to the rug, the rug to the center bench, the forge in the far corner, so the brightest light is the furthest from the door and pulls the player in.
+- signature details: the curved forge glowing in the far corner, the freestanding center bench, the checkered stone floor.
+
+JUDGEMENT
+| trait | good or bad | why | action |
+| forge as the light and focal point in the far corner | good | pulls the player across the room | keep |
+| work zones along walls | good | each wall a job | keep |
+| one freestanding bench | good | a center without blocking flow | keep |
+| one light source for the whole room | bad risk | dark corners at the door | a lantern by the door |
+
+ROBLOX FIT
+- the forge glow: a PointLight with shadows (hero light), orange, plus a Neon coal surface and ember particles.
+- the curved forge: a mesh or arc of segments.
+- interactables: the anvil and the bench, each with a ProximityPrompt facing the walkway.
+
+THE DELTA
+- keep: zones, forge corner, center bench.
+- change: nothing.
+- fix: a door-side light.
+- add: sound zones (the forge roar louder near it).
+- remove: the watermark.
+
+ONE-PARAGRAPH SPEC
+a near-square stone smithy with thick rough walls and a checkered stone floor. the door in the bottom right opens onto a rug. a curved stone forge glows yellow-orange in the far corner with a quench barrel and grindstone beside it. a long tool bench with a water pit runs along the top wall, a freestanding workbench with blades on it stands in the middle, armor stands and crates fill the right wall, a weapon rack the bottom left. a lantern lights the door.

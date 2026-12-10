@@ -1,0 +1,42 @@
+reference sheet: shop and hall plan with diagonal edges (example)
+
+the user's ask (practice, assumed): "an adventurers' shop interior laid out like this"
+references: image21.png (236x333, small; a top-down painted battle map of a two-level shop and hall with a forge room; a faint watermark bottom left)
+reading of the ask: take the layout logic; the image is too small for fine detail, so the sheet fills detail from the style brief, marked as choices. confirmed with the user: assumed, default stated.
+
+EXPANSION
+- layout (top to bottom):
+  - top left: a forge room with a large hearth and anvil, its own door, separated by a thick wall.
+  - top right: a raised display hall behind a long counter, a hexagonal centerpiece table, wall racks of goods, a stair in the top right corner.
+  - middle: a wide stair and a mezzanine rail run diagonally from the upper hall down to the main floor, cutting the room at about 45 degrees.
+  - main floor: diagonal plank flooring, a long central display table, a curved service counter on the right with goods behind it, rugs marking where people stand.
+  - bottom: an entrance hall with a green runner rug from the door, a round emblem rug, crates and barrels at the walls.
+  - left strip: an outdoor yard and a side room with a round table.
+- shapes: the stair and the rail break the rectangle diagonally; the counter is curved; the centerpiece is a hexagon. straight outer walls, varied shapes inside.
+- palette (estimated): warm wood floors, green-teal walls and rugs, red rugs, cream outside.
+- signature details: the diagonal stair and rail splitting the hall, the curved counter, the hexagon centerpiece, the runner rug from the door.
+
+JUDGEMENT
+| trait | good or bad | why | action |
+| diagonal stair and rail | good | breaks the box, leads from the door to the upper hall | keep |
+| curved counter | good | a soft shape that faces the customer flow | keep |
+| rugs marking zones | good | tell players where to stand and what each area is | keep |
+| a clear walking spine from the door | good | flow without a map | keep |
+| clutter along every wall | ok | lived in, but trims hide interactables | keep interactables on clear wall sections, lit |
+| tiny reference | bad | detail cannot be read | fill from the style brief, marked as choices |
+
+ROBLOX FIT
+- the diagonal stair: rotated parts on a 45 degree snap, a rail mesh; walk it with a character to check step height.
+- curved counter: segments around an arc (`roblox-environment` artifacts/wall-path.luau) or one mesh.
+- shop interactables: ProximityPrompts on the counter and centerpiece, kept off the walking spine.
+- camera: a two-level hall needs ceilings high enough for the camera on the stair.
+
+THE DELTA
+- keep: layout, diagonal stair and rail, curved counter, hexagon centerpiece, rugs, runner.
+- change: nothing.
+- fix: interactables on clear, lit spots.
+- add: details the image cannot show, from the style brief.
+- remove: the watermark.
+
+ONE-PARAGRAPH SPEC
+a two-level adventurers' shop. a runner rug leads from the entrance hall into a main floor of diagonal planks with a long central display table and a curved service counter on the right. a wide stair and mezzanine rail cut across the room at 45 degrees up to a raised display hall with a hexagonal centerpiece and wall racks behind a long counter. a forge room with its own hearth and anvil sits behind a thick wall in the top left corner. rugs mark each zone; interactables sit on clear, lit wall sections.

@@ -1,0 +1,38 @@
+reference sheet: round boss on a curved panel, topology (example)
+
+the user's ask (practice, assumed): "model the round bolt bosses on this curved hull panel, clean like the good one"
+references: image10.png (736x871, a good/bad sheet: three wireframe builds of a cylinder boss on a curved panel, in three columns, each shown with its shaded result)
+reading of the ask: this is a technique reference, not a look. keep the good column's edge flow; avoid both failure columns. confirmed with the user: assumed, default stated.
+
+EXPANSION
+- subject and purpose: a cylinder boss (bolt head, knob, pipe stub) rising out of a curved surface. the same problem as any round feature on a curved body: portholes, wheel hubs, rivets on a barrel, an eye on a head.
+- the three columns:
+  - column 1, good: the panel's loops run along the curve at even spacing. around the boss, a ring of quads spreads the circle out into the grid, so the circle's vertices meet the panel's loops with no long thin faces. the shaded result is a smooth, unbroken highlight across the panel and a crisp ring where the boss meets it.
+  - column 2, bad, too many loops: dense parallel loops across the whole panel, plus extra cuts through the boss. the shaded result shows waviness in the highlight and a pinch where the dense loops meet the circle. more geometry, worse shading, and hard to edit.
+  - column 3, bad, too few loops: so few loops along the curve that the panel turns faceted, and the boss's ring connects with long triangles fanned to the corners. the shaded result shows a dented highlight running out from the boss.
+- the order of work shown, top to bottom: block the cylinder and panel, cut the circle into the panel, route the ring of quads out to the grid, then subdivide or bevel.
+- signature details: an even loop spacing that follows the curve, a quad ring around the hole, a cylinder segment count that divides cleanly into the panel's loops (8, 12, 16), and a clean shaded highlight as proof.
+
+JUDGEMENT
+| trait | good or bad | why | action |
+| loops following the curve at even spacing | good | the silhouette and the highlight both read smooth | keep |
+| quad ring around the boss | good | the circle blends into the grid with no pinching | keep |
+| a shaded, glossy check shot under each wireframe | good | shiny material shows every shading error the wireframe hides | keep as a standard check |
+| loops everywhere at the same high density | bad | waviness, pinching, triangle cost, hard to edit | loops only where the curve needs them |
+| too few loops on the curve | bad | faceted silhouette, dents fanning from the boss | add loops until the curve reads at gameplay distance |
+| long triangles fanned to corners | bad | shading streaks | route the ring into quads |
+
+ROBLOX FIT
+- roblox triangulates on import and has a per-mesh triangle limit. the good column is also the cheapest of the three that shades well.
+- small bosses on a big part: often better as a separate small mesh or a normal-mapped detail than cut into the panel. cut them in only on hero props seen up close.
+- smoothing: roblox uses the exported normals. set smoothing in blender (smooth by angle or weighted normals) and compare flat against smooth in studio lighting, side by side.
+
+THE DELTA
+- keep: column 1's flow and the glossy check shot.
+- change: nothing.
+- fix: both failure modes, as checks on every curved part.
+- add: a wireframe shot and a glossy shot from the same angle to the model evidence.
+- remove: nothing.
+
+ONE-PARAGRAPH SPEC
+curved panels carry evenly spaced loops that follow the curve, just enough for the silhouette to read round at gameplay distance. every round feature cut into a curved surface sits in a ring of quads that spreads its circle into the surrounding grid, with a segment count that divides into the panel's loops. no fanned triangles, no dense loops that do no work. every curved model ships with a wireframe shot and a glossy shaded shot from the same angle, and the highlight runs unbroken across the surface.

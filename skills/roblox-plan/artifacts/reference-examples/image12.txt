@@ -1,0 +1,38 @@
+reference sheet: spiral bulb, topology (example)
+
+the user's ask (practice, assumed): "a spiral light bulb prop, clean mesh like the good half"
+references: image12.png (596x335, one spiral bulb split along its length: the top half's wireframe marked good, the bottom half's marked bad)
+reading of the ask: keep the good half's flow for the whole prop. confirmed with the user: assumed, default stated.
+
+EXPANSION
+- subject and purpose: a spiral bulb with a cylinder base. a stand-in for any swept or twisted shape: coils, horns, pipes, tentacles, cables, springs.
+- good half:
+  - the tube is a swept circle with a fixed number of segments around it, the same count along the whole spiral.
+  - loops run around the tube at even spacing along its length, slightly closer at the tight bends.
+  - the base is a stack of clean rings with the same segment count as the tube where they meet.
+  - the result is a regular grid of near-square quads that follows the spiral.
+- bad half:
+  - a dense, irregular mesh with no direction, from a boolean, a remesh or a sculpt decimated without cleanup.
+  - many times the triangles of the good half, uneven shading in the bends, and no loops to select or adjust.
+- signature details: one segment count around the tube, loops along the sweep, the base rings matching the tube.
+
+JUDGEMENT
+| trait | good or bad | why | action |
+| swept tube with fixed segments | good | even shading, cheap, easy to edit or reshape along a curve | keep |
+| loops slightly closer at the bends | good | the bend keeps its round section | keep |
+| directionless dense mesh | bad | heavy, noisy shading, uneditable | rebuild as a sweep (curve with a bevel, or a screw modifier) |
+
+ROBLOX FIT
+- a swept tube with 8 to 12 segments reads round at prop distance; 16 only for hero props seen close.
+- glowing glass: a Neon or glass-like material on the tube plus a PointLight in the base, with a visible source.
+- a sculpt or boolean result goes through retopology or a sweep rebuild before import, never straight in.
+
+THE DELTA
+- keep: the good half's sweep and rings.
+- change: nothing.
+- fix: rebuild the bad half as a sweep.
+- add: a glow material and a light in the base when it is a light source.
+- remove: the remeshed geometry.
+
+ONE-PARAGRAPH SPEC
+a spiral bulb modeled as a curve swept with a fixed circle of segments, loops evenly spaced along the spiral and a little closer at the tight bends, on a cylinder base of clean rings whose segment count matches the tube. no remeshed or boolean geometry. the tube glows and a light sits in the base.

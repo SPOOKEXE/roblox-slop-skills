@@ -1,0 +1,38 @@
+reference sheet: timber house, diagonal wall and bay (example)
+
+the user's ask (practice, assumed): "a small house that isn't a box, like this"
+references: image23.png (554x554, a top-down painted map of a timber house between stone roofs; creator and platform badges bottom right)
+reading of the ask: take the shape tricks: the diagonal wall, the bay, the split rooms. confirmed with the user: assumed, default stated.
+
+EXPANSION
+- footprint: a rectangle with a three-sided bay sticking out of the right wall.
+- rooms:
+  - top: a bedroom (bed, chests) beside a small storeroom (crates, a barrel, scrolls), split by a short wall.
+  - main room below: a long hall with a counter along a central wall, a long red rug.
+  - a diagonal wall runs from the middle of the left wall down toward the bottom center, cutting off a triangular nook in the bottom left with a round table and chairs.
+  - the bay on the right holds a small round table with a book: a reading nook.
+- walls: timber with posts at every corner and junction, red curtains at every window.
+- floor (estimated #CC793D): warm planks running in one direction.
+- signature details: the diagonal wall creating a triangle nook, the three-sided bay nook, curtains at every window.
+
+JUDGEMENT
+| trait | good or bad | why | action |
+| a diagonal wall making a nook | good | a private corner and a varied silhouette inside a rectangle | keep |
+| bay nook | good | breaks the outer wall, light from three sides | keep |
+| one purpose per nook | good | each odd shape has a reason | keep |
+| diagonal wall leaving a dead triangle | bad risk | wasted, hard-to-reach space | every diagonal creates a usable space on both sides |
+
+ROBLOX FIT
+- diagonal walls on a 45 degree snap, so pieces line up; a post at each end covers the joint.
+- the bay: three short walls at 45 degrees, each the width of one kit window.
+- collision: simple boxes; check a character can turn in the triangle nook.
+
+THE DELTA
+- keep: diagonal nook, bay nook, curtains, posts.
+- change: nothing.
+- fix: make both sides of the diagonal usable.
+- add: a door into the nook or an opening wide enough to walk.
+- remove: the badges.
+
+ONE-PARAGRAPH SPEC
+a timber house on a rectangle with a three-sided bay on the right wall. a bedroom and storeroom at the top, a long main room below with a counter and a red rug. a diagonal wall cuts a triangular nook with a round table off the bottom left corner, with an opening wide enough to walk. the bay holds a reading nook. posts at every junction, red curtains at every window, warm plank floors.

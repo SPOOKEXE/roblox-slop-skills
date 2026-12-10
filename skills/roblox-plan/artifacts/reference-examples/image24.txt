@@ -1,0 +1,40 @@
+reference sheet: field hospital house, curved corner (example)
+
+the user's ask (practice, assumed): "a field hospital in a house, curved wall like this"
+references: image24.png (516x387, a top-down painted map of a wooden house used as an infirmary, with a curved outer wall, in a forest)
+reading of the ask: keep the curve, the L-shape and the infirmary story. confirmed with the user: assumed, default stated.
+
+EXPANSION
+- footprint: an L. the inner corner of the L is a smooth quarter-circle wall instead of a right angle, curving from the bottom wing into the right wing.
+- rooms:
+  - top left: dining, a table with blue plates and chairs.
+  - center: the ward, green cots set at loose angles, a few on the floor, an aisle through them.
+  - top right: a small room with a red rug and a desk, split by a short wall.
+  - right: a storage strip with a bench.
+  - bottom left: a bedroom with a red bed and a round red rug.
+- walls: dark stone outer walls (#3C3B34) with posts, wood floors; candles as small light points spread through the ward.
+- outside: a rough door on stilts at the bottom, blue flowers by the curved wall, a cart at the curve.
+- signature details: the quarter-circle inner wall, cots at loose angles, small candles across the ward.
+
+JUDGEMENT
+| trait | good or bad | why | action |
+| curved inner corner | good | a soft shape that reads as special; flows the outside path around it | keep |
+| cots at loose angles | good | an emergency, not a showroom; story in the layout | keep |
+| candles spread | good | dim, scattered light fits the mood | keep |
+| aisle through the ward | good | walkable | keep, wide enough for a character |
+| curve made of visible flat panels | bad risk | reads as cheap | enough segments for the camera distance, posts or trim at joints |
+
+ROBLOX FIT
+- the curve: 6 to 10 short wall segments around the arc for a quarter circle, generated (`roblox-environment` artifacts/wall-path.luau), or one curved mesh for a hero building.
+- floors under a curve: one floor part extended under the arc, hidden by the walls.
+- candles: a few PointLights only, most candles emissive without lights.
+
+THE DELTA
+- keep: the curve, the loose cots, candles, the L.
+- change: nothing.
+- fix: curve segment count for the camera distance.
+- add: the infirmary's landmark ring outside (a supply tent, a well, a stretcher).
+- remove: nothing.
+
+ONE-PARAGRAPH SPEC
+an L-shaped wooden house turned infirmary, its inner corner a smooth quarter-circle wall of about eight segments with trim at the joints. inside: a ward of green cots at loose angles with an aisle through them, a dining room with blue plates, a bedroom with a red bed and round rug, a small office and a storage strip. candles spread dim light across the ward. outside: blue flowers along the curve, a cart, a raised door at the bottom, a supply tent and a well.
