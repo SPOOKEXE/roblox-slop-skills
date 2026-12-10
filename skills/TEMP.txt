@@ -324,10 +324,40 @@ and then you need to polish on top of this as well:
 # hyper-polish
 
 every solvable piece climbs the polish ladder. each step ends with screenshot-verification (shots + fresh critic) before the next step starts.
-1. blockout: shape, scale, layout in grey parts. scale is checked next to a standard character here.
-2. pass: materials, colors, main details.
-3. hero: wear, story details, small bits, final lighting check.
-problems found late cost the most (bad scale found at hero step means redoing everything above it), so each step is clean before climbing.
+1. blockout: the simple base. plain shapes, right scale, right layout. scale is checked next to a standard character here.
+2. detail and vary: add detail to the base, then make a few variants of it by changing some parts (worn, broken, taller, different trim).
+3. combine and layer: combine the variants into clusters that look better together than any single piece, then stack the finishing layers (lighting, ambient particles, foliage, sound, secondary motion).
+problems found late cost the most (bad scale found at step 3 means redoing everything above it), so each step is clean before climbing.
+
+the big jump in quality comes from step 3. one detailed piece looks fine. variants combined, with several finishing layers stacked on top, look awesome. each layer alone is a small gain, and stacked together they add up to a big one.
+example, a voxel world: flat colored cubes (1) -> textured blocks, trees, a hotbar (2) -> grass blades and flowers poking over block edges, soft lighting and shadows, detailed creatures, mixed biomes (3).
+
+### small details stack into the big picture
+
+no single detail makes a scene. many small ones together do. every finished piece is checked against each layer below, asking "would this layer make it better here?"
+- lighting: technology (Future/ShadowMap), sun angle and time of day, point/spot/surface lights on lamps, windows and fires, shadows, Atmosphere (density, haze, glare), Bloom, ColorCorrection, SunRays, DepthOfField.
+- particles: ambient dust, embers, ash, falling leaves, fireflies, rain, snow, drifting fog, flies around trash.
+- vfx: muzzle flashes, impacts and sparks, smoke, fire, trails and beams, hit flashes, screen effects (camera shake, blur on hit).
+- surface detail: decals and textures for grime, cracks, stains, puddles, wet surfaces, and material variation so no two surfaces read the same.
+- small props: debris, litter, wires, signs, posters, plants growing through cracks.
+- motion: swaying foliage and lights, flickering bulbs, spinning fans, drifting clouds, idle breathing and fidgets on characters.
+- sound: ambient beds (wind, distant sirens, birds), positional sounds on props (buzzing lights, dripping water), feedback sounds on every action.
+- ui feedback: hover states, button tweens, damage numbers, hit markers.
+each layer gets its own enable/disable option and goes through detail vs performance, since particles, lights and shadows are where frame rate goes first.
+
+### ladder per domain
+
+the same three steps apply everywhere:
+- building: blocky placeholder parts for mass and layout (1) -> swap in detailed kit pieces with variants (2) -> combine into clusters, tune density, add set dressing, lighting and atmosphere (3).
+- city zones: districts as flat colored rectangles with main roads (1) -> block types, landmarks, side streets, what each zone is for (2) -> transitions between zones, variety per block, story spots, sightlines to landmarks (3).
+- modeling: primitive silhouette (1) -> detail, materials, variants like clean/worn/broken (2) -> kits and combos (stacked crates, gun + scope + mag combos) shown in context (3).
+- animation: key poses that read clearly on their own (1) -> in-betweens and easing between those poses (2) -> overlap and secondary motion (head, cloth, breathing, weight shift), layered with other animations that play at the same time (3).
+- visual scripting: the base feature working plainly (1) -> each visual feature added on its own (tweens, particles, sounds, camera shake), each with an enable/disable option (2) -> all features combined and tuned together (3). toggle layers on and off in screenshots to show each one helps.
+- codebase layout: client/server/shared folders and module names as empty boxes, with what talks to what (1) -> each module filled out with its interface, config and tests (2) -> modules linked together with linked tests, profiling hooks and logging (3).
+
+### show each step
+
+take the same shots at the end of every step and keep them side by side. each step should look clearly better than the one before. if a step looks no different, it was not worth doing, or it was done wrong.
 
 ### polish alone, then polish in place
 
@@ -339,7 +369,7 @@ same for code: a module passing its own tests still needs the linked tests from 
 rank pieces by how much the player sees them, and spend polish there:
 - hero: spawn area, main streets, weapons in hand, main character animations. full ladder plus extra critic rounds.
 - common: props and kit pieces used everywhere. full ladder once, then reused everywhere. polish pays most here, every copy in the game gets better.
-- background: far buildings, skyline, out-of-reach areas. ladder up to pass, judged only from player distance.
+- background: far buildings, skyline, out-of-reach areas. ladder up to step 2 (detail and vary), judged only from player distance.
 
 # orchestrate
 
