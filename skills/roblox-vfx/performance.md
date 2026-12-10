@@ -20,6 +20,8 @@ defaults, unless the game notes set others. live particles = Emit counts plus `R
 - keep big sprites short-lived and few. fade them before they fill the screen.
 - effect lights: Range 16 or less, shadows off, lit for 0.1 to 0.3s. a long-lived light belongs to the environment, not the effect.
 - textures: 256 to 512 px for sprites, 1024 only for hero flipbooks. reuse sheets across effects, since every unique texture costs memory.
+- emitter property changes are costly. set an emitter's properties once per effect and drive it with `:Emit(n)` or `Enabled`; never rewrite Rate, Color, Size or Transparency every frame on many emitters.
+- particles, decals and textures batch poorly, so each emitter adds draw calls. one emitter with more particles beats many emitters with few.
 - server: zero cosmetic instances.
 
 ## graphics level scaling

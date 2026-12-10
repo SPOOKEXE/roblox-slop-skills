@@ -6,6 +6,8 @@ how to build layouts that hold their shape on every screen. bugs and their fixes
 
 - AbsoluteSize = Scale × the parent's AbsoluteSize + Offset. Scale is relative to the parent, not the screen.
 - Scale for containers that should follow the screen. Offset for atoms that should keep a fixed size (icons, strokes, padding), multiplied by a root UIScale.
+- raw Offset with no UIScale above it is a layout for one screen only: right on the dev monitor, tiny on a TV, cut off on a phone.
+- the helper classes do the rest, so sizes need no per-device math: UIAspectRatioConstraint (keeps a shape), UISizeConstraint (min and max size), UITextSizeConstraint (min and max text), UIScale (one multiplier per tree), UIPadding, and the layouts (UIListLayout, UIGridLayout, UIFlexItem, AutomaticSize).
 - AnchorPoint and Position Scale use 0, 0.5 or 1, plus an Offset for the margin. anchor to the corner or edge the element belongs to: a bottom-right button is AnchorPoint (1, 1) at Position (1, -16, 1, -16).
 - name design dimensions as constants (PANEL_WIDTH = 420 at the 1920x1080 reference) instead of magic Scale numbers.
 - keep trees shallow. Scale compounds through nesting: four nested 0.8 frames leave the leaf at 41%.

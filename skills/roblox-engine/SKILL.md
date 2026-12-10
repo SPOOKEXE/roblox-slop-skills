@@ -1,6 +1,6 @@
 ---
 name: roblox-engine
-description: Roblox engine reference for agents. Use when writing or reviewing anything that touches Roblox APIs, client-server, remotes, attributes, characters, streaming, raycasts and spatial queries, collision groups, pathfinding, RunService, tweens, CollectionService tags, the studio mcp, or when unsure how Roblox behaves.
+description: Roblox engine reference for agents. Use when writing or reviewing anything that touches Roblox APIs, client-server, remotes, attributes, characters, streaming, raycasts and spatial queries, collision groups, pathfinding, RunService, tweens, CollectionService tags, engine performance (draw calls, shadows, npc and humanoid cost, replication volume), the studio mcp, or when unsure how Roblox behaves.
 ---
 
 # roblox-engine
@@ -13,6 +13,7 @@ side files, read when the task touches them:
 - [spatial.md](spatial.md): raycasts, shapecasts, overlap queries, query params, collision groups, network ownership, movers, pathfinding.
 - [networking.md](networking.md): command protocols, client-claimed hits and progress, replicated timers and secrets, data shapes and getters.
 - [runtime.md](runtime.md): RunService frame phases, deferred signals and threads, tweens, tag components, the server authority model.
+- [performance.md](performance.md): scenery settings (anchoring, shadows, transparency, lights), draw calls and instancing, clusters, moving many parts, humanoid and npc cost, replication volume, frame events and memory cleanup, workspace organisation.
 
 ## references
 
@@ -171,7 +172,7 @@ everything that saves, sells, teleports or talks across servers is in `roblox-pl
 ## animation
 
 - play animations through the Animator inside the Humanoid (or an AnimationController for non-humanoids).
-- the local player's character animations play on the client and replicate. npc animations play on the server.
+- the local player's character animations play on the client and replicate. npc animations play on the server by default; in crowds, create the npc's Animator on the client and animate there, only for npcs near the player ([performance.md](performance.md)).
 - priorities, low to high: Core, Idle, Movement, Action, Action2, Action3, Action4. a higher priority overrides lower ones on the joints it animates.
 - AnimationTrack:AdjustWeight blends tracks at the same priority. use it for aim/lean/run mixes.
 - a keyframe row only drives the joints it has keys for. joints with no keys stay free for other animations to drive (legs-only run + upper-body aim).
@@ -189,6 +190,7 @@ everything that saves, sells, teleports or talks across servers is in `roblox-pl
 - turn CanCollide, CanTouch and CanQuery off on decorative parts that do not need them. this saves physics and query cost.
 - CanTouch off on any part, colliding or not, unless touch events involve it: its own `.Touched` or `.TouchEnded`, or another part's touch that must register hitting it (both sides need CanTouch on). the real saving is CanTouch and CanCollide both off. details: [spatial.md](spatial.md).
 - Anchored on everything static.
+- CastShadow off on small parts, foliage, background props and every invisible part.
 - materials: built-in materials plus MaterialVariants for custom looks. SurfaceAppearance for pbr textures on meshes.
 - reuse meshes and textures. the same mesh id used many times is cheaper than many unique meshes.
 - packages keep shared kit pieces in sync across places.
@@ -215,7 +217,8 @@ everything that saves, sells, teleports or talks across servers is in `roblox-pl
 - Script Profiler: cpu time per script/function.
 - Stats and the network tab: replication traffic per remote.
 - profile before optimising, and test on a low-end phone in the Device Emulator and a real device.
-- common lag sources: too many unanchored parts, server tweens, per-frame remotes, Touched spam, per-frame spatial queries over the whole map, huge unions, unique meshes everywhere, too many shadow-casting lights.
+- common lag sources: too many unanchored parts, server tweens, per-frame remotes, Touched spam, per-frame spatial queries over the whole map, huge unions, unique meshes everywhere (a scene imported at once), too many shadow-casting lights, big lights that move, layered transparency, Humanoids on npcs that do not need them, server-side npc animation in crowds, connections and per-player tables never cleaned up.
+- what to change for each, and why: [performance.md](performance.md). the settings audit: `roblox-verify` render-audit.luau.
 
 ## security
 

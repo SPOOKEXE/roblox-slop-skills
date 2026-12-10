@@ -18,6 +18,7 @@ no optimisation without a number before and after, taken the same way.
 - one Heartbeat connection per system that loops over its entities, never one connection per entity.
 - spatial lookups (a grid or `GetPartBoundsInRadius`) over all-pairs distance checks.
 - spread work across frames: update a quarter of the npcs each frame, recompute paths on a timer, not on every step.
+- the frame events (`RunService.PreAnimation`, `PreRender`, `PreSimulation`, `PostSimulation`, `Heartbeat`) fire every frame. expensive work tied to them without a rate limit repeats every frame; put it on an accumulator or an event.
 - cache what does not change: service references at the top of the module, instance references once (not `FindFirstChild` per frame), config rows by id.
 - the biggest bar in the MicroProfiler first. leave cold code alone.
 
@@ -53,5 +54,7 @@ no optimisation without a number before and after, taken the same way.
 ## memory
 
 - leaks come from connections never disconnected, per-player tables never cleared on leave, and caches with strong keys on instances. use a cleanup object per owner and weak-keyed caches.
+- a connected callback, and everything it references, is never collected while connected. it ends by `:Disconnect()`, by destroying the instance that owns the event, or by destroying the script.
+- `playerInfo[player]` style tables are removed on `PlayerRemoving`. `Workspace.PlayerCharacterDestroyBehavior` destroys player objects and characters after leaving (`roblox-engine` performance.md).
 - `Destroy()` what you create. a destroyed instance still held in a table stays in memory.
 - check with heap snapshots after several join and leave cycles. memory that only grows is a leak.

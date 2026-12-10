@@ -85,7 +85,9 @@ every round records part count, triangle count where relevant, and frame rate in
 
 fill the map to its worst case early (every plot built, every spawn active) and measure. re-measure after every dense content pass (a forest, a scatter, a new biome): mass placement is where frame rate goes.
 
-detail that breaks a budget is swapped for cheaper detail (decals over parts, meshes over unions, fewer shadow-casting lights, streaming-friendly grouping, simpler collision fidelity, impostors for distant mass). triangle count is not the whole cost: many tiny or thin triangles on screen cost far more than the same count of big ones (`roblox-environment` modeling.md, triangle size). to find a cause, change one setting per test and measure before and after.
+after a content pass, run [artifacts/render-audit.luau](artifacts/render-audit.luau) in edit mode and paste its summary line: duplicate MeshIds that block batching, shadows on tiny or invisible parts, non-Box collision on non-collide meshes, CanTouch left on with collision off, Precise meshes, layered transparency, stray unanchored parts, oversized Models and leftover AnimSaves. what each one means: `roblox-engine` performance.md.
+
+detail that breaks a budget is swapped for cheaper detail (decals over parts, meshes over unions, fewer shadow-casting lights, CastShadow off on small and invisible parts, streaming-friendly grouping, simpler collision fidelity, impostors for distant mass). triangle count is not the whole cost: many tiny or thin triangles on screen cost far more than the same count of big ones (`roblox-environment` modeling.md, triangle size). to find a cause, change one setting per test and measure before and after.
 
 ## checklists
 
@@ -107,6 +109,7 @@ detail that breaks a budget is swapped for cheaper detail (decals over parts, me
 
 run in the Device Emulator, and say it is the emulator, not a physical device.
 - small phone landscape and portrait, a notched phone (safe area), a tablet, then back to desktop.
+- on each device, check every element's AnchorPoint, Position and Size together: it stays pinned to its edge, keeps its shape, stays inside the safe area, and does not shrink below a tappable size or grow into a wall.
 - scroll to the bottom of every page.
 - lists with empty data, zero quantity, duplicates and invalid rows.
 - switch between touch and desktop mid-flow: drafts survive and menus stay open.
@@ -162,6 +165,7 @@ example code and templates. copy and adapt them, they are starting points, not f
 - [playtest.md](playtest.md): playtest modes, the mcp loop, multi-client tests with StudioTestService, the evidence block
 - [artifacts/capture-steps.md](artifacts/capture-steps.md): the capture run with the studio mcp tools
 - [artifacts/playtest-check.luau](artifacts/playtest-check.luau): execute_luau snippet: waits for systems, runs checks, counts output errors and warnings, returns one summary line
+- [artifacts/render-audit.luau](artifacts/render-audit.luau): execute_luau snippet for edit mode: scene settings that cost frame time for nothing (instancing, shadows, collision, touch, Precise, overdraw, unanchored, big models, AnimSaves), as one summary line
 - [artifacts/world-audit.luau](artifacts/world-audit.luau): execute_luau snippet for edit mode: floating models, blocked paths and spawns, terrain through roads, z-fighting blocks, as one summary line
 - [artifacts/perf-snapshot.luau](artifacts/perf-snapshot.luau): prints frame rate, frame times, counts and network for the budget check
 - [artifacts/compare-board.py](artifacts/compare-board.py): builds a labelled comparison board (rows of before and after, rounds or variants) from captured shots, run with uv and pillow
