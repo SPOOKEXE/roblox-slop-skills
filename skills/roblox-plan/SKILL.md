@@ -1,0 +1,109 @@
+---
+name: roblox-plan
+description: Plan a Roblox game or system before building. Use when starting any Roblox feature, system or map: grilling the user on decisions, gathering design references, writing the style brief, and breaking the work into a dependency graph of solvable pieces.
+---
+
+# roblox-plan
+
+planning ends with three things written into the **game notes**: the decisions (`decisions.md`), the **style brief** (`style-brief.md`) and the piece graph (`pieces.md`).
+
+## 1. grill the plan
+
+repeat until the **frontier** is empty:
+- grill the plan
+- expand the plan
+- polish the plan
+
+grilling works as a design tree: every decision branches into the decisions that hang off it.
+- each round, grill the frontier: every open decision whose parent decisions are already settled.
+- facts (what services exist, what the place already has, how an api behaves) you look up yourself, with `roblox-engine` and the docs.
+- decisions (gameplay, style, ui flow, scope) go to the user as numbered questions, each with your recommended answer.
+- the plan is ready when every branch is visited and nothing is silently assumed.
+
+### expanding a system
+
+for every system, answer what, how, where, who and why, then expand each answer. example, "make a gun system":
+- what: client side, server side, the communication between them.
+- how: the server holds bullet data and validates every shot. the client does gun visuals, animations and shoot requests. remotes are the bridge. the feel needs weighted animations, sounds and muzzle flashes, so expand across visuals, audio, code and physics.
+- where: client in StarterPlayerScripts, server in ServerScriptService, shared modules and remotes in ReplicatedStorage.
+- who: the player drives the client, the server owns truth, RemoteEvents connect them.
+- why: players need an interface, the server needs an interface, and a bridge connects them.
+
+then expand again:
+- what does the server track, and what do bullets do?
+- how is the code structured: ecs, a projectile module that handles any projectile, a gun and equip system?
+- which visuals does each client draw for itself and for others?
+- how is each part verified: server prints and dumps, client screenshots, automated remote tests?
+- what debug output is needed first, and what gets cleaned up once each part works?
+
+### the design lenses
+
+run every system through these lenses. each domain skill has the full version.
+
+| lens | scripting | ui | animation | audio | gameplay |
+|---|---|---|---|---|---|
+| depth layers | core / service / adapter | hud / world / menus | primary / secondary / tertiary | sfx / ambience / music | seconds / minutes / days |
+| one focal point | one main job per module | one main thing per screen | one key pose | one lead sound | one core loop |
+| leading lines | one-way data flow | guide to the next action | anticipation | sound cues | pull to the next goal |
+| rhythm | same module shape | same spacing scale | shared cadence | tempo follows pacing | tension and rest |
+| every light has a source | logged causes | numbers from server state | motion has a cause | sound has a source | visible causes |
+| warm against cool | hot vs cold paths | one accent color | fast vs slow | loud vs quiet | tense vs safe |
+| landmark ring | supporting systems | supporting states | transitions, cancels | layered events | supporting features |
+| edges hold detail | boundaries | empty/error states | blends | fades, ducking | edge players |
+| clusters of mixed size | varied module depth | varied element size | big and small motion | big and small sounds | varied waves and drops |
+| nature rules | config-driven | layout objects | procedural rules | reactive rules | world-state rules |
+| level of development locks facts | interfaces first | flow first | key poses first | event list first | core loop first |
+
+the **landmark ring** matters most when expanding: a core system arrives with its supporting systems planned. a gun system brings ammo, reload, hit validation, hit feedback, killfeed, stats, shop entries and debug commands. a car system brings lights, doors, horn, engine sounds, gears (manual and automatic), damage and config for all of them. think past the obvious list.
+
+## 2. design references
+
+- ask the user for pictures of the design or theme they want.
+- search for reference images.
+- look at other work in the session to see what style is wanted.
+- otherwise pick a design that fits the concept and theme the user describes. dark, horror, scary => gothic, zombie apocalypse, haunted house, or dirty and gritty. build around the idea.
+
+when looking at references, name what makes them work (depth layers, focal point, light sources, color accents, edge detail) with the `roblox-environment` terms, so the build copies the ideas, not the exact image.
+
+done = `style-brief.md` written before any visual building:
+- theme, era, palette, materials, lighting mood
+- detail level (stylised vs realistic)
+- ui style (fonts, shapes, textures, icon style, how much ui lives in the world vs on screen)
+- the references used
+
+## 3. break it into pieces
+
+- take the high level idea and break it into steps, then break those into steps.
+- write each **piece** down with what blocks it (the pieces that must be done first).
+- the build frontier is every piece whose blockers are all done. those can start now, in parallel.
+
+keep breaking down until every piece is a **solvable piece**:
+- one domain (scripting, building, modeling, ui, animation, audio, vfx, or gameplay)
+- fits in one agent session
+- can be checked alone, with its own done criteria and **shot list**
+- has a clear done
+
+a piece that fails any of these gets broken down again.
+
+examples:
+- "zombie apocalypse city": city -> districts (downtown, suburbs, military checkpoint) -> street blocks -> facade kit, prop kit, wrecked vehicles, ground (roads, cracks, puddles), lighting mood. a wrecked car -> body, smashed glass, rust and blood decals, open door, flat tire. "wrecked car" is solvable. "zombie city" is not.
+- ui: ui -> theme module + shared components -> screens (hud, inventory, shop, menus) -> each screen's states and transitions. a shared button with all its states is solvable. "the shop ui" is not.
+- car system for a city rp game: car chassis standard (blocked by nothing), car models that fit the chassis (blocked by the standard), multiplayer chassis code (blocked by the standard). the standard is the only frontier piece at the start. once it is done, models and code run in parallel.
+
+give each piece a **polish tier** (see `roblox-polish`).
+
+done = `pieces.md` lists every piece with its domain, blockers, polish tier and status, and every piece is solvable.
+
+## 4. build order
+
+build **tracer bullets** first: the thinnest path that works end to end (click -> remote -> server check -> state change -> client visual), verified in studio. then widen one feature at a time, verifying each before the next. a working thin system beats a wide one that has never run.
+
+repeat until every piece meets its done bar:
+- build
+- verify
+- polish
+
+## artifacts
+
+example code and templates. copy and adapt them, they are starting points, not finished systems.
+- [artifacts/plan-example.md](artifacts/plan-example.md): a finished plan for a door system: decisions, lenses, pieces, tracer bullet

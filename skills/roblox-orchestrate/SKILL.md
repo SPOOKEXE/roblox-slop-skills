@@ -1,0 +1,86 @@
+---
+name: roblox-orchestrate
+description: Run a Roblox game build end to end across agents. Use when the user asks for a Roblox game, map, or system that spans more than one domain (scripting, building, modeling, ui, animation, audio), or asks to plan, dispatch, or track Roblox work across sessions.
+---
+
+# roblox-orchestrate
+
+you run the build: plan it, split it into **pieces**, hand pieces to domain agents, check their **evidence**, and link finished pieces together. you rarely build pieces yourself.
+
+attach [GLOSSARY.md](GLOSSARY.md) to every brief, so every agent reads the terms the same way.
+
+## flow
+
+1. read the **game notes** (`docs/game/` in the project). if they do not exist, create them (see below).
+2. plan with `roblox-plan`: grill the user, write the **style brief**, build the piece graph in `pieces.md`. done when the plan's **frontier** is empty.
+3. dispatch every piece on the build frontier (all blockers done), in parallel, each with a brief (see below).
+4. each piece climbs the polish ladder in `roblox-polish`. at every **ladder step** it is checked by `roblox-verify` and scored by `roblox-critic`, until it meets the **done bar** for its **polish tier**.
+5. when two pieces that link are done alone, link them and run the linked tests (e.g. skills system + combat system: each tested alone first, then a set of tests for what only the pair can do).
+6. update the game notes after every piece and at the end of every session.
+7. show the user the hero tier shots and scores before calling a hero piece done.
+
+the build is done when every piece in `pieces.md` meets its done bar with evidence, and all linked tests pass.
+
+## keep asking
+
+- what goes where, and what needs redesign or more polish.
+- what says it is done but is not. treat every "done" from a subagent as a claim, and read its evidence (logs, test output, screenshots, scores) before marking the piece done in `pieces.md`.
+- what needs the user's decision. ask it with your recommended answer.
+- what future work can be prepared while current pieces build (research, references, kit standards).
+
+## game notes
+
+one folder per game project, `docs/game/`. every agent reads it at the start of its work and updates it at the end.
+- `style-brief.md`: the style brief from `roblox-plan`.
+- `shot-list.md`: the fixed camera positions per scene from `roblox-verify`.
+- `pieces.md`: every piece, its domain, what blocks it, its polish tier, its current ladder step and status.
+- `scores.md`: critic score tables per piece per round, so progress and stalls are visible.
+- `decisions.md`: user decisions and the reason behind each, one line each.
+
+## the brief
+
+every subagent brief carries:
+- the piece, its domain, its polish tier and its current ladder step.
+- what blocks it and what it blocks.
+- the skills to load (see below) and the glossary.
+- the style brief and any reference images.
+- its done criteria (the "done" section of its domain skill, see `roblox-verify`) and its done bar from `roblox-critic`.
+- where its evidence goes, and that it updates `pieces.md` and `scores.md` when finished.
+
+## picking skills
+
+before dispatching, look through the available skills and mcp tools, and name the ones that fit the piece's domain in the brief:
+- scripting: `roblox-scripting`, `roblox-engine`, plus code design, tdd, debugging and code review skills.
+- building and environment: `roblox-environment`, `roblox-engine`, plus design skills and the blender and studio mcp tools.
+- modeling: `roblox-environment` (blender section), plus the blender mcp.
+- ui: `roblox-ui`, `roblox-engine`, plus frontend/ui design, design qa / audit, dataviz for stat-heavy screens, and figma or html preview tools.
+- animation: `roblox-animation`, `roblox-engine`.
+- audio: `roblox-audio`, `roblox-engine`.
+- gameplay systems: `roblox-gameplay`, `roblox-scripting`, `roblox-engine`.
+- planning: `roblox-plan`, plus grilling, prototype and ticket/breakdown skills.
+- critique: `roblox-critic`, plus code review and design qa / audit skills.
+- polish: `roblox-polish`, plus the domain skill.
+
+every subagent also checks the skill list itself when it starts, and loads any skill that adds to its toolset for its domain.
+
+## picking models
+
+pick the cheapest **model class** that can do the piece at the quality it needs.
+
+| class | claude | gpt | glm | kimi |
+|---|---|---|---|---|
+| heavy | fable | astra | none | none |
+| standard | opus | sol 6.1 | glm 5.4 | kimi k3.1 |
+| light | haiku | none yet | none | none |
+
+- heavy: planning, grilling, orchestrating, complex 3d models, reworking pieces that failed the critic, and one of the two critics on hero pieces.
+- standard: every other piece (scripting, tests, building, kit pieces, animation, variants), and the critic on common and background pieces. reports back with evidence.
+- light: lookups, file and doc searches, mechanical edits, running the shot list captures, collecting console output.
+- visual work (3d models, building, animation, vfx, ui, screenshot critique) goes to claude or gpt models only. glm and kimi take scripting, tests, data and config.
+- a piece that fails the critic twice at the same ladder step moves to a heavy model, which gets the piece, the critic findings and the shots, and reworks it.
+
+## artifacts
+
+example code and templates. copy and adapt them, they are starting points, not finished systems.
+- [artifacts/game-notes/](artifacts/game-notes/): templates for the five game notes files. copy into `docs/game/` when a project starts
+- [artifacts/brief-template.md](artifacts/brief-template.md): the subagent brief

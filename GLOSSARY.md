@@ -1,0 +1,64 @@
+# Roblox Slop Skills
+
+Skills that take a Roblox game idea from plan to polished, verified build, split across agents by domain.
+
+## Work
+
+**Piece**:
+One unit of work on the dependency graph, in one domain.
+_Avoid_: task, ticket, job
+
+**Solvable piece**:
+A **Piece** small enough to build in one agent session and check alone against its own **Done bar**.
+_Avoid_: atomic task
+
+**Frontier**:
+Every **Piece** or open decision whose blockers are all done, so it can start now.
+
+**Tracer bullet**:
+The thinnest end-to-end version of a system that works, built before anything is widened.
+_Avoid_: MVP, prototype
+
+**Evidence**:
+Logs, test output, screenshots or profiler numbers that prove a **Piece** works. A claim without it is not done.
+_Avoid_: proof, confirmation
+
+## Polish
+
+**Ladder step**:
+One of the three stages every **Piece** climbs: blockout, detail and vary, combine and layer.
+_Avoid_: pass, level, phase
+
+**Polish tier**:
+How much polish a **Piece** gets, set by how much the player sees it: hero, common or background.
+_Avoid_: priority, quality level
+
+**Style brief**:
+The short written description of theme, palette, materials, lighting, detail level and ui style that all visual work is judged against.
+_Avoid_: art direction doc, mood board
+
+**Landmark ring**:
+The surroundings or supporting systems a central thing needs to work and to look believable.
+
+## Verification
+
+**Shot list**:
+The fixed camera positions reused every round, so before and after screenshots show the same view.
+
+**Critic**:
+A fresh subagent that scores a **Piece** from its **Evidence**, the **Style brief** and a rubric, without the builder's notes.
+_Avoid_: reviewer, judge
+
+**Done bar**:
+The minimum **Critic** score per metric for a **Polish tier**, with no major findings left.
+_Avoid_: acceptance criteria, quality gate
+
+## Models
+
+**Model class**:
+A group of AI models matched to work by difficulty: heavy, standard or light.
+_Avoid_: model tier
+
+**Game notes**:
+The per-project folder of lasting state (**Style brief**, **Shot list**, the **Piece** graph, scores, decisions) that every agent reads at the start and updates at the end.
+_Avoid_: memory, scratchpad
