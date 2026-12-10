@@ -5,6 +5,7 @@ Collection of tailored skills for different parts of the Roblox workflow with or
 
 | skill | job |
 |---|---|
+| `start-anything` | router: reads the environment and stage, loads the few skills it needs with a focus line each, borrows skills across environments, and the repo docs layout |
 | `roblox-orchestrate` | runs the build: game notes, briefs, skill and model picking, evidence checks, working with the user and shared Studio |
 | `roblox-plan` | grilling, design references, style brief, piece graph |
 | `roblox-new-content-explore` | new content ideas: the gap, research, idea generators, fit check, idea cards, cheap kill tests |

@@ -19,6 +19,14 @@ Every **Piece** or open decision whose blockers are all done, so it can start no
 The thinnest end-to-end version of a system that works, built before anything is widened.
 _Avoid_: MVP, prototype
 
+**Route**:
+The few skills a task loads for its current stage: one primary, up to two supporting, reference on demand, each with a **Focus line**. Re-picked when the stage changes.
+_Avoid_: loadout, skill list
+
+**Focus line**:
+One line naming which part of a skill applies to this work and which to skip, so a skill from another environment can be borrowed.
+_Avoid_: filter, scope note
+
 **Slice**:
 The smallest playable version of the core loop in one **Zone**, greyboxed and played by the user before the game widens.
 _Avoid_: demo, MVP

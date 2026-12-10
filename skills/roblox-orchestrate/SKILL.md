@@ -99,7 +99,7 @@ before dispatching, look through the available skills and mcp tools, and name th
 - critique: `roblox-critic`, plus code review and design qa / audit skills.
 - polish: `roblox-polish`, plus the domain skill.
 
-every subagent also checks the skill list itself when it starts, and loads any skill that adds to its toolset for its domain.
+every subagent also checks the skill list itself when it starts, and loads any skill that adds to its toolset for its domain. `start-anything` is the router for that check: one primary skill, up to two supporting, and a focus line for each.
 
 ## picking models
 
