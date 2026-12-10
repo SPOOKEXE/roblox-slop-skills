@@ -22,4 +22,4 @@
 - done criteria: the "done" section of <domain skill>
 - done bar: <score> on every metric (roblox-critic), no major findings
 - evidence goes to: <path>
-- when finished: update pieces.md status and evidence, then report back with the evidence paths
+- when finished: update pieces.md status and evidence, update systems.md and any doc the change touched, commit one change per commit, then report back with the evidence paths

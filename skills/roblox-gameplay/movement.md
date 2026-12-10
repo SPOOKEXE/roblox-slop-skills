@@ -14,6 +14,8 @@ tune from these in a playtest:
 ## one owner for speed
 
 - one modifier stack sets WalkSpeed: base speed times every active multiplier (sprint, slow, carry weight), recomputed when any changes. two scripts writing WalkSpeed directly always fight.
+- stat gains apply while moving: when a stat that drives movement changes past a relative threshold (about 5%), the server re-pushes the movement profile at once, so the player feels what they just earned. not at the next spawn or round.
+- timing windows (jump buffers, perfect-hit windows, lane changes) are written in seconds and converted to distance by current speed, so feel holds when speeds differ by orders of magnitude.
 - states like stunned, dashing and knocked down come from one owner (the timed-state artifact). movement reads them, it does not keep its own copy.
 - `Humanoid:SetStateEnabled` forbids states (FallingDown and Ragdoll off during a dash, Climbing off in a no-climb mode). `ChangeState` is for one-shot transitions.
 

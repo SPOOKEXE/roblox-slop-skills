@@ -13,8 +13,8 @@ code lives in git and syncs into Studio. the place file holds the world (maps, m
 default.project.json   game tree, ships
 test.project.json      game tree plus tests/, never ships
 src/shared/            ReplicatedStorage.Shared: rules, configs, enums, types
-src/server/            ServerScriptService.Server: one bootstrap Script, Systems/
-src/client/            StarterPlayer.StarterPlayerScripts.Client: one bootstrap LocalScript, Systems/
+src/server/            ServerScriptService.Server: one bootstrap Script, Systems/<Feature>/
+src/client/            StarterPlayer.StarterPlayerScripts.Client: one bootstrap LocalScript, Systems/<Feature>/
 tests/                 ServerScriptService.Tests: studio specs (test project only)
 lune/                  lune tests and build scripts, not synced
 ```
@@ -23,6 +23,8 @@ lune/                  lune tests and build scripts, not synced
 - `Name.meta.json` sets properties on a sibling (or on a folder via `init.meta.json`). `Name.model.json` describes a small instance tree in json.
 - services in the project file need `$className`. a folder mapped with `$path` replaces the instance's children unless `$ignoreUnknownInstances` is true, which keeps Studio-made children (maps, models) alive.
 - no spaces in file names. one extension (`.luau`) everywhere.
+- one entry script per side. every other file is a ModuleScript the loader or a sibling requires. a loose LocalScript beside the bootstrap is a second entry point with its own boot order.
+- a feature with private helpers is a folder with `init.luau` (the system) and its helpers as children, so the loader still sees one ModuleScript per system.
 - server-only code never goes under ReplicatedStorage or ReplicatedFirst. clients download everything there.
 - `rojo serve` plus the Studio plugin for live sync. `rojo build default.project.json -o build.rbxl` in ci proves the tree is valid.
 
@@ -44,6 +46,9 @@ lune/                  lune tests and build scripts, not synced
 - shared packages map into ReplicatedStorage, server-only packages into ServerScriptService or ServerStorage.
 - the generated `Packages/` folder is not committed. the lockfile is.
 - pin exact versions. every dependency is code you now own; prefer a 50-line module of your own over a package for small jobs.
+- one library per job (signal, promise, ui framework, data). a second one for the same job is migrated onto the first or removed.
+- a declared package nothing requires is removed in the same change that stopped using it. a vendored or renamed copy of a package is still that package: it is not committed, and it counts as the one library for its job.
+- a wrapper module that only forwards to a package is merged into its callers.
 
 ## lune
 

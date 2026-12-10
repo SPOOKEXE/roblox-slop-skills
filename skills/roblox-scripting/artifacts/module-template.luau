@@ -46,8 +46,9 @@ function Module.DoMainThing(thing: Thing): (boolean, string?)
 	return ok, reason
 end
 
-function Module.Init()
-	-- create state, require other modules. no cross-module calls yet.
+function Module.Init(_siblings: { [string]: any })
+	-- create state. resolve each sibling once into a typed local (Wallet = siblings.Wallet :: Types.WalletApi),
+	-- never by string later. a missing sibling errors at boot. no cross-module calls yet.
 end
 
 function Module.Start()

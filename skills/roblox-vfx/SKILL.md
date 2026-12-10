@@ -62,6 +62,7 @@ a hero impact adds a shockwave ring, debris, a lingering mark and a second smoke
 - effects live as templates in `ReplicatedStorage.VFX`, one Model each, with an invisible anchored root part and Attachments holding the emitters, beams, trails, lights and sounds.
 - authored in Studio, tuned by attributes (burst count, delay, stream duration, max lifetime, pool size), so tuning needs no code change. `vfx-player.luau` reads them.
 - one template per effect variant family. a crit or rarity variant is a second template or an attribute, never a branch inside a giant do-everything config.
+- combinations never multiply files. actions x families (6 x 4) is one base timeline per action plus small per-family overrides (palette, texture, count), never 24 hand-written timelines. asset ids live in one assets module.
 
 ## principles
 
@@ -135,3 +136,4 @@ example code and templates. copy and adapt them, they are starting points, not f
 - [artifacts/vfx-paths.luau](artifacts/vfx-paths.luau): bezier, ring and spiral sampling, fitting a Beam to a bezier, and a seeded lightning arc
 - [artifacts/ability-timeline.luau](artifacts/ability-timeline.luau): run an ability's cues on animation markers with fallback times and clean cancel
 - [artifacts/ui-particles.luau](artifacts/ui-particles.luau): pooled 2D ImageLabel particles with one shared update loop
+- [artifacts/vfx-fade.luau](artifacts/vfx-fade.luau): one fade-out for any effect tree: scales Transparency sequences on emitters, beams and trails, fades parts and lights, then destroys

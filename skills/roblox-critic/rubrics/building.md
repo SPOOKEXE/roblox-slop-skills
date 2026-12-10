@@ -25,3 +25,6 @@ covers environments, architecture and city layout.
 - flat even lighting with no sources
 - empty patches between points of interest
 - buildings with no surroundings that explain them
+- a round's level rebuilt in view of players instead of behind a wall or countdown
+- gates that toggle collision, trapping anyone standing in them
+- world-space text that scales with its wall instead of a fixed pixels per stud

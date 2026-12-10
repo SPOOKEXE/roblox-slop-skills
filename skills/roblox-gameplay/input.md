@@ -19,7 +19,16 @@ how presses become actions. read when adding controls, touch or gamepad support,
 - every action reachable on keyboard, gamepad and touch. touch gets one on-screen button per action that matters, at most about 5, clustered under the right thumb.
 - `UserInputService.PreferredInput` switches glyphs and aim: mouse aims at the cursor, gamepad and touch aim from the screen centre or a soft target.
 - gameplay handlers ignore presses while `UserInputService:GetFocusedTextBox()` is set.
+- tap-anywhere mechanics (tap to boost, tap minigames) ignore taps that land on other UI: check `gameProcessedEvent`, or `PlayerGui:GetGuiObjectsAtPosition` for touch.
 - check with a gamepad-only and a touch-only playthrough (`roblox-verify`).
+
+## target capture
+
+aim assist for picking a lane, a target or a slot while moving. it reads intent, so it never stalls, snaps or steals a target:
+- judge each row of targets once, when its window opens.
+- project the lateral position forward under the current input and keep only targets reachable in time.
+- while steering, pick the furthest reachable target in the steer direction. when settled, pick the nearest.
+- lock input while easing onto the chosen target's centreline, then release.
 
 ## rebinding
 

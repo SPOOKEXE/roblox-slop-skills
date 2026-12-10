@@ -9,9 +9,9 @@ roblox engine knowledge for every kind of roblox work. where to look things up, 
 backend services (data, purchases, teleports, cross-server, http, compliance, chat) live in `roblox-platform`. luau language, tooling and tests live in `roblox-scripting`.
 
 side files, read when the task touches them:
-- [streaming.md](streaming.md): StreamingEnabled settings, model streaming modes, client patterns for missing instances, lod and render culling.
+- [streaming.md](streaming.md): StreamingEnabled settings, model streaming modes, client patterns for missing instances, long procedural levels, lod and render culling.
 - [spatial.md](spatial.md): raycasts, shapecasts, overlap queries, query params, collision groups, network ownership, movers, pathfinding.
-- [networking.md](networking.md): command protocols, client-claimed hits, replicated timers and secrets, data shapes and getters.
+- [networking.md](networking.md): command protocols, client-claimed hits and progress, replicated timers and secrets, data shapes and getters.
 - [runtime.md](runtime.md): RunService frame phases, deferred signals and threads, tweens, tag components, the server authority model.
 
 ## references
@@ -78,6 +78,7 @@ pick one per job and stick with it.
 - the client asks, the server decides. the client shows visuals, plays sounds, plays its own animations and predicts for feel.
 - an exploiter fully controls their own client and its network traffic. any check that only runs on the client will be bypassed.
 - the client owns its character's physics, and any unanchored parts it has network ownership of. the server checks character movement it cares about (speed, teleport, noclip into restricted areas).
+- the thing the player watches move is, or is driven by, a replicated server-known entity. a client-only stand-in for it forces hacks in streaming, spectating and server checks ([streaming.md](streaming.md)).
 
 ### where scripts go
 
@@ -181,6 +182,7 @@ everything that saves, sells, teleports or talks across servers is in `roblox-pl
 ## building, models and assets
 
 - 1 stud is roughly 0.28 m. a standard character is about 5 studs tall. check scale against a character.
+- simulate in one unit (studs) and scale only at display. two unit scales converted in many places drift apart (`roblox-scripting`).
 - MeshParts for detailed models, parts for blockouts and simple kit pieces.
 - CollisionFidelity: Box or Hull for most props, PreciseConvexDecomposition only where precise collision is needed. RenderFidelity Automatic for lod. Model.LevelOfDetail StreamingMesh keeps far landmarks visible when streamed out.
 - turn CanCollide, CanTouch and CanQuery off on decorative parts that do not need them. this saves physics and query cost.

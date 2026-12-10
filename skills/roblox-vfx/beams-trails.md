@@ -25,6 +25,7 @@ beam recipes:
 - healing tether: soft gradient Width 0.6 to 0.3, TextureSpeed 1 from healer to target, CurveSize0 2 to 4 for a gentle sag.
 - target or aim line: Static arrow texture, TextureSpeed 1, the enemy danger color.
 - telegraph sweep: a wide flat beam (FaceCamera false) along the ground, Transparency tweened from 0.8 to 0.3 as the hit nears.
+- speed lines: a set of short beams on attachments in an invisible anchored part moved to the camera every frame (bound after the last camera writer, see `roblox-gameplay` camera.md). place them at a fixed depth and scale their sideways offsets by `tan(fov / 2) / tan(baseFov / 2)` and the horizontal ones by the aspect ratio, so they stay at the screen edges when FOV or window shape changes. width and opacity scale with speed. they show while any source in a keyed set wants them (`wanted[sourceKey] = true`), so a dash ending cannot switch off a boost's lines.
 
 ## trails
 
@@ -40,6 +41,7 @@ trail recipes:
 - sword slash: attachments at blade base and tip, Lifetime 0.15, enabled between the swing start and end markers, additive core plus a darker outer trail.
 - bullet tracer: a short-lived part or attachment pair moved along the shot over 1 to 3 frames, Lifetime 0.06, Width 0.1 to 0.2. hitscan tracers can be a Beam flashed for 2 frames instead.
 - dash afterimage: limb trails enabled for the dash only, Lifetime 0.3.
+- ghost afterimage: clone the character's visible parts (anchored, no collision, one flat color) every 0.2s, 4 ghosts per dash, each living 1s from 0.3 transparency to 1. cap at 6 ghosts and 32 parts live, oldest removed first.
 
 ## paths
 

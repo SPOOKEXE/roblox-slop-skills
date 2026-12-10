@@ -41,12 +41,27 @@ Theme.Colors = {
 	Scrim = Color3.fromRGB(0, 0, 0),
 }
 
+-- the instruction look: tutorial captions, the prompt banner, guide pointers and cut-out rings.
+-- kept apart from shop and reward colors, so this look always means "do this".
+Theme.Instruct = {
+	Panel = Color3.fromRGB(10, 10, 12),
+	Text = Color3.fromRGB(255, 255, 255),
+	Accent = Color3.fromRGB(80, 220, 255),
+	Stroke = Color3.fromRGB(0, 0, 0),
+}
+
 Theme.Rarity = {
 	Common = { Color = Color3.fromRGB(170, 170, 180), Shape = "Circle" },
 	Rare = { Color = Color3.fromRGB(70, 150, 240), Shape = "Diamond" },
 	Epic = { Color = Color3.fromRGB(170, 90, 230), Shape = "Hexagon" },
 	Legendary = { Color = Color3.fromRGB(245, 175, 40), Shape = "Star" },
 } :: { [string]: Rarity }
+
+-- the one rarity lookup for every surface (reel, card, billboard, podium, odds panel).
+-- unknown names fall back to Common so a missing tier never renders blank.
+function Theme.RarityOf(name: string?): Rarity
+	return (name and Theme.Rarity[name]) or Theme.Rarity.Common
+end
 
 Theme.Fonts = {
 	Display = Font.fromName("BuilderSans", Enum.FontWeight.ExtraBold),
@@ -108,6 +123,7 @@ Theme.ToastSeconds = 4
 -- ScreenGui.DisplayOrder per layer. the menu stack adds to Menu for each open menu.
 Theme.DisplayOrder = {
 	Hud = 10,
+	Prompt = 50, -- the instruction banner, hidden while menus are open
 	Menu = 100,
 	Toast = 500,
 	Loading = 1000,

@@ -20,6 +20,7 @@ types are for two things: autocomplete that shows what a value can do, and catch
 
 - data from outside (remote arguments, datastore loads, attributes, http) is `unknown`. refine it with `typeof`/`type` checks before use. the type checker then forces the validation the server needs anyway.
 - `any` only at a deliberate boundary (a loosely typed require, a generic loader), with a one-line comment saying why.
+- siblings arrive from the loader as `any`. cast each once in `Init` to its exported api type (`Wallet = siblings.Wallet :: Types.WalletApi`), so every call after that is checked. a system that keeps siblings as `any` has no type checking at its seams.
 - `::` narrows a type the checker cannot see (`clone :: Model` after cloning a known template). never cast to silence an error you do not understand. `x :: any :: T` is a lie with extra steps.
 - after `FindFirstChild`, check for nil. after `WaitForChild` or `FindFirstChild`, use `IsA` to narrow instead of a blind cast.
 

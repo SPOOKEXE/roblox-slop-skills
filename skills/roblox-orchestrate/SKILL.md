@@ -37,11 +37,25 @@ one folder per game project, `docs/game/`. every agent reads it at the start of 
 - `scores.md`: critic score tables per piece per round, so progress and stalls are visible.
 - `decisions.md`: user decisions and the reason behind each, one line each.
 - `words.md`: the game's terms, one word per concept, so code, ui text and saves use the same names as the design.
+- `systems.md`: one row per system: what it does, the save keys it owns, its entry points (remotes, public functions), its folder. checked against the code at every piece review.
 - `evidence/<feature>.md`: a check | result table per feature, with honest caveats (simulator, not a device; lint not warning-free; baseline and final measured different things), plus the temporary test hooks that were removed.
 
 ## repo agent guide
 
 each game repo keeps an agent guide (AGENTS.md or CLAUDE.md) with the folder layout, naming and comment rules, the toolchain commands (build, lint, test), and 3 to 5 named reference files that show the house style. every brief points at it. keep it current: a guide or doc that describes something as "next" after it shipped misleads every agent that reads it.
+
+## docs
+
+- game docs describe this game's systems (owner, data, entry points), not generic pattern essays. a doc that names a module that does not exist is wrong.
+- at every piece review, check `systems.md` and any doc the piece touched against the code.
+- docs change in the same change that adds, moves or removes code.
+- a finished plan is deleted or folded into the game notes. no plan files loose at the repo root.
+
+## git
+
+- one change per commit. the subject says what and why (`trade: lock both inventories before the swap, stops a dupe`).
+- no checkpoint dumps ("before big change", "changes", "wip"). commit each finished piece of work as it lands.
+- never commit vendored packages, build output or generated files.
 
 ## the brief
 
@@ -90,5 +104,5 @@ pick the cheapest **model class** that can do the piece at the quality it needs.
 ## artifacts
 
 example code and templates. copy and adapt them, they are starting points, not finished systems.
-- [artifacts/game-notes/](artifacts/game-notes/): templates for the six game notes files. copy into `docs/game/` when a project starts
+- [artifacts/game-notes/](artifacts/game-notes/): templates for the seven game notes files. copy into `docs/game/` when a project starts
 - [artifacts/brief-template.md](artifacts/brief-template.md): the subagent brief

@@ -15,6 +15,7 @@ world-space ParticleEmitter work. 2D particles on ScreenGuis are in [ui-effects.
 - stream: `Enabled = true` with a Rate for charge-ups, auras, fire, smoke. stop with `Enabled = false` and let particles expire.
 - live particles: a stream holds about `Rate x Lifetime.Max`, a burst holds its Emit count. budget with these numbers.
 - `:Clear()` is a hard cut. use it only when resetting a pooled effect or hiding on purpose.
+- never a hand-rolled emission pump (calling `:Emit` from Heartbeat to fake a stream): it ties the rate to frame rate and fights the quality multiplier. streams use Enabled and Rate, `:Emit` is for bursts and emit-over-distance.
 - emit over distance for fast movers: count studs moved since last frame and `:Emit(math.floor(studs * perStud))`, carrying the remainder. a fixed Rate leaves gaps behind fast objects.
 
 ## properties that matter

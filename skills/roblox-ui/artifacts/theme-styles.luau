@@ -29,6 +29,9 @@ local function buildTokens(): StyleSheet
 	for name, color in Theme.Colors do
 		tokens:SetAttribute(`Color{name}`, color)
 	end
+	for name, color in Theme.Instruct do
+		tokens:SetAttribute(`Instruct{name}`, color)
+	end
 	for name, size in Theme.TextSize do
 		tokens:SetAttribute(`Text{name}`, size)
 	end

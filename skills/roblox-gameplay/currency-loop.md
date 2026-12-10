@@ -1,6 +1,6 @@
 # currency loop
 
-a currency loop is any system where the player earns currency from sources, spends it at sinks, and the spending makes their sources stronger (or buys status). tycoons, simulators, idle and clicker games are this loop as the core, and most other genres have one inside (loot and shops in a shooter, gold in an rpg). read when designing any earn and spend system. saving progress and paid items go through `roblox-platform`.
+a currency loop is any system where the player earns currency from sources, spends it at sinks, and the spending makes their sources stronger (or buys status). tycoons, simulators, idle and clicker games are this loop as the core, and most other genres have one inside (loot and shops in a shooter, gold in an rpg). read when designing any earn and spend system, random rewards, collections, milestone tracks, quest chains or a tutorial. saving progress and paid items go through `roblox-platform`.
 
 ## the loop
 
@@ -9,6 +9,7 @@ a currency loop is any system where the player earns currency from sources, spen
 - session (minutes): the next purchase costs about 1 to 3 minutes of current earning, so a goal is always in reach.
 - long term (days): prestige (rebirth), collections, rare items, the finished base.
 - pick one primary source and 1 or 2 supporting ones. the primary is what the player does most, the others give a break from it.
+- an active layer (taps, clicks) can sit on an idle tick, both paying. the server ceiling is the only cap, never a client throttle that drops taps silently. integer stats carry fractional remainders between ticks.
 
 ## sources
 
@@ -20,7 +21,7 @@ a currency loop is any system where the player earns currency from sources, spen
 | combat | kill enemies, bosses, waves, other players | pay on the server's kill confirm in the hit resolver. split by damage share. no pay from dummies, diminishing pay for spawn camping or farming one player |
 | territory | claim land, plots, zones or capture points that pay while held | the server owns ownership and capture timers. contested land needs a visible owner and a clear way to take it |
 | trade and sell | sell zones, orders, a market, player trades | prices from config or a server-side market. trades go through `roblox-platform` data.md |
-| time and social | daily rewards, playtime, friends or group boosts, codes | live-ops in `roblox-platform` live-ops.md. a bonus, never the main source |
+| time and social | daily rewards, playtime, friends or group boosts, codes | live-ops in `roblox-platform` live-ops.md. a bonus, never the main source. sized in minutes of earning (numbers) |
 
 ## sinks
 
@@ -38,6 +39,7 @@ a currency loop is any system where the player earns currency from sources, spen
 - simulate the whole curve in a pure test: time to each next purchase over a full run, with the starting and maxed player. no early step over about 2 minutes, no late step over the session length the game targets.
 - prestige: first one after 30 to 60 minutes of play. the bonus is about 10% income per prestige, or paid in a prestige currency spent on permanent upgrades.
 - show large numbers abbreviated (1.2K, 3.4M, 5.6B) with a rate (+120/s). doubles stay exact only up to 2^53, so very late economies store a mantissa and exponent, or cap values.
+- free rewards (playtime, daily, codes, quest payouts) are sized in minutes of the player's current earn rate, never flat values. flat values get outrun by the core source and retuned forever. include them in the curve test.
 - multiple currencies only when each has a job: a soft currency earned everywhere, a prestige or event currency, and a premium one sold for Robux. more than three confuses.
 
 ## unlocks as data
@@ -52,9 +54,29 @@ a currency loop is any system where the player earns currency from sources, spen
 ## the server owns the wallet
 
 - every earn goes through one server function, `Grant(player, currency, amount, reason)`. multipliers, caps, analytics and exploit logs live there, and nothing else changes the wallet.
-- every spend goes through one `Spend` that checks and removes in one step, before granting what was bought.
+- check that everything can land (space, caps, ownership) before spending, then spend and grant in one step with no yield between. a grant that still fails goes to the unclaimed mailbox (`roblox-platform` data.md), never to nothing.
 - passive income ticks on the server (about 1 s). the client shows a predicted counter between ticks.
 - touch and click sources debounce per player and check ownership. costly buys use a ProximityPrompt with a hold or a confirm.
+- auto-play, auto-collect and auto-prestige (often sold as passes) call the same gated server function as the button. a pass skips the press, never the checks.
+
+## random rewards and duplicates
+
+- persist the roll, reveal later: buying a random reward (egg, crate, pack) rolls on the server and saves the hidden result on the owned item in the same write as the spend. the reveal is a begin and confirm pair. rejoining replays the same result, so rejoin-rerolling is impossible. odds and policy rules are in `roblox-platform` compliance.md.
+- an unrevealed item can wait on a timer in server time, with a paid skip.
+- duplicates feed a merge: N copies of one item merge into one at the next level (about +15% per level, N grows with level: 3, then 4, then 5). duplicates from random drops stay wanted.
+- a collection index logs each new variant and raises something useful (inventory capacity, a small permanent boost). collecting pays every day, not just a badge.
+
+## milestone tracks and quests
+
+- milestone tracks over lifetime stats: each track watches a stat that already exists (distance, items hatched, rounds played). rung n needs `base * growth^(n-1)`. each rung is claimed by hand for a permanent boost, and stays banked if the stat drops. bounded stats (level, collection size) are paced against their ceiling. nothing new is stored but the claimed rung, and the claim is the reward moment.
+- one main quest chain with exactly one link active. the first finishes in one sitting, counts ramp gently (2, 4, 6, 8). progress counts only from when the quest appears, so the player always has a visible next action.
+- affordability nudge: after onboarding, the server pushes "the best thing your wallet reaches" as replicated state, re-sent only when it changes. guidance points at it (`interaction.md`). it closes the gap right after the tutorial lets go.
+
+## tutorial
+
+- tutorial steps are server state. the client shows them, never advances them.
+- tutorial steps never grant rewards. rewards come from the real action the step teaches, through `Grant`.
+- every gated system says why it is locked and when it unlocks. a silent dead button is a bug.
 
 ## presentation
 
@@ -78,3 +100,4 @@ for games where each player builds on their own space (plots, land claims, bases
 - a maxed player sees the prestige offer and what it unlocks.
 - leaving mid-buy finishes or refunds, never half-applies.
 - a player who spams the earn action hits the cap and sees no error, just no extra pay.
+- a player who leaves during a reveal sees the same result on rejoin.

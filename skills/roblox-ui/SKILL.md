@@ -17,6 +17,8 @@ read the one that matches the job:
 - [accessibility.md](accessibility.md): player text size, transparency and reduced motion settings, contrast, touch, gamepad navigation, input prompts, localization. read before calling any screen done.
 - [handoff.md](handoff.md): what a mockup must specify, figma structure, the design-to-roblox property map, asset export. read when porting a mockup.
 - [pitfalls.md](pitfalls.md): known roblox ui bugs with fixes, plus StarterGui, PlayerGui and SetCore. read when ui breaks on one device, or when reviewing ui code.
+- [flows.md](flows.md): loading and join, the instruction look, prompt arbitration, shop and inventory, reveals, wheel spins and reward feeds. read before building any of those flows.
+- [store-page.md](store-page.md): game icon, thumbnails and logo. read before making or reviewing store art.
 
 ## theme first
 
@@ -60,7 +62,7 @@ a main screen arrives with all its states designed: default, hover, selected (ga
 
 - every press answers within 0.1s: a UIScale pop (0.94 in about 0.08s), a color shift and a sound.
 - screens open with Out easing in 0.2 to 0.3s and close with In easing a little faster (0.15 to 0.2s), never popping in. list items stagger 0.02 to 0.05s, capped so the last lands within about 0.3s.
-- motion answers events: a press, a reward, a change of state. no idle loops on ui. one pulse (never a loop) on the next thing to press.
+- motion answers events: a press, a reward, a change of state. no idle loops on ui. one pulse on the next thing to press, or on one featured item a wiggle with rest (1.5s wiggle, 2s still), off with reduced motion.
 - rewards are celebrated in proportion: counting-up numbers (0.4 to 0.8s), a sound sting, particles from `roblox-vfx`.
 - one accent color only for interactable and important things. everything else stays calm.
 - errors say why and what to do, using the server's reason strings ("Need 120 more coins").
@@ -83,6 +85,7 @@ a main screen arrives with all its states designed: default, hover, selected (ga
 - open and close every menu through one menu stack ([artifacts/menu-stack.luau](artifacts/menu-stack.luau)). it gives each a DisplayOrder above the last, and puts a scrim (a full-screen Active backing) behind modals so clicks never reach what is behind them.
 - while any menu is open, gameplay buttons and core touch controls are hidden. the stack owns this, so closing one of two open menus keeps them hidden.
 - hiding a control releases any action it was holding (e.g. block), so nothing stays stuck on.
+- a menu opening can blur the world (Lighting BlurEffect) and widen FOV a little, as the menu factor of the composed FOV (`roblox-gameplay` camera.md), never by reading back and restoring the live FieldOfView.
 - destructive actions (sell, delete, reset) get a confirm or a hold-to-confirm (0.6 to 1s), and never sit where the main action usually is.
 
 ## code
@@ -90,8 +93,9 @@ a main screen arrives with all its states designed: default, hover, selected (ga
 - GuiButton.Activated for clicks, so mouse, touch and gamepad all work. Interactable = false to disable a button.
 - layout objects and the theme module over hand-placed positions and hand-picked colors.
 - state lives apart from the view: a ui module reads game state and renders it, it never owns gameplay data. every number on screen comes from server state (prices, currency, inventory).
-- one theme module (colors, fonts, type scale, spacing, radius, stroke, motion, display orders, sounds) that every screen reads from, plus shared components (button, panel, modal, list item, tooltip, toast, progress bar). a new screen is mostly composed from existing components, and a theme change restyles the whole game in one place.
-- one ui framework per project (plain instances with a small component helper, or Fusion / React-luau / Vide), picked at planning and kept. one styling path too: the Luau theme module, or StyleSheets generated from it.
+- one theme module (colors, fonts, type scale, spacing, radius, stroke, motion, display orders, sounds) that every screen reads from, plus shared components (button, panel, modal, list item, tooltip, toast, progress bar). a new screen is mostly composed from existing components, and a theme change restyles the whole game in one place. a Color3, font or DisplayOrder literal outside the theme fails review: literal DisplayOrders turn into a layering arms race.
+- one screen per module, composed from shared components. a screen module past about 500 lines is split, and no single ui module requires every screen and inits them all.
+- one ui framework per project (plain instances with a small component helper, or Fusion / React-luau / Vide), picked at planning and kept. one building style too (built in code, or authored templates cloned by code), and one styling path: the Luau theme module, or StyleSheets generated from it.
 - a new tween on an element cancels or replaces the old one, so spam clicking never leaves ui half open.
 - ui logic (filters, sorting, can-afford checks, selection order) is tested through its public functions.
 - edits that wait on the server are optimistic: show the change at once, track it by request id, and reconcile with the server's save revision so a stale snapshot never undoes a confirmed edit. one prediction mechanism per project.
@@ -115,3 +119,6 @@ example code and templates. copy and adapt them, they are starting points, not f
 - [artifacts/button.luau](artifacts/button.luau): themed button with every state, press pop, sound and tween cancelling
 - [artifacts/core-gui.luau](artifacts/core-gui.luau): SetCore and GetCore with bounded retries, core gui toggles and notifications
 - [artifacts/prediction.luau](artifacts/prediction.luau): optimistic edits with request ids, save revision, expiry and reset
+- [artifacts/loading-screen.luau](artifacts/loading-screen.luau): loading screen with a watchdog armed before any yield, an easing bar, two-wave preload, iris close and a latched done signal
+- [artifacts/prompt-arbiter.luau](artifacts/prompt-arbiter.luau): one owner for the instruction banner and pointer, with a priority list, quiet gap, expiring claims and menu blocking
+- [artifacts/wheel-spin.luau](artifacts/wheel-spin.luau): three-beat wheel spin of a stored result, skippable, announced exactly once

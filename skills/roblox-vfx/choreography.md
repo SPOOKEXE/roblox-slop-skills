@@ -36,6 +36,15 @@ a whoosh sound starts 1 to 2 frames before the swing peak. a trail turns on at `
 - not every hit shakes. light hits get none or the discrete kick in `roblox-polish`, slams and explosions get trauma shake (`roblox-gameplay` camera.md and its camera-shake artifact).
 - shake only for the caster and players near the impact, scaled down with distance. each client shakes itself from the event.
 - fov punch and shake respect the reduced motion setting (`GuiService.ReducedMotionEnabled`) and the game's own shake option.
+- an fov punch is one factor in the composed FOV, never a write that another system reads back. camera-attached effects (speed lines, screen-space particles) go in the render-step order table and bind after the last camera writer, or they lag a frame. both rules in `roblox-gameplay` camera.md.
+
+## speed and movement
+
+speed reads from several small cues together, none of them alone:
+- lean the body into steering (about 22 deg at full turn) and ease back when straight.
+- an aura or trail that grows with speed, plus speed lines ([beams-trails.md](beams-trails.md)).
+- a FOV punch on boosts, as a factor of the composed FOV.
+- animation play rate rises with speed but saturates toward a cap, so the gait never blurs into noise.
 
 ## multiplayer
 

@@ -65,7 +65,7 @@ in-game settings add what roblox lacks: music, sfx and ui volume, camera shake, 
 - leave 30 to 40% extra room for translated text. buttons use AutomaticSize X with a minimum width.
 - never bake words into images. text stays in labels so it can be translated and resized.
 - AutoLocalize stays on, except on player names, chat and numbers that must not translate.
-- rich text typewriter effects animate MaxVisibleGraphemes, not string.sub, so tags never break mid-reveal.
+- rich text typewriter effects animate MaxVisibleGraphemes, not string.sub, so tags never break mid-reveal. visible graphemes = rate x elapsed time. a `task.wait(0.01)` per glyph is really one glyph per frame, so it runs faster on high refresh displays. a tap shows the whole line.
 - player-written text shown to other players is filtered on the server first (see `roblox-platform`).
 
 ## checks before done

@@ -40,3 +40,18 @@ judge strategy (does the screen solve the right problem), then structure (flow, 
 - menus that leave gameplay or touch controls usable underneath, or leave a held action stuck
 - a modal with no full-screen backing, so clicks fall through to buttons or the world behind it
 - CanvasGroup wrapped around the whole hud, or its Size animated
+- Color3, font or DisplayOrder literals outside the theme, or DisplayOrders escalating into a layering arms race
+- one giant ui module that requires and inits every screen, or a screen module far past 500 lines
+- two ui building styles mixed (code-built with literals beside authored templates)
+- UDim2 helpers that rebuild with fromScale and silently drop Offset
+- decorative loops that never stop, or a per-frame loop re-querying tags and walking ancestors
+- polling loops that run while the screen is closed, or waits with no bound
+- typewriter text paced by a wait per glyph, so speed follows frame rate
+- reduced motion never read anywhere in ui code, or no PreferredInput handling at all
+- a loading screen with no watchdog, a bar that fills and then waits, or post-join popups stacked on top of it
+- prompts that each draw their own banner, flicker from one to the next, or keep showing after the player did the thing
+- tapping a shop tile buys it instead of selecting it
+- a shop preview or reward preview that does not come from the real asset or the server's payout function
+- reveals, wheel spins and toast queues that cannot be skipped or cancelled, or announce a result twice
+- each surface with its own rarity colors instead of one resolver
+- a store icon made by padding wide art with blurred copies: cropped logo, tiny hero, small text

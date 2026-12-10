@@ -42,6 +42,16 @@ the **critic** judges finished work inside its own domain, scores it, and says e
 - background tier: every metric 6+, judged from player distance.
 - and no major finding left from any critic.
 
+### auto-fail
+
+any one of these fails the piece, whatever the scores (rules in `roblox-platform`):
+- a receipt granted without a saved PurchaseId check, or PurchaseGranted returned before the grant is saved.
+- a paid random item (roll, spin, pack, chest) without a server-side PolicyService check.
+- displayed odds that differ from rolled odds: hidden luck, silent pity, near-miss reel fillers.
+- bots presented as real people.
+- currency written anywhere but the wallet owner module.
+- a spend (currency, spin, daily claim) taken before a grant that can still fail.
+
 ## when a fix fails: research, then change method
 
 - if a problem survives one fix, stop guessing. research how professionals build that thing (web search, devforum, roblox docs, blender and artist tutorials, gdc talks, games known for it), then rebuild it their way.

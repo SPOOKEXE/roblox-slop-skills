@@ -34,7 +34,9 @@ a session lock writes "owned by server X" into the record. any other server that
 
 - `SchemaVersion` is the first field of every record. records with none are version 1.
 - one migration step per version bump, appended, never edited after it ships. steps handle partial data (missing fields) because old records are messy.
+- steps are numbered pure functions, each with a before and after fixture in a spec. no ad hoc "ensure this field is right" patches run on every load beside them: those pile up, run in no fixed order, and nobody knows which records still need them.
 - renames and type changes are migrations. adding a field with a default is only a template change.
+- one shape per field. when a table can hold two nestings, or readers write `item.level or item.Level`, the fix is a migration to one shape, never more tolerant readers.
 - write the invariants next to the template: currency never negative, item ids exist in config, unique items appear once, derived fields recomputed on load rather than trusted.
 - keep record keys stable and short. ids from config, not display names. dictionaries keyed by id, not arrays searched by name.
 - validate on load: clamp numbers, drop unknown item ids into a quarantine list (not silently), and log once per player.
@@ -83,10 +85,19 @@ a session lock writes "owned by server X" into the record. any other server that
 
 ## trades, gifts and shared economies
 
-- same-server trade: both records loaded and active, validate both sides, swap in one uninterrupted block (no yields between the two edits), stamp the same trade id in both records, save both. a crash between saves can roll one side back, so log trade ids and audit on load.
+- same-server trade: both records loaded and active, validate both sides, swap in one uninterrupted block (no yields between the two edits), stamp the same trade id in both records, save both. swapping in memory and leaving each side to its own autosave dupes or deletes items on a crash between the saves.
+- for stronger safety, write a saved escrow record (trade id, both sides, state) first, apply it to both records, and replay any unfinished escrow on load. a trade id already in a record is never applied twice.
+- items move through the inventory owner's public functions (remove, add, capacity check). trade code never reaches into the owner's private tables or methods.
+- trade rails worth keeping:
+  - after both accept, a server-run countdown. any offer change cancels it through a token, so a last-second swap cannot ride an old accept.
+  - capacity checked as `current - out + in` on both sides, plus a "keep at least one" rule where the game needs it.
+  - per-player block-all and block list, and pending requests that expire.
+  - trading locked until onboarding is done, and paid items gated by `IsPaidItemTradingAllowed` ([compliance.md](compliance.md)).
 - never trade across servers by editing another server's player. send a gift through a mailbox key (UpdateAsync, append with a unique gift id) or the profile message api; the owner claims it inside their session and records the id.
 - unique items carry a unique id minted once on the server. an audit on load drops duplicates of the same unique id and logs them.
 - refund and admin grant paths use the same functions and ids as normal grants, so they are idempotent too.
+- each record has an unclaimed mailbox: a saved list of rewards that could not land (full bag, slot cap, failed part of a pack). claimed from a ui when there is room. a reward that cannot land goes there, never to nothing ([artifacts/reward-grant.luau](artifacts/reward-grant.luau)).
+- currency is written only by the wallet owner module. other systems ask it to add or spend; none edit the balance field.
 
 ## leaderboards
 
@@ -113,4 +124,5 @@ a session lock writes "owned by server X" into the record. any other server that
 | record from three versions back | migrates step by step, values correct |
 | two receipts for one purchase, or the same receipt fired 20 times in one frame | one grant |
 | same trade fired 20 times in one frame | one trade |
+| server crash between the two trade saves | escrow replay or trade id audit leaves both sides whole, no dupe |
 | maxed-out record | encodes under a quarter of 4 MB |

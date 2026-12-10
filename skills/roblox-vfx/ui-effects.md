@@ -30,16 +30,30 @@ starting counts:
 - gamepad selection gets the same highlight as hover, so the selected button is obvious.
 - invalid or not affordable: a short red tint and a horizontal shake of 3 to 4 offsets of 4 to 8 px, restored within 0.25s, plus the reason text.
 - cooldown: dim the icon, a fill overlay draining by Size or a UIGradient Offset, a one-time edge pulse near 90%, then a flash and a sound when ready.
-- rarity reveal: hide the card, scale or flip it in, sweep a UIGradient across it, burst sparkles in the rarity color, then settle. bigger rarity, longer and bigger reveal, same order.
+- rarity reveal: hide the card, scale or flip it in, sweep a UIGradient across it, burst sparkles in the rarity color, then settle. same order for every rarity.
+- rarity adds stages, not just size: common gets 1 stage, the rarest up to 5, each stage adding layers (rays, a second burst, a shake, a color wash). author the layers in one folder named by stage prefix (`S1_Glow`, `S3_Rays`), so stage n plays every layer up to n. the card pops in (Back Out, 0.26s), holds, then drops toward the inventory button.
+- reveals are skippable with a tap: jump to the final pose, keep the result. flows in `roblox-ui` (its flows.md).
 - shine sweep: tween a UIGradient's Offset (or Rotation) across. never rewrite UIGradient.Color every frame.
 - group fades: a CanvasGroup fades a whole panel in one tween. it renders to a texture, so use it for transitions, not for every static panel.
 - number count-up: tween a NumberValue and write the text on Changed, ending on the exact server value.
+- text toasts: a UIGradient shine sweep across the words, and a UIStroke whose thickness is a fraction of the viewport height, so the outline holds on phone and TV.
+- cheer words ("Nice!", "Perfect!") drift up from the event point over 0.6s with a little random x jitter, fading out.
+
+## reward flights
+
+the reward travels to where it is kept. the counter changes when it lands, not when the server says so.
+- gain chip: pops in over its source with overshoot (Back Out), hangs a beat, then flies to the counter shrinking. the counter punches (a short scale pop) and counts up on arrival.
+- payout coins: split the payout into N coin sprites, N = clamp(ceil(sqrt(count) x 5), 12, 24), released 35ms apart along a curve to the counter. the counter rises per landed coin and pulses. a timeout snaps it to the true server value, so a dropped frame never leaves a wrong number.
+- selling: sold tiles fly into a bin on a quadratic bezier, spinning and shrinking, and the bin lid opens. "sell all" staggers the tiles (capped like any stagger), then the payout coins fly.
+- one shared celebration `Burst(anchor)` for every win: 2D confetti from the ui particles, plus a real 3D ParticleEmitter for glow ImageLabels cannot do, placed with `camera:ViewportPointToRay(x, y)` at a fixed depth (a few studs) in front of the camera. 3D particles render under every ScreenGui, so keep the panel behind the burst see-through there.
+- chance-based drops play an effect only on a hit. a miss shows nothing.
 
 ## rules
 
 - a new tween on an element cancels the old one, so spam clicks never stick halfway.
 - closing a ui stops its loops, disconnects its updater and returns its particles to the pool. open and close it 50 times: instance count stays flat.
-- no constant particles in every grid cell (inventory, shop). effects play on interaction or on a single featured item.
+- no constant particles in every grid cell (inventory, shop). effects play on interaction or on a single featured item (spinning rays or a wiggle with rest, see `roblox-ui` design.md).
+- multi-beat ui sequences check a generation token between beats, so closing or skipping stops them. never an inline wait chain with no cancel.
 - hidden or off-screen panels run no effects.
 - `GuiService.ReducedMotionEnabled`: no shakes, no bursts bigger than a few particles, slides become fades.
 - color is never the only signal: locked, cooldown and rarity also get an icon, a label or a shape.

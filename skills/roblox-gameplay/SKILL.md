@@ -1,6 +1,6 @@
 ---
 name: roblox-gameplay
-description: Design Roblox gameplay systems such as combat, controls, camera, movement, interaction, building placement, currency loops (tycoons, simulators, idle, clicker), npcs, economy, quests, progression, spawning and weather. Use when designing or reviewing how a Roblox game plays, or planning any gameplay system, including ones not listed here.
+description: Design Roblox gameplay systems such as combat, controls, camera, movement, interaction, building placement, currency loops (tycoons, simulators, idle, clicker), round-based events and leaderboards, npcs, economy, quests, progression, spawning and weather. Use when designing or reviewing how a Roblox game plays, or planning any gameplay system, including ones not listed here.
 ---
 
 # roblox-gameplay
@@ -50,7 +50,7 @@ combat comes in many shapes: action melee, shooters, tower defense, turn-based, 
 - camera and haptics are local presentation. shake and rumble respect reduced motion and a settings toggle, and are never the only signal.
 - [input.md](input.md): read when adding controls, touch or gamepad support, rebinding, or haptics.
 - [movement.md](movement.md): read when tuning walk, jump and sprint, adding movement abilities, or using the Character Controller Library.
-- [camera.md](camera.md): read when building camera modes, cutscenes, spectate or shake.
+- [camera.md](camera.md): read when building camera modes, cutscenes, spectate, handovers between cameras, or shake.
 
 ## interaction and guidance
 
@@ -64,7 +64,12 @@ combat comes in many shapes: action melee, shooters, tower defense, turn-based, 
 
 - earn from sources, spend at sinks, spending makes sources stronger. tycoons, simulators, idle and clicker games are this loop as the core. sources vary: passive generators, production chains, clicks, kills, territory, trade.
 - unlocks are config with effects per source, buy checks run at buy time, every earn goes through one server `Grant`, physical drops are presentation.
-- [currency-loop.md](currency-loop.md): read when designing any earn and spend system, unlock tree, prestige or owned plot.
+- [currency-loop.md](currency-loop.md): read when designing any earn and spend system, unlock tree, prestige, owned plot, random rewards, collections, quests or a tutorial.
+
+## events and competition
+
+- the round schedule comes from the shared clock, never a sent deadline. a competitive score needs a skill input that moves it, or it is a stat display.
+- [events.md](events.md): read when adding rounds, timed events, leaderboards, teams, relays or bots.
 
 ## placement
 
@@ -91,3 +96,4 @@ example code and templates. copy and adapt them, they are starting points, not f
 - [artifacts/placement-preview.client.luau](artifacts/placement-preview.client.luau): the placement ghost, snapped, gliding and tinted from the shared fit check
 - [artifacts/unlock-tree.luau](artifacts/unlock-tree.luau): unlocks for any currency loop as pure functions: buy checks per currency, available unlocks, next goal, yield per source, tree validation
 - [artifacts/objective-beam.client.luau](artifacts/objective-beam.client.luau): world-space guidance beam to the current objective, re-resolved twice a second
+- [artifacts/round-schedule.luau](artifacts/round-schedule.luau): round index, phase and seconds left from the shared clock (active window, podium window), with a seed per round

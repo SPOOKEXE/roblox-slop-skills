@@ -25,6 +25,11 @@ name the claim before picking the place. never report a lune pass as proof that 
 - dependency failure: the data adapter throws, throttles or returns old data; a reply never arrives. the module ends in a known state.
 - content lint: authored config against design rules (every attack has at least 0.45s of startup, every shop item has a price and an icon).
 - every bug fixed gets one test that failed before the fix.
+- migrations: each numbered step gets a test from a literal old save to the expected new save, plus one test that runs the whole chain from the oldest version.
+
+## test first
+
+where a bug costs players real things: currency, trade, shop purchase, inventory, save load and migration. these get the full matrix, races and dependency failure before onboarding flows and funnels get any.
 
 ## what not to test
 

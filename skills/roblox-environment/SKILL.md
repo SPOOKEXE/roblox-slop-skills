@@ -69,6 +69,13 @@ buildings fit their terrain: perched on cliffs, stilts in water, steps cut into 
 - procedural placement by script for large areas (scatter rules for rocks, plants, debris), then hand-placed detail at focal points.
 - blockouts and building kits can stay as studio parts. move a piece to blender when it needs shapes parts cannot make well.
 
+## round-based levels
+
+- swap the level behind a wall: during the podium or countdown the round seed already points at the next round (`roblox-gameplay` events.md), so the next course is built behind a "next round" wall and players never see it change.
+- gates keep their rule in code and never toggle collision. only the signage changes (open, closed, countdown), so nobody is left inside collision that turned back on.
+- world-space text (countdowns on walls, signs, scoreboards) uses a fixed pixels per stud (`SurfaceGui.SizingMode = PixelsPerStud`, about 50), so it keeps its size on any wall scale.
+- a live display at a shop counter: a model with its root anchored, turning slowly (about 20 degrees per second) while an animation plays on its limbs. client only.
+
 ## 3d models in blender
 
 - anything past simple part builds (organic shapes, weapons, vehicles, characters, detailed props) is modeled in blender through the blender mcp.

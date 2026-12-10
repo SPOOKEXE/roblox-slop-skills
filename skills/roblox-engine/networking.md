@@ -1,6 +1,6 @@
 # networking patterns
 
-read this when designing a system's remotes, checking client-claimed combat hits, or shaping data that replicates.
+read this when designing a system's remotes, checking client-claimed combat hits or movement progress, or shaping data that replicates.
 
 ## remote contracts
 
@@ -23,9 +23,18 @@ read this when designing a system's remotes, checking client-claimed combat hits
 - hitboxes the server builds from its own lagging copy of a client-moved character miss moving targets, especially when the active window is shorter than the ping.
 - cap hits per victim and distinct victims per action, then send every accepted hit through the one shared hit resolver.
 
+## client-claimed progress
+
+- when the client simulates movement and claims progress (distance, pickups, checkpoints), bound each claim against physics on the server:
+  - distance claimed at most `elapsed * speed * tolerance` (about 1.2), from the server's own clock and the speed it last pushed
+  - pickups claimed at most `distance / tightest authored spacing`
+  - checkpoints and milestones banked strictly in order, with catch-up, so one rejected claim never locks out the rest of the run
+- clamp a claim that breaks a bound, never kick on one sample. a sustained breach is flagged.
+
 ## replicated timers and secrets
 
 - timed states store an end time from `workspace:GetServerTimeNow()` in an attribute. clients compute the remaining time themselves, with no per-frame traffic.
+- repeating schedules (rounds, rotations, shop refreshes) are computed from the clock on both sides, not sent at all (`roblox-gameplay` events.md).
 - unreleased or secret config stays in ServerStorage. each player is sent only the rows they own, as bundle/add/remove messages.
 - replicated data updates say which top-level keys changed, and unchanged records keep their table identity, so listeners can skip work.
 

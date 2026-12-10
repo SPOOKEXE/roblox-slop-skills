@@ -38,3 +38,11 @@ covers vfx, lighting and audio. how effects are built is in `roblox-vfx`.
 - one sound stacking dozens of times
 - the same sound with no variation on a frequent event
 - effects tested once with :Emit() but never in a real playtest
+- a hand-rolled emission pump calling `:Emit` every Heartbeat instead of Enabled and Rate
+- every action x family combination hand-written as its own timeline with hard-coded asset ids
+- camera writers at uncoordinated render priorities, or camera-attached effects bound before the camera so they lag a frame
+- one system switching off speed lines or FOV another system still wants
+- an effect stopped early that pops out because nothing fades its Transparency sequences
+- a chance-based drop that plays an effect on a miss
+- one shared button Sound cut off by rapid clicks
+- volume fades run in a RenderStepped loop, or mute done by setting a sound's Volume to 0

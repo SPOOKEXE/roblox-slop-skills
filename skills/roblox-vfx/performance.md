@@ -36,6 +36,7 @@ defaults, unless the game notes set others. live particles = Emit counts plus `R
 - `Debris:AddItem(instance, seconds)` is fine for fire-and-forget clones. it holds at most 1000 items, and past that the oldest are destroyed early, so spammed effects pop out. it cannot be cancelled, so it is not for pooled objects.
 - `task.delay` with a cancel handle when the effect can be stopped early or returned to a pool.
 - streams end with `Enabled = false`, then destroy after the max particle lifetime. destroying first kills live particles instantly.
+- an effect stopped early fades through one shared helper ([artifacts/vfx-fade.luau](artifacts/vfx-fade.luau)): Transparency sequences scaled toward 1 (value up, envelope down) on emitters, beams and trails, parts and lights faded, then destroyed. not a fade written per effect.
 - connections: store each one and disconnect on end and on cancel. a Heartbeat loop per effect is ended by the effect's cleanup, never left to check a flag forever.
 - sounds made for the effect are stopped and destroyed with it.
 - the effect host is destroyed with its owner: an effect parented to a character dies with the character, and a cleanup that runs later must not error on a destroyed instance.

@@ -3,6 +3,7 @@
 -- needs the PlayerData module (session-locked, see player-data.luau). the session lock is what makes this safe
 -- when roblox runs the same receipt on two servers at once: only the server holding the lock has data to grant into.
 -- grants change the saved record and nothing else, so the receipt id and the reward land in the same save.
+-- handlers live in ProductRegistry (product-registry.luau); each owning service registers its own.
 
 local AnalyticsService = game:GetService("AnalyticsService")
 local MarketplaceService = game:GetService("MarketplaceService")
@@ -10,6 +11,7 @@ local Players = game:GetService("Players")
 local ServerScriptService = game:GetService("ServerScriptService")
 
 local PlayerData = require(ServerScriptService:WaitForChild("PlayerData"))
+local Registry = require(ServerScriptService:WaitForChild("ProductRegistry"))
 
 type Receipt = {
 	PurchaseId: string,
@@ -19,33 +21,31 @@ type Receipt = {
 	PlaceIdWherePurchased: number,
 }
 
-type Product = {
-	sku: string, -- analytics item sku, stable forever
-	grant: (data: { [string]: any }, player: Player) -> (),
-}
-
 local LOAD_WAIT = 15 -- a purchase made from the store page can arrive while the player is still loading
 local SAVE_WAIT = 20
 
--- product id -> grant. replace the ids with your own; ids live in one shared config in a real game.
-local PRODUCTS: { [number]: Product } = {
-	[1000001] = {
-		sku = "Cash1000",
-		grant = function(data)
-			data.Cash += 1000
-		end,
-	},
-	[1000002] = {
-		sku = "StarterPack",
-		grant = function(data)
-			data.Cash += 250
+-- examples. in a real game each service registers its own products, with ids from one shared config,
+-- and a ci test asserts Registry.Missing(config ids) is empty.
+Registry.Register(1000001, {
+	sku = "Cash1000",
+	grant = function(data: { [string]: any })
+		data.Cash += 1000
+	end,
+})
+Registry.Register(1000002, {
+	sku = "StarterPack",
+	grant = function(data: { [string]: any })
+		data.Cash += 250
+		if data.OwnedItems["starter_sword"] then
+			data.Cash += 500 -- already owned (store-page buy, second prompt): compensate, never refuse forever
+		else
 			data.OwnedItems["starter_sword"] = true
-		end,
-	},
-}
+		end
+	end,
+})
 
 local function processReceipt(receipt: Receipt): Enum.ProductPurchaseDecision
-	local product = PRODUCTS[receipt.ProductId]
+	local product = Registry.Get(receipt.ProductId)
 	if not product then
 		warn(`[Receipts] no handler for product {receipt.ProductId}, leaving receipt {receipt.PurchaseId} open`)
 		return Enum.ProductPurchaseDecision.NotProcessedYet
@@ -61,10 +61,19 @@ local function processReceipt(receipt: Receipt): Enum.ProductPurchaseDecision
 		return Enum.ProductPurchaseDecision.NotProcessedYet
 	end
 
+	-- validate before recording: a refused grant leaves the receipt open and the record untouched
+	if product.validate and not table.find(data.ProcessedReceipts, receipt.PurchaseId) then
+		local valid, reason = product.validate(data)
+		if not valid then
+			warn(`[Receipts] {receipt.ProductId} refused for {receipt.PlayerId}: {reason}`)
+			return Enum.ProductPurchaseDecision.NotProcessedYet
+		end
+	end
+
 	local isNew = PlayerData.RecordReceipt(data, receipt.PurchaseId)
 	if isNew then
 		local ok, err = pcall(function()
-			product.grant(data, player)
+			product.grant(data)
 		end)
 		if not ok then
 			-- the id is already in memory; remove it so a later retry grants instead of skipping

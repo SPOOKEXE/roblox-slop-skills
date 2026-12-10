@@ -12,7 +12,7 @@ how to write luau for roblox. engine behaviour (services, client-server, remotes
 - [luau.md](luau.md): writing any luau. modern syntax, standard library, numbers, errors, threads, requires, old patterns to avoid.
 - [types.md](types.md): typing a public api, a class or a state machine, handling untrusted data, or fighting the type checker.
 - [performance.md](performance.md): a hot path (per frame, per projectile, per npc), a profiler number over budget, buffers, or before reaching for `--!native`.
-- [design.md](design.md): cutting a system into modules, placing a seam, naming things, recording a decision.
+- [design.md](design.md): cutting a system into modules, save-data ownership, dependencies between systems, folder layout, config, tutorials and experiments, dead code, placing a seam, naming things, recording a decision.
 - [tooling.md](tooling.md): setting up or fixing rojo, sourcemaps, luau-lsp, selene, stylua, packages, lune.
 - [testing.md](testing.md): deciding what to test and where (lune, Studio specs, playtest), and writing fakes.
 
@@ -36,7 +36,7 @@ the short list. reasons and the rest are in [luau.md](luau.md) and [types.md](ty
 - generalized iteration (`for k, v in t do`), `if` expressions, string interpolation, compound assignment.
 - every client number passes `math.isfinite` before a range check.
 - expected failures return `(false, reasonCode)`. bugs `error` or `assert`. `pcall` only around calls that can fail for outside reasons.
-- config and enum tables are frozen (`table.freeze`) and the only source of their values.
+- config and enum tables are frozen data (`table.freeze`, no service calls) and the only home of their values. tuning numbers live there. a "must match" comment is a bug: import the value.
 - set properties before `Parent`. `Destroy` what you create. disconnect what you connect.
 
 ## design lenses in code
@@ -54,18 +54,23 @@ the short list. reasons and the rest are in [luau.md](luau.md) and [types.md](ty
 
 ## system structure
 
-- systems never require each other directly. a loader requires every module in a folder, errors on duplicate names, calls `Init(siblings)` on all, then defers every `Start`. tests pass fakes into `Init`.
+- systems never require each other directly. one entry script per side runs a loader that requires every module in a folder, errors on duplicate names and on children it cannot load, calls `Init(siblings)` on all, then defers every `Start`. tests pass fakes into `Init`.
+- resolve siblings once in `Init` into typed locals. a missing sibling errors at boot. never look one up by string inside a method, `pcall` it or feature-detect it. a system needing more than ~6 siblings is several systems.
+- each top-level save key has one owning system. others call its commands (`Wallet.Grant`, `Inventory.AddItem`) and never hold the raw save. dirty marking happens inside the owner. getters never write.
+- one live code path per feature. tutorials, experiments and live events plug in through one seam (a gate the core asks by name, or a hook it exposes), never as branches in core. see [design.md](design.md).
+- retiring code deletes it and every caller, config row, test and doc in the same change. git is the graveyard.
 - one RemoteEvent per system. the first argument is a numeric action enum, and unknown actions are rejected. enum numbers never change once saved or sent. leave gaps per domain for growth.
 - rules both sides need live in one shared module. the client uses them to gate buttons, the server re-runs them before changing anything.
 - validators are pure functions (no instances) that return a reason code. they build a fresh record from known fields and never store the client's table.
-- a `task.delay` that ends a state checks a revision counter, so a stale timer cannot overwrite newer state.
+- every scheduled callback (`task.delay`, tween completion) checks a run token or revision counter, so a stale timer cannot touch newer state or the next round. schedule at a deadline computed from authoritative state, never a sum of estimated delays, and never poll in a `task.wait` loop for a time already known.
 - per-model caches use weak keys. per-player tables are keyed by the Player or UserId (never the name) and cleared on PlayerRemoving.
 - `os.clock()` for durations, `workspace:GetServerTimeNow()` for times both sides compare.
-- keep files small enough to read in one sitting. a widget or system past roughly 800 lines is several modules.
+- keep files small enough to read in one sitting. a file past ~800 lines, a function past ~150, or a public api past ~20 functions is several modules. cut by verb or aggregate, not by the data touched.
 
 ## debug commands and audits
 
-- admin and debug commands live in one folder per domain. each is a definition plus a thin server handler that calls the same public function gameplay uses and returns the result as text. one hook gates admin access.
+- admin and debug commands live in one folder per domain. each is a definition plus a thin server handler that calls the same public function gameplay uses and returns the result as text. handlers never write save data or reimplement a grant. one hook gates admin access.
+- variants (rarity, all players, a target) are arguments to one command, not copies. mass commands require `confirm=true` and report per-player failures.
 - commands double as test hooks: spawn an enemy, set a boss phase, fire a telegraph, grant an item.
 - a boot audit checks authored config: referenced assets exist, every kind has a handler, required fields are present. one summary line, re-runnable from an admin command.
 
@@ -76,6 +81,7 @@ full guide in [testing.md](testing.md).
 - per function: normal, refused (assert the reason and unchanged state), edges, and hostile payloads for anything a client can reach.
 - races: fire the same request many times in one frame with `task.spawn` and assert the end state equals one request.
 - pure modules run in lune with a fake clock on every change. instance-bound modules run as Studio specs in a playtest.
+- test money, trade, purchase and save code first. migrations are numbered pure steps with before and after tests.
 - no smoke tests, no tests for removed features, no recomputed expectations. a test that would not fail when the feature breaks is deleted.
 
 ## comments
@@ -83,7 +89,9 @@ full guide in [testing.md](testing.md).
 comments state intent, gameplay context, or TODOs. the code explains what it does on a quick read, so no line-by-line comments.
 - skip comments that repeat the code. they rot and get removed.
 - one short header per module or public function that is not obvious: what it is for, how callers use it, what it returns on failure.
-- comments describe the code as it is now. no change history. update them in the same edit as the code.
+- comments describe the code as it is now. no change history ("used to", "previously", "was:"), that lives in commits. update them in the same edit as the code.
+- no file paths in header comments. files move and the comment stays behind.
+- never copy a derived number into prose. name where it is computed.
 
 ## decisions
 

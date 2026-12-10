@@ -27,3 +27,13 @@
 - a dev product that grants twice when its receipt is replayed, or a join that plays on when the data store is down
 - paid random items or ads shown without the server-side PolicyService check
 - an action only reachable with a mouse and keyboard, so gamepad-only or touch-only play gets stuck
+- a competitive leaderboard scored by a stat (speed x time) with no skill input, or player choices with no visible consequence
+- grade words (Fail, Perfect) computed from a stat instead of what the player did, so new players always see Fail
+- bots shown with real users' names or headshots, or without a bot label
+- a round timer sent as a deadline instead of computed from the shared clock, so late joiners see a stale timer
+- free rewards as flat values that the core source outruns, left out of the economy curve test
+- currency spent before checking the grant can land, with no mailbox for a grant that fails
+- tutorial steps driven by the client or granting rewards, or a gated system that never says why or when it unlocks
+- a random reward rolled at reveal instead of at purchase, so rejoining rerolls it
+- client-claimed movement progress (distance, pickups, milestones) accepted without bounds against elapsed time and speed
+- FOV restored from the live FieldOfView instead of composed from base and modifiers, so effects ratchet it

@@ -1,6 +1,6 @@
 ---
 name: roblox-animation
-description: Create and judge Roblox character and object animations. Use when keyframing, layering, blending or reviewing animations for Roblox rigs, including weapon, movement and npc animations.
+description: Create and judge Roblox character and object animations. Use when keyframing, layering, blending or reviewing animations for Roblox rigs, including weapon, movement, companion and npc animations.
 ---
 
 # roblox-animation
@@ -40,6 +40,15 @@ polishing in-betweens before the key poses are right wastes the work.
 - hitstop: freeze the attack track with `AdjustSpeed(0)` for the hitstop time, then resume only if the same track is still playing. procedural poses freeze the same way.
 - every action slot always plays something: a procedural pose per slot until an authored clip replaces it through a config map.
 - other clients draw a player's swing from a broadcast "started" event, and enemy windups from the telegraph event, so everyone sees the same timing.
+
+## companions and procedural motion
+
+- a companion that escorts the player runs Idle, Follow and Cheer states. it holds one side of the player and sidesteps obstacles. it reads a published position feed (the player or the tracked entity), so gameplay code knows nothing about it.
+- cheer only on a server-confirmed event, and only inside that event's window. idle companions play an occasional fidget (every 6 to 12 s, randomised) over the base idle.
+- traversal (vaults, jumps across gaps, launches) is data: ease and hold phases between named points, each a fraction of the total duration. the clip changes per outcome tier, and effects are keyed to phase events, not to times.
+- run playback rate follows speed but saturates (about 0.8 to 1.6), so the gait never blurs at high speed. lean into steering (about 22 degrees at full turn).
+- movement drivers step before the animation state machines that read their speed, in one ordered step. the other order lags a frame.
+- one small motion driver per mode behind a common step interface, never one giant driver with dozens of options (`roblox-scripting`).
 
 ## done
 

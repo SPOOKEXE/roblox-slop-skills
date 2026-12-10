@@ -13,6 +13,8 @@ no optimisation without a number before and after, taken the same way.
 ## fix the algorithm first
 
 - events over polling: react to `Changed`, attribute signals, `CollectionService` tags or a state change instead of checking every frame.
+- constraints over loops: a part kept at a fixed offset from another (a marker above a head, a held item) is welded or attached (`WeldConstraint`, `RigidConstraint`, an `Attachment`, a `BillboardGui` adornee), not moved every frame.
+- one ordered step: per-frame systems that read each other's output run from one shared step with fixed priorities (movement drivers, then animation state that reads their speed, then camera), or `RunService:BindToRenderStep` priorities on the client. separate Heartbeat connections run in no promised order.
 - one Heartbeat connection per system that loops over its entities, never one connection per entity.
 - spatial lookups (a grid or `GetPartBoundsInRadius`) over all-pairs distance checks.
 - spread work across frames: update a quarter of the npcs each frame, recompute paths on a timer, not on every step.

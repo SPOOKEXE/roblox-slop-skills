@@ -51,6 +51,7 @@ different screens can use different strategies. inside one panel use one, so num
   - flex costs a little more on resize and add/remove. use it with a purpose.
 - UIGridLayout for uniform tiles (inventory, shop). for square cells, parent a UIAspectRatioConstraint to the UIGridLayout itself, not to the ScrollingFrame. CellSize in Scale of the parent width (0.23 for 4 columns with 0.02 CellPadding) or in Offset under the root UIScale.
 - UIPageLayout for carousels and paged tabs with swipe and gamepad support.
+- text frames that hold names or variable copy widen with the text past a set length (e.g. 12 characters), up to a cap, then wrap. a fixed box either truncates long names or leaves short ones floating.
 - AutomaticSize: Size becomes the minimum. pair TextWrapped labels with AutomaticSize Y so paragraphs grow with translated or bigger text. AutomaticSize respects AnchorPoint, so a (1, 0) anchored label grows leftward.
 - ScrollingFrame: AutomaticCanvasSize on the scroll axis, CanvasSize 0, ScrollingDirection on that one axis, a themed ScrollBarImageColor3, ScrollBarThickness 6 to 8 px, UIPadding inside so the first and last items do not touch the edge, content starting top left.
 - ZIndexBehavior Sibling (the default). order siblings with LayoutOrder and ZIndex, and whole layers with ScreenGui.DisplayOrder.
@@ -75,6 +76,7 @@ different screens can use different strategies. inside one panel use one, so num
 - UICorner radius from tokens. UDim.new(0.5, 0) makes pills and circles.
 - UIShadow for drop shadows (BlurRadius, Offset, Spread, follows UICorner). it shadows the box, not text, and has no inset mode.
 - UIGradient for fills and fades. a Transparency sequence fades list edges.
+- radial meter with no image assets: two half-width frames with ClipsDescendants, each holding a full circle (UICorner 0.5) whose UIGradient Transparency steps from 0 to 1 at 0.5. the gradient's Rotation sets how much of that half is filled (one half covers 0 to 50%, the other 50 to 100%).
 - 9-slice: ImageLabel ScaleType Slice, SliceCenter in image pixels, SliceScale to match the root UIScale. export frames at 2x.
 - sprite sheets: ImageRectOffset and ImageRectSize per icon or frame, 2 px transparent gutters between cells so neighbours never bleed in. ResampleMode Pixelated for pixel art.
 - CanvasGroup only to fade or tint one static panel as a whole (GroupTransparency, GroupColor3). see [pitfalls.md](pitfalls.md) for its costs.

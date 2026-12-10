@@ -39,6 +39,7 @@ design principles for game screens. players glance at ui mid-action, on a phone 
 - start from jobs, not swatches: background, panel, raised panel, text, muted text, accent, danger, success, warning, disabled, rarity tiers. each job is a semantic token in the theme.
 - build the palette from the **style brief**: one base hue, neutrals tinted toward it, one saturated accent. analogous palettes read calm, a complementary accent reads energetic, a rainbow reads cheap.
 - the accent marks only interactable and important things. danger red never decorates.
+- one instruction look (an `Instruct` token group, e.g. near-black panel, white text, one instruction accent) for everything that tells the player what to do: tutorial captions, banners, the cut-out ring around a highlighted control. shop and reward palettes never borrow it. see [flows.md](flows.md).
 - contrast against what is actually behind the text: 4.5:1 for body text, 3:1 for large text (24 px, or 19 px bold) and for icons, meaningful borders and selection highlights. 7:1 is the high-contrast option.
 - ui over the 3D world has no fixed background: give text a backing panel (60% opacity or more), a 1 to 2 px UIStroke, or a shadowed panel.
 - saturated text on a saturated background vibrates. keep one of the two muted.
@@ -51,7 +52,9 @@ design principles for game screens. players glance at ui mid-action, on a phone 
 - durations: press 0.06 to 0.1s, hover 0.1 to 0.15s, small element in or out 0.15 to 0.2s, panel or modal 0.2 to 0.3s, full screen 0.3 to 0.4s. toast: 0.3s in, 3 to 5s shown (longer for more text), 0.3s out. exits run 20 to 30% faster than entries.
 - easing: Out (Quad or Cubic) for entering, In for leaving, InOut for things crossing the screen, Linear only for time-driven bars. Back Out (small overshoot) for playful pops, skipped in serious themes.
 - stagger 0.02 to 0.05s per item, capped: animate the first 6 to 8 items, show the rest at once.
-- direction tells the story: a panel slides from the button that opened it, a reward flies to its counter, a closing modal goes back where it came from.
+- direction tells the story: a panel slides from the button that opened it (with no opener, from the screen edge nearest the panel's on-screen centre), a reward flies to its counter, a closing modal goes back where it came from.
+- an interrupted transition reverses from its current pose. a close during an open tweens back from where the panel is, never snaps to the start.
+- idle attention motion only on one featured item at a time (the best offer, the next upgrade): a wiggle with rest (1.5s wiggle, 2s still), or slow spinning rays behind it. never on every tile, and off with reduced motion.
 - one change at a time. two things animating at once split attention, so sequence them.
 - counting numbers run 0.4 to 0.8s with Out easing, longer for bigger changes.
 - nothing flashes more than 3 times per second.
@@ -81,7 +84,10 @@ design principles for game screens. players glance at ui mid-action, on a phone 
 - bars start at zero with a fixed full width. a bigger max (level up) animates the bar's scale, not its meaning.
 - damage chunk: on a hit the fill drops at once, a lighter trailing fill holds 0.3 to 0.5s then drains, so the player sees what they lost. heals fill forward in a different color.
 - thresholds by shape and color together: crossing low health (25 to 30%) fires one pulse, an icon or a vignette. it does not start a loop.
-- floating deltas (+50, -12) appear near what changed, then the counter updates.
+- floating deltas (+50, -12) appear near what changed, then the counter updates. a gain chip pops with overshoot over its source, hangs a beat, then flies to the counter shrinking. the counter punches and counts up when it lands, not before.
+- meters are heard and seen: a tap's pitch rises with the fill (0.95 to 1.45), an animated sprite speeds up with it (4 to 22 fps).
+- races and shared goals: one progress bar showing every participant's headshot, the local player marked with an arrow. watching rivals is the social hook.
+- personal gauges use the player's own best as the max, so the bar means "beat yourself". a display value can keep growing past a movement cap, so the number still climbs when speed cannot.
 - label directly: icon next to its number, no legends. units where they are ambiguous.
 - several simple bars beat one combined meter.
 - anything updating every frame (timers, speed) sits away from the focal point and uses even-width digits.

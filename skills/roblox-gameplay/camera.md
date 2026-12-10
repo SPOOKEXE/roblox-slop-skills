@@ -1,6 +1,6 @@
 # camera
 
-who owns the view and how it moves. read when building custom camera modes, aim or shoulder cameras, cutscenes, spectate, or shake. FOV punch and the light hit kick are in `roblox-polish`.
+who owns the view and how it moves. read when building custom camera modes, aim or shoulder cameras, cutscenes, spectate, handovers between cameras, or shake. FOV punch and the light hit kick are in `roblox-polish`.
 
 ## default first
 
@@ -10,14 +10,23 @@ who owns the view and how it moves. read when building custom camera modes, aim 
   - `Humanoid.CameraOffset` for over the shoulder (about `Vector3.new(1.75, 0.5, 0)`).
   - `FieldOfView` for sprint and zoom (default 70, sprint +8 over 0.2 s).
   - `UserInputService.MouseBehavior = LockCenter` while aiming.
+- FOV is composed, never read back: `base * menu * boost`, clamped (about 30 to 120), written by one owner. reading the live `FieldOfView` as a restore target stacks effects (a menu x1.25 over a boosted 112 gives 140).
 
 ## full control
 
 - save `CameraType`, `CameraSubject` and `FieldOfView`, set `CameraType = Scriptable`, then write `CFrame` each frame in `BindToRenderStep` at `Enum.RenderPriority.Camera.Value`. restore everything on exit, death, respawn and menu close.
 - one bound step per camera mode, unbound on exit. one mode switcher decides which runs.
+- keep one written render-step order table for every camera writer and camera-attached effect (shake, follow, attached particles, viewmodels). effects attached to the camera bind after the last camera writer (`Last.Value + 1` when the main camera binds at `Last`), or they draw a frame stale.
 - set `Focus` to what the player is looking at. the engine prioritises lighting and detail near it.
 - smooth with `alpha = 1 - math.exp(-k * dt)` (k about 10 for follow, 20 for aim), never a fixed lerp factor that changes with frame rate.
 - custom cameras do their own occlusion: `workspace:Spherecast` (radius 0.5) from the focus toward the wanted position, stop 0.5 studs short of the hit, filter the character and parts with CanQuery off.
+
+## handover
+
+- a driver taking over solves its own yaw, pitch and distance from the current camera CFrame, so its first frame equals the last frame of the previous driver. no jump, no snap.
+- the handover fires when the previous move ends (its tween's Completed, the pan's last step), never on a parallel timer that drifts.
+- pan onto a subject, then hand over to the follow camera. the subject walks to the start while the camera sweeps, and the action starts when it crosses the line, not when the pan ends.
+- bystander fade: characters near the segment from the camera to the subject fade with `LocalTransparencyModifier` (about 0.7), picked by distance from that segment (cheap, no raycast). prime the fade before a pan into a crowd. fade state lives outside any one driver, so it survives a handover.
 
 ## modes
 

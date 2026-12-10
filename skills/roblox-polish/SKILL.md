@@ -55,6 +55,12 @@ tune from these, then adjust by feel in a playtest:
 - fov punch: +4, eased back over 0.22s, with a flag so overlapping punches never ratchet the base fov.
 - the attacking player draws their own impact at once. the server's confirmation only draws it for other players, so nothing is drawn twice.
 
+## feedback rules
+
+- chance-based procs and drops show an effect only on a hit. a miss is never advertised.
+- stats show on the character: speed lines, aura and trail strength scale with the stat, so growth is visible without opening a menu.
+- one feedback language across mechanics: every tap and hit uses the same pulse shape, and color tells mechanics apart.
+
 ## polish alone, then in place
 
 each piece gets critic rounds twice: isolated, then placed in its real surroundings. a wrecked car polished alone can be too clean, the wrong color for the district, or the wrong size next to the buildings. same for code: a module passing its own tests still needs the linked tests.

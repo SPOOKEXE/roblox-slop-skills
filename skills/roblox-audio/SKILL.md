@@ -23,9 +23,15 @@ sound is half of polish and the cheapest kind of juice. engine rules (SoundGroup
 
 ## sound that carries meaning
 
-- pitch tells the player something: each combo step raises the swing pitch, heavy hits play lower, and every hit gets about ±8% random pitch.
+- pitch tells the player something: each combo step raises the swing pitch, heavy hits play lower, and every hit gets about ±8% random pitch. a meter's tap pitch rises with its fill (0.95 to 1.45).
 - one-shot impacts play on an attachment at the hit point and are destroyed after their TimeLength.
 - timing: a swing whoosh starts 1 to 2 frames before the swing peaks. the impact sound plays on the same frame as the impact flash and hitstop (`roblox-vfx` choreography.md).
+
+## ui sounds and volume
+
+- one-shot ui sounds are cloned per play (`sound-player.luau`) or played with `SoundService:PlayLocalSound`. one shared Sound that every button calls `:Play()` on cuts itself off on rapid clicks.
+- fades are tweens on Volume, never a RenderStepped loop.
+- mute and volume settings go through the SoundGroup's Volume. never overwrite a sound's own Volume to mute it: unmuting then has nothing to restore.
 
 ## done
 

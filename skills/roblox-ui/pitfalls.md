@@ -9,6 +9,7 @@ known roblox ui bugs, each with its fix. check these when ui "looks fine on my s
 - a Scale-sized panel with no UIAspectRatioConstraint stretches into a strip on ultrawide and a stub on portrait.
 - magic Position values (0.137, 0.862): anchor to an edge with 0, 0.5 or 1 plus an Offset margin.
 - a phone layout made by walking descendants and stripping constraints: build a phone layout instead.
+- UDim2 helpers that rebuild with `UDim2.fromScale` silently drop Offset. UDim2 math keeps both parts: use `+`, `-` and `:Lerp`.
 - testing only at 1920x1080. check the Device Emulator's smallest phone, a tablet, ultrawide and a TV every time.
 
 ## layout
@@ -26,6 +27,7 @@ known roblox ui bugs, each with its fix. check these when ui "looks fine on my s
 - TextScaled with no UITextSizeConstraint: tiny on phones, huge on TVs. MinTextSize never below 9.
 - UITextSizeConstraint MaxTextSize also caps the player's preferred text size. keep the max generous.
 - typewriter effects with string.sub on rich text break tags. animate MaxVisibleGraphemes.
+- typewriter speed from `task.wait(0.01)` per glyph is one glyph per frame, faster on high refresh displays. visible glyphs = rate x elapsed time.
 - legacy TextStrokeTransparency and TextStrokeColor3: use a UIStroke (Contextual) on the label, which can be themed and tweened.
 - words baked into images cannot be translated or resized.
 
@@ -39,7 +41,10 @@ known roblox ui bugs, each with its fix. check these when ui "looks fine on my s
 - BorderSizePixel borders: use UIStroke.
 - a data change that creates new gui instances: update existing ones. pool list items and world billboards.
 - per-frame loops for ui that only changes on events: update on the event.
-- endless decorative tweens (pulsing glows, spinning icons) cost frames on every device. motion answers events.
+- endless decorative tweens (pulsing glows, spinning icons, rainbow text) cost frames on every device. motion answers events.
+- a RenderStepped loop that calls `CollectionService:GetTagged` and walks ancestors every frame. keep one scheduler over a tracked set, maintained by `GetInstanceAddedSignal` and `GetInstanceRemovedSignal`, paused while hidden, reduced motion respected.
+- markers updated round-robin, one per frame: N markers each animate at 1/N rate. update the visible ones every frame, or fewer markers.
+- polling loops (a shop refreshing every 0.25s even while closed, a readiness check with no limit). update on events, and give every wait a bound.
 - unloaded images on first open: preload with ContentProvider:PreloadAsync during loading.
 
 ## lifecycle
@@ -59,6 +64,7 @@ known roblox ui bugs, each with its fix. check these when ui "looks fine on my s
 - a modal without a full-screen Active backing lets clicks fall through to the world (ClickDetectors, DragDetectors) and to buttons behind it.
 - buttons in a BillboardGui or SurfaceGui parented to a part get no input. put the gui under PlayerGui with Adornee set.
 - hand-written drag code with InputBegan and InputChanged: use a UIDragDetector (sliders, draggable inventory items) with BoundingUI to keep it inside its panel.
+- tap-anywhere minigames (tap to fill a meter, tap to hit) count taps on other ui as misses. check `GetGuiObjectsAtPosition` first and ignore taps that land on a button or panel.
 - hit testing: PlayerGui:GetGuiObjectsAtPosition(x, y) returns objects top-most first. its coordinates are after the gui inset, so offset raw input positions by GuiService:GetGuiInset() when they include the top bar.
 
 ## core gui and StarterGui functions

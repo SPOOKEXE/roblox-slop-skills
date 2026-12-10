@@ -13,6 +13,11 @@ code: [artifacts/process-receipt.server.luau](artifacts/process-receipt.server.l
 | player to player Robux | PromptRobuxTransferAsync + BindReceiptHandler | roblox receipts on both sides |
 | real-world goods | commerce products (CommerceService) | roblox, policy gated |
 
+- sell time and convenience on a few systems (a timer skip, a boost, an extra slot). a paid skip on every system turns the game into a price list.
+- never sell proof-of-play rewards: achievements, badges, titles that say "did this". a paid achievement skip makes the achievement mean nothing.
+- server-wide boosts sold as time work well: everyone in the server benefits, so buying is social. tiers extend one end time instead of stacking strength, and the end time is replicated so every client counts down.
+- gifting a paid item: the recipient picker lists only players whose policy allows that item (a paid random item for a recipient with `ArePaidRandomItemsRestricted` is hidden), and the server checks the recipient's policy again at grant.
+
 ## developer products: the receipt contract
 
 roblox calls `MarketplaceService.ProcessReceipt` for every unresolved purchase:
@@ -24,7 +29,7 @@ roblox calls `MarketplaceService.ProcessReceipt` for every unresolved purchase:
 a purchase resolves only when the callback returns `PurchaseGranted` and the backend records it. `NotProcessedYet` retries on the next purchase or join, never on a timer. unresolved receipts are not refunded or removed. if ProcessReceipt is never set, receipts are auto-acknowledged and the buyer gets nothing.
 
 the safe flow:
-1. look up the product handler. unknown product: NotProcessedYet and a warning (a product added on the dashboard before the code shipped is granted after the next deploy).
+1. look up the product handler. unknown product, or the service it needs is not ready: NotProcessedYet and a warning (a product added on the dashboard before the code shipped is granted after the next deploy). refusing is safe; pocketing the Robux is not.
 2. find the buyer on this server. absent: NotProcessedYet.
 3. wait (bounded) for their session-locked record. a store-page purchase can arrive while the record is still loading.
 4. if the PurchaseId is already in the record, skip the grant.
@@ -35,8 +40,26 @@ grant handlers validate everything first, then mutate. a handler that errors hal
 keep the last 100 or so receipt ids per player. replays only happen for unresolved receipts, which are recent.
 grants that are not saved data (heal now, spawn a vehicle) still record the receipt id, and must make sense if they apply late (the player respawned, the round ended): convert to a saved credit when the moment has passed.
 
+## one handler registry
+
+- one table: product id -> handler, built from the product config. each owning service registers its own handlers; ProcessReceipt only dispatches. never one long if-chain reaching into every service.
+- a test asserts every configured product id has a handler, and every handler id is configured. a missing handler is a receipt stuck on NotProcessedYet forever.
+- what a receipt buys comes from its product id, or from a purchase record saved before the prompt (chosen target, chosen variant). never from server memory such as `pendingIntents[userId .. productId]`: the receipt can arrive on another server, after a rejoin or after a crash, and finds nothing.
+- retired products keep a handler: the old grant, or a compensation (currency of equal value). removing the handler leaves every unresolved receipt open forever.
+- code: [artifacts/product-registry.luau](artifacts/product-registry.luau).
+
+## grants that cannot fail halfway
+
+- check that every part of a reward can land, then spend and grant in one block with no yield. never take the spend (a spin, a daily claim, a ticket, currency) first and grant after: if the grant fails, the spend is gone and the player got nothing.
+- multi-packs and bundles check for space before the prompt opens. the receipt can still arrive after the space is gone (store-page purchase, offline gift), so anything that cannot land goes to a saved unclaimed mailbox in the same record, never to nothing. the receipt is then granted.
+- paid time (a 30 minute boost, a server-wide boost) is stored as an end time: saved in the record, or for server-wide boosts replicated and refunded or carried as a saved credit if the server shuts down before it ends. time sold must not vanish on shutdown.
+- code: [artifacts/reward-grant.luau](artifacts/reward-grant.luau).
+
 ## mistakes that cause double grants or lost purchases
 
+- no PurchaseId recorded at all, and PurchaseGranted returned after only marking the record dirty. a crash before autosave loses the paid item, and a re-delivered receipt grants it twice.
+- purchase intent kept in server memory. a re-delivered receipt finds no intent and returns NotProcessedYet forever.
+- a pack that grants some parts, fails on the rest, and still returns PurchaseGranted.
 - setting ProcessReceipt in two scripts. the second silently replaces the first.
 - granting, returning PurchaseGranted, and saving later. a crash in between loses the purchase but roblox thinks it was delivered.
 - trusting `PromptProductPurchaseFinished` (client or server) to grant. it only says the prompt closed.
@@ -76,7 +99,8 @@ grants that are not saved data (heal now, spawn a vehicle) still record the rece
 ## paid random items and trading
 
 - paid random items: anything random bought with Robux or with currency bought with Robux. eggs, crates, wheels, random-duration potions, chance upgrades, fusing for a better roll, and odds modifiers (luck boosts, pity, rate-up) all count.
-- before the spend, show every final outcome's odds as percentages that sum to exactly 100%, updated per user when outcomes can only be won once. odds modifiers show the new odds numerically.
+- before the spend, show every final outcome's odds as percentages that sum to exactly 100%, updated per user when outcomes can only be won once. odds modifiers show the new odds numerically. shown odds must equal rolled odds: see "honest odds" in [compliance.md](compliance.md).
+- every product with a random outcome is gated, not only the main shop: paid spins, wheels, multi-packs, chests, random-duration items. the server checks policy when the prompt is requested and again in the grant handler.
 - when `ArePaidRandomItemsRestricted` is true, the paid roll is blocked on the server and the player gets one of the allowed treatments: a free earnable path to the same item, or a fixed outcome order disclosed before purchase.
 - random rewards not bought with anything (a found key opens a chest) need no disclosure.
 - trading of items bought with Robux or Robux-bought currency is blocked when `IsPaidItemTradingAllowed` is false.
@@ -100,7 +124,11 @@ grants that are not saved data (heal now, spawn a vehicle) still record the rece
 | receipt while record is loading | waits, then grants once |
 | save fails after grant | NotProcessedYet, retry grants nothing new, then PurchaseGranted |
 | buyer leaves mid-grant | grant saved on leave, receipt confirmed on next join |
-| product id with no handler | stays unresolved, warning logged |
+| product id with no handler | stays unresolved, warning logged; the coverage test already failed in ci |
+| receipt re-delivered on a new server after rejoin | granted from the product id or saved purchase record |
+| retired product receipt | old grant or compensation, then PurchaseGranted |
+| pack bought, then inventory fills before the receipt | what fits is granted, the rest is in the mailbox, PurchaseGranted |
+| server shuts down during a paid server boost | remaining time saved as a credit or refunded |
 | pass bought mid-session | perk on now and on every rejoin |
 | subscription lapses | perk off on the next status change or join |
 | policy blocks random items | prompt hidden and server rejects the buy |

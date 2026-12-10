@@ -53,7 +53,7 @@ the language rules for every roblox script. luau is lua 5.1 plus its own syntax,
 - expected failures (bad input, not enough coins, on cooldown) return `(false, reason)`. the reason is a short stable code (`"NotEnoughCoins"`) the ui can map to text.
 - bugs and broken invariants `error(...)` or `assert(...)`. let them surface in output, do not swallow them.
 - `error(message, 2)` blames the caller, for argument checks in public functions.
-- `pcall` only around calls that can fail for outside reasons: datastores, http, marketplace, teleports, `require` of optional modules. retry with backoff where the call allows it.
+- `pcall` only around calls that can fail for outside reasons: datastores, http, marketplace, teleports. retry with backoff where the call allows it. never around a require or call of your own module: a broken module is a bug to surface, and a swallowed one silently skips work (a reward never paid).
 - `xpcall(fn, debug.traceback)` when the stack trace matters (runners, top-level loops).
 - `LogService:Info`, `:Warn` and `:Error` take a context table (`LogService:Warn("trade failed {reason}", { reason = reason })`) and keep it as structured data in the console.
 - never `pcall` a function just to hide a warning. fix the cause.
@@ -63,11 +63,14 @@ the language rules for every roblox script. luau is lua 5.1 plus its own syntax,
 - `task.spawn` runs now, `task.defer` runs at the end of this resumption cycle, `task.delay` runs later, `task.wait` yields. `task.cancel` stops a thread from `task.delay`/`task.spawn`.
 - a function that yields is named `...Async` or documented as yielding. callers in a loop or a ui handler must expect it.
 - shared state across yields is a race. re-read state after every yield, or guard with a revision counter or a lock flag (see system structure in SKILL.md).
+- every scheduled callback captures a run token and returns early if it changed (`local run = currentRun; task.delay(t, function() if run ~= currentRun then return end ... end)`). without it, a timer from the last round ends the next one.
+- schedule from authoritative state: compute the end time once (`endsAt = startedAt + Config.RoundLength`) and `task.delay(endsAt - now, ...)`. never sum estimated durations (`pan + estimate + hold * 3`), and never poll `while true do task.wait(0.25)` for a deadline already known.
 - coroutines are for generators and custom schedulers. use `task` for everything time-based.
 
 ## modules and requires
 
 - a module returns one table (or one function). no side effects at require time beyond building that table: connections and loops start in `Start` (see the system loader).
+- no yields and no per-life instance captures at module top. `workspace.CurrentCamera`, `LocalPlayer.Character`, its Humanoid and PlayerGui children go stale on respawn or camera change. resolve them in `Start` and again on `CharacterAdded` or the camera's change signal. the one wait allowed at the top is `WaitForChild` on a shared module about to be required.
 - string requires: `require("./Sibling")`, `require("../Shared/Rules")`, `require("@self/Child")`, `require("@game/ReplicatedStorage/Shared/Rules")`. they do not wait for the module to exist. on the client use `WaitForChild` for anything that may not have replicated yet.
 - a module runs once per side. client and server each get their own copy of a shared module's state.
 - circular requires deadlock or error. break the cycle with the loader's `Init(siblings)` instead of requiring each other.

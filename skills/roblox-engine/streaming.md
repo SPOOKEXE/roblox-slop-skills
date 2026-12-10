@@ -42,6 +42,13 @@ read this when the place uses StreamingEnabled, the map is bigger than a few hun
 - remotes do not wait for streaming. an instance passed in a remote arrives as nil if that client has not streamed it in. send ids or positions for things that may be far away.
 - client code that writes to streamed instances (local door state, local lighting on a part) re-applies on stream in, from attributes or its own state, because the write is lost on stream out.
 
+## long and procedural levels
+
+- the plan is the level, models are a view. store a long or generated course as numbers (segment offset, pitch, count, seed per segment). build models only inside a window around the action and destroy them behind it. live instance count stays flat however long the level is, and boot never builds the whole thing at once.
+- on the server the window is the union of every player's window. each client builds only its own.
+- move the replication focus to where the action is (`Player.ReplicationFocus` or a focus part), not only the avatar, when the player watches something far from their character.
+- the thing the player watches move is, or is driven by, a replicated server-known entity. a client-only actor with the real character parked at the start forces focus hacks, rebuilding other players' actors on every client, spectator pose plumbing and server checks that cannot see the truth.
+
 ## lod and render cost
 
 - `Model.LevelOfDetail = StreamingMesh` lets the engine draw a low-poly imposter of a streamed-out model at range, so distant landmarks stay visible. use it on big landmarks and skyline buildings, not on every prop.

@@ -42,7 +42,8 @@ client-server, remotes and attributes are in `roblox-engine`. module structure a
 ## player data
 
 - use ProfileStore (or an equal session-locking library). raw Get/Set per player loses data the first time two servers hold the same player.
-- one record per player, one owner module. other systems call its functions, they never keep the profile table.
+- one record per player, one owner module. other systems call its functions, they never keep the profile table. currency is written only by the wallet owner.
+- one shape per field, fixed by a numbered migration. readers never tolerate two shapes.
 - every field the game reads exists in the template. `SchemaVersion` in every record. migrate before Reconcile.
 - a record with a newer SchemaVersion than the server knows is not loaded or saved: kick with "server out of date".
 - kick when the session ends elsewhere. release at once if the player left while loading.
@@ -55,10 +56,12 @@ client-server, remotes and attributes are in `roblox-engine`. module structure a
 
 ## purchases
 
-- ProcessReceipt is set once, in one server Script, and covers every developer product.
+- ProcessReceipt is set once, in one server Script, and dispatches through one product id -> handler registry. a test asserts every configured product has a handler; retired products keep one.
+- what a receipt buys comes from its product id or a saved purchase record, never server memory: it can arrive on another server.
 - grant into the session-locked record, record the PurchaseId in the same record, wait until that save lands, then return PurchaseGranted. anything else returns NotProcessedYet.
 - the same receipt can run on two servers at once, and again on every join until granted. the receipt id check plus the session lock make both harmless.
 - NotProcessedYet has no timer: it retries on the next purchase or the next join. receipts never expire.
+- every reward (paid or free): check every part can land, then spend and grant in one block. what cannot land goes to a saved mailbox, never to nothing.
 - game passes: UserOwnsGamePassAsync on the server at join, plus PromptGamePassPurchaseFinished on the server for in-session buys. passes are not consumable and need no receipt.
 - subscriptions: check GetUserSubscriptionStatusAsync at join and on Players.UserSubscriptionStatusChanged. benefits stop when it lapses, so never bake them into saved data permanently.
 - show prices from GetProductInfoAsync called on the client, never hardcoded: regional pricing and price tests change them per user.
@@ -86,10 +89,10 @@ client-server, remotes and attributes are in `roblox-engine`. module structure a
 
 - AwardBadgeAsync on the server after the in-game achievement is saved. badge failure never blocks or undoes the reward. "already owned" is success.
 - CheckUserBadgesAsync takes up to 10 ids per call; use it at join instead of one UserHasBadgeAsync per badge.
-- analytics are logged on the server after the state change commits: LogEconomyEvent for every source and sink, LogFunnelStepEvent for onboarding and shop flows, LogCustomEvent for the rest.
+- analytics are logged on the server after the state change commits, from a few choke points (wallet, receipt handler, domain events): LogEconomyEvent for every source and sink, LogFunnelStepEvent for onboarding and shop flows, LogCustomEvent for the rest.
 - analytics cardinality is small (10 currencies, 10 funnels, 100 custom event names, 3 custom fields). put variety in custom fields, not names.
 - ConfigService snapshots replace hardcoded tuning for anything you may change live. values are staged, tested in studio, then published.
-- deep: [live-ops.md](live-ops.md): analytics setup, configs, codes, daily rewards, timed events, soft shutdown for updates.
+- deep: [live-ops.md](live-ops.md): analytics and funnels, a/b tests, configs, codes, daily and playtime rewards, boosts, timed events.
 
 ## web and Open Cloud
 
@@ -101,9 +104,10 @@ client-server, remotes and attributes are in `roblox-engine`. module structure a
 ## compliance
 
 - PolicyService:GetPolicyInfoForPlayerAsync gates paid random items, paid item trading, ads, subscriptions, commerce products and user-shared content. on failure, treat as not allowed.
-- the gate runs in the server action, not only in the ui. hidden features send no misleading analytics.
+- the gate runs in the server action, not only in the ui. every product with a random outcome (spins, packs, chests) is checked at prompt and at grant. hidden features send no misleading analytics.
+- shown odds are the rolled odds: served from the roll's own function, modifiers shown, reel fillers from the real distribution. bots are labelled, never dressed as real users.
 - all player-to-player chat goes through TextChatService TextChannels. any other player text (signs, pet names, bios) goes through TextService:FilterStringAsync before anyone else sees it, and is re-filtered when loaded from a save.
-- deep: [compliance.md](compliance.md): every policy field, chat and filtering rules, private chat, subscriptions rules, data deletion requests.
+- deep: [compliance.md](compliance.md): every policy field, honest odds, bots, engagement rewards, chat and filtering, admin tools, data deletion requests.
 
 ## economy persistence (currency loops)
 
@@ -133,7 +137,7 @@ the earn, spend and unlock flow is in `roblox-gameplay` (currency-loop.md). this
 
 - every yielding platform call is in pcall, with capped backoff, and a safe result when it gives up.
 - data: session lock, SchemaVersion, migration, too-new guard, mock in studio, save on leave and close, failure path tested (store down at join, store down at leave).
-- purchases: receipt replay, two servers at once, player leaves mid-grant, save failure, store-page purchase while offline. each grants exactly once.
+- purchases: receipt replay, two servers at once, player leaves mid-grant, save failure, store-page purchase while offline, full inventory. each grants exactly once, nothing lands in nothing.
 - cross-server: duplicate and lost messages are harmless, queue items cannot be processed twice, every MemoryStore write has a TTL.
 - teleports: tested in a published place for success, failure, retry and reserved servers. destination trusts nothing in teleport data.
 - policy gates checked on the server, defaults closed. all shared player text filtered.
@@ -145,6 +149,8 @@ copy and adapt. each file says how it is used in its header.
 - [artifacts/player-data.luau](artifacts/player-data.luau): ProfileStore session wrapper: load, migrate, reconcile, kick on lost lock, save-and-confirm, receipt ring
 - [artifacts/migrations.luau](artifacts/migrations.luau): pure versioned schema steps with a too-new guard, testable in lune
 - [artifacts/process-receipt.server.luau](artifacts/process-receipt.server.luau): developer products granted once, confirmed only after the save lands
+- [artifacts/product-registry.luau](artifacts/product-registry.luau): product id -> handler registry with retired products and a config coverage check
+- [artifacts/reward-grant.luau](artifacts/reward-grant.luau): spend and multi-part grant in one block, overflow to a saved unclaimed mailbox
 - [artifacts/retry.luau](artifacts/retry.luau): pcall + capped backoff + jitter, permanent-error detection, data store budget wait
 - [artifacts/safe-teleport.luau](artifacts/safe-teleport.luau): TeleportAsync with call retries, TeleportInitFailed retries, batching, reserved servers
 - [artifacts/message-bus.luau](artifacts/message-bus.luau): versioned MessagingService envelope with size guard, dedupe and subscribe retry
