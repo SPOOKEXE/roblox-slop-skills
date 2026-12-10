@@ -65,14 +65,19 @@ rules that follow:
 read when importing any mesh, or when a scene lags in physics with few moving parts. worked example: `roblox-plan` reference-examples image28 (one tree, four fidelities).
 
 collision is a second, invisible model, and it costs memory even when nothing touches it. match it to what players touch, not to what they see:
-- Box: the bounding box. cheapest. small props, anything out of reach, anything anchored and small.
+- Box: the bounding box. cheapest. the default for everything that does not collide, and for small anchored props out of reach.
 - Hull: one convex wrap. medium props a player bumps into (crates, barrels, rocks, trunks).
 - Default: a voxel-based split into several hulls. fast to build, but loses holes, doorways and hollows, so an arch or doorway mesh on Default can block the gap.
 - PreciseConvexDecomposition: the closest fit and the most costly. only where players walk on or through the real shape and simple parts cannot stand in.
 - Tunable: a precision slider from 0 to 1, set from a plugin only.
-- decoration: `CanCollide`, `CanTouch` and `CanQuery` off, and still Box or Hull, because the collision geometry stays in memory either way.
+- non-collide pieces: Box, almost always, with `CanCollide`, `CanTouch` and `CanQuery` off. the collision geometry is stored even when collision is off, and Box is the smallest. this covers:
+  - bushes, plants, grass, flowers, vines, leaf canopies.
+  - non-collide water meshes, such as deforming waves. swimming comes from a separate swim system (zones or volumes), never from the wave mesh's collision.
+  - small pieces split off from a main mesh: trinkets and charms on guns, straps, tags, dangling chains. the main mesh or a hidden part carries any collision.
+  - invisible particle carrier parts: a hidden part with emitters inside, moved around so the particles follow. an Attachment does the same job with no part at all, so prefer it when the emitter needs no volume shape (`roblox-vfx` particles.md).
+- colliding pieces too: `CanTouch` off unless touch events involve that part, either its own `.Touched` or another part's touch that must register on it (both sides need CanTouch on, so a projectile using `.Touched` needs the walls it hits left on). it is on by default. the bigger saving is on non-collide pieces with CanTouch and CanCollide both off.
 - big walkable pieces (bridges, stairs, arches, ruins): invisible simple parts as the collision, with the mesh's own collision off. cheaper than Precise and walks better: flat floors, no snag edges.
-- a tree: the trunk collides (Hull or a hidden cylinder), the canopy does not.
+- a tree: the trunk collides (Hull or a hidden cylinder). the canopy is a separate non-collide mesh on Box.
 - check it: studio settings, physics, show decomposition geometry. look at it on every imported hero piece.
 - composite meshes from SLIM and streaming meshes have no collision or raycasts at all; the real parts handle that while streamed in.
 

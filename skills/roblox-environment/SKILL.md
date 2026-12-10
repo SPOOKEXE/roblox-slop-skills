@@ -140,7 +140,7 @@ building it in studio:
 - set the origin where roblox needs the pivot (a door's origin on its hinge, a gun's at the grip), so `:GetPivot()` and `:PivotTo()` work without fixes.
 - take model shots from blender renders while iterating, then again in studio after import, since materials and lighting change.
 - render cost: triangles sized for the distance they are seen at (about 8x8 pixels or more on screen), no slivers, visible caps triangulated with beauty before export, hidden faces deleted, big meshes split into chunks. triangle shape can matter as much as count (modeling.md, triangle size).
-- collision chosen per piece for what players touch: Box for small or unreachable, Hull for bumped props, invisible parts for big walkable pieces, Precise rarely (modeling.md, collision).
+- collision chosen per piece for what players touch: Box for everything non-collide (plants, grass, wave meshes, trinkets, particle carriers) and small unreachable props, Hull for bumped props, invisible parts for big walkable pieces, Precise rarely (modeling.md, collision).
 - export fbx (or obj / gltf), import with the 3d importer, check scale next to a standard character, and stay under roblox's per-mesh triangle limit (20,000).
 - reuse in blender too: shared rigs and armatures, kit pieces in one .blend library, geometry nodes for variants, shared parts across models (one magazine for similar guns, one scope set for many guns, one human rig for all clothing).
 

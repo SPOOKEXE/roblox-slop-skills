@@ -47,6 +47,10 @@ read this when code asks "what is here", "is something in the way" or "how do i 
 - groups are per part. a character needs every part set, including accessories and tools added later (DescendantAdded), and again on every respawn. see `artifacts/collision-groups.server.luau`.
 - max 32 groups (`PhysicsService:GetMaxCollisionGroups()`). plan a small matrix: Players, Npcs, Projectiles, Pickups, Debris.
 - CanCollide (physics contacts), CanTouch (Touched events) and CanQuery (spatial queries) are three separate switches. set each on purpose.
+- CanTouch (on by default) decides if `.Touched` and `.TouchEnded` fire. a touch fires only when both parts have CanTouch on. connecting to a part with CanTouch off throws, and turning it off later disconnects the event.
+- set CanTouch off on a part unless a script listens to its touches, or to touches from parts that hit it (a projectile's `.Touched` needs the wall it hits to have CanTouch on too). decide per part, colliding floors and walls included.
+- the measured win is small and comes from CanTouch and CanCollide both off: those parts skip part to part collision work entirely. they are still hit by raycasts and overlap queries unless CanQuery is off too.
+- `Workspace.TouchesUseCollisionGroups` makes touches follow collision groups: parts in non-colliding groups then skip touch events as well.
 - collision groups shape physics and queries. they never replace server hit validation.
 - NoCollisionConstraint disables collision between exactly two parts. use it for one-off pairs instead of a new group.
 

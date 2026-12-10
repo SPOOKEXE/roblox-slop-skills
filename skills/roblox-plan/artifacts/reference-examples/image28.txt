@@ -18,23 +18,25 @@ JUDGEMENT
 | trait | good or bad | why | action |
 | Box on small or out-of-reach props | good | cheapest; nobody feels the difference | default for small anchored props |
 | Hull on props players bump into | good | cheap and close enough | default for medium props |
-| Precise on a tree nobody climbs | bad | the highest cost for no gameplay | Hull on the trunk, nothing on the canopy |
-| Box on a tree players walk under | bad | an invisible wall under the canopy | trunk-only collision |
+| Precise on a tree nobody climbs | bad | the highest cost for no gameplay | Hull on the trunk, the canopy as a non-collide mesh on Box |
+| any fidelity other than Box on non-collide pieces | bad | stored collision that never does anything | Box, collision off |
+| one colliding Box over a whole tree players walk under | bad | an invisible wall under the canopy | trunk-only collision |
 | Default on a mesh with a doorway or arch | bad | the voxel split can close the gap | invisible simple parts, or Precise only on that piece |
 | showing the collision geometry in a shot | good | the only way to see the real shape | keep as a check |
 
 ROBLOX FIT
 - set on the MeshPart (CollisionFidelity). Tunable adds a 0 to 1 precision slider, writable from a plugin only.
-- decoration turns off CanCollide, CanTouch and CanQuery, and still uses Box or Hull, because the collision geometry stays in memory either way.
+- anything non-collide (bushes, plants, grass, wave meshes, gun trinkets, invisible particle carrier parts) is Box with CanCollide, CanTouch and CanQuery off, because the collision geometry stays in memory either way. swimming in wave meshes comes from a separate swim system.
+- CanTouch is off on colliding pieces too (trunks, floors, walls) unless touch events involve them. both parts need CanTouch on for a touch to fire, so a part another script's .Touched must detect keeps it on.
 - big walkable pieces (bridges, stairs, ruins) get invisible simple parts as collision and the mesh's collision off: cheaper and smoother to walk on.
 - see it with studio settings, physics, show decomposition geometry.
 
 THE DELTA
 - keep: the side by side of fidelities as a check for hero imports.
-- change: the tree to trunk-only Hull collision.
-- fix: Precise on decoration, Box walls under canopies, Default on doorways.
+- change: the tree to trunk-only Hull collision, with the canopy split off as a non-collide mesh on Box.
+- fix: Precise on decoration, any fidelity other than Box on non-collide pieces, colliding Box walls under canopies, Default on doorways.
 - add: a decomposition shot for every hero import in the model evidence.
 - remove: collision on anything players cannot reach.
 
 ONE-PARAGRAPH SPEC
-every imported mesh gets a collision fidelity chosen for what players touch: Box for small and out-of-reach props, Hull for props players bump into, invisible simple parts for big walkable pieces, and PreciseConvexDecomposition only where the real shape is walked on or through. decoration has CanCollide, CanTouch and CanQuery off and still uses Box or Hull. trees collide on the trunk only. every hero import ships with a shot of its decomposition geometry beside the mesh.
+every imported mesh gets a collision fidelity chosen for what players touch: Box for small and out-of-reach props, Hull for props players bump into, invisible simple parts for big walkable pieces, and PreciseConvexDecomposition only where the real shape is walked on or through. everything non-collide (plants, grass, wave meshes, small split-off pieces, particle carriers) is Box with CanCollide, CanTouch and CanQuery off. trees collide on the trunk only; the canopy is a non-collide mesh on Box. every hero import ships with a shot of its decomposition geometry beside the mesh.

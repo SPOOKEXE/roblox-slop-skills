@@ -6,7 +6,7 @@ world-space ParticleEmitter work. 2D particles on ScreenGuis are in [ui-effects.
 
 - parent to an Attachment for an exact origin and direction (hand, muzzle, impact point). particles emit along the attachment's +Y (EmissionDirection Top by default).
 - parent to a BasePart when the volume matters: Shape (Box, Sphere, Cylinder, Disc), ShapeStyle (Volume or Surface), ShapeInOut (Outward, Inward, InAndOut), ShapePartial (cylinder: top radius, 0 is a cone; disc: inner radius, 1 is the rim only; sphere: 0.5 is a half dome). Disc with ShapePartial 1 and Outward makes a ring burst.
-- effect host parts: Anchored, CanCollide, CanTouch and CanQuery off, Transparency 1.
+- effect host parts: Anchored, CanCollide, CanTouch and CanQuery off, Transparency 1, CollisionFidelity Box when the host is a MeshPart. a host that only carries emitters around is better as an Attachment, unless the emitter needs the part's volume shape.
 - LockedToPart = true when particles must ride with a moving parent (aura on a running character). VelocityInheritance 0.3 to 1 for exhaust and dust that trails behind instead.
 
 ## burst vs stream

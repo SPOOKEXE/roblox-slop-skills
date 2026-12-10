@@ -29,4 +29,6 @@
 - round caps fanned from a center vertex or stripped into slivers instead of triangulated max area
 - one giant mesh spanning the map, so it never culls or streams out
 - PreciseConvexDecomposition on decoration nobody touches; collision left on for props players never reach
+- non-collide pieces (plants, grass, wave meshes, gun trinkets, particle carrier parts) on any collision fidelity other than Box
+- CanTouch left on (the default) on parts no touch event involves; or turned off on a part another part's `.Touched` must register (both sides need it on)
 - distant forests and skylines drawn as full meshes instead of impostors or streaming meshes
