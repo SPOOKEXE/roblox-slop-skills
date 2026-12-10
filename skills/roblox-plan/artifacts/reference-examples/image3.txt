@@ -1,0 +1,48 @@
+reference sheet: tycoon authoring plugin (example)
+
+the user's ask (practice, assumed): "build me a Studio plugin like this for laying out tycoon buttons"
+references: image3.png (1069x419, a Studio viewport with a plugin widget and in-world overlays on a tycoon plot)
+reading of the ask: keep the idea of editing the unlock tree in the world with visual overlays and layer toggles; make it clearer and driven by the game's unlock config. confirmed with the user: assumed, default stated.
+
+EXPANSION
+- subject and purpose: an editor tool. it shows every tycoon button, its cost, what it requires and what it unlocks, directly over the plot, so a designer can lay out and check the whole tree without play testing.
+- layout:
+  - dock widget (right): a dark panel with a title bar. a "Workspace" row with a chevron to navigate. a "Create" section (collapsible, blue header) with "Button(s)" to add buttons. a "Visual" section (collapsible, blue header) with toggles: Buttons, Droppers, Upgraders, Button Links, Plots.
+  - in-world cards: a dark card floating over each button, with rows of icon plus text: internal name, display name, cost, requirement, and a kind (product, dropper, upgrader).
+  - lock icons: a yellow padlock above buttons that require another.
+  - link lines: straight colored lines between buttons and what they connect to (blue for requirements, yellow for conveyor or dropper paths), some with arrowheads.
+  - button pads: blue squares for purchase buttons, other kinds as colored blocks (orange, green, purple with a symbol).
+  - the standard move gizmo on the selected button.
+- palette (sampled): viewport floor #BFC2D1, button blue #0D82DA, dark card #212931, card text pale blue #789CAF, widget background #222628, widget accent blue #60BAF6, padlock yellow #F2C230 (estimated), orange block #E28B20.
+- value structure: dark cards and widget against a pale floor. the brightest elements are the widget's blue headers and the blue pads.
+- motion: none visible. added below.
+- style rules: flat dark cards with small icons, monospace-like small text, saturated kind colors.
+- signature details: cards over every button, link lines showing the tree in the world, padlocks on gated buttons, toggleable layers in a docked panel.
+
+JUDGEMENT
+| trait | good or bad | why | action |
+| the tree drawn in the world | good | layout and dependencies checked at a glance | keep |
+| layer toggles | good | hide what is not being edited | keep, add per-kind filters |
+| cost on each card | good | pacing visible while laying out | keep, add minutes of earning at that point of the curve |
+| cards overlap and repeat the name twice | bad | clutter, unreadable at distance | one name, one cost line; fade cards by distance; show full detail on selection only |
+| tiny text | bad | unreadable on most monitors | larger text, scale with camera distance |
+| lines with no direction | bad | which button unlocks which is unclear | arrowheads on every link, color by link kind |
+| lines pass through geometry | bad | links lost behind walls | draw on top (AlwaysOnTop adornments) |
+| padlock meaning unclear | bad | locked by what? | lock shows the requirement's name on hover |
+| no error display | missing | cycles and unreachable buttons go unnoticed | red cards and lines from the tree validator |
+
+ROBLOX FIT
+- dock widget: DockWidgetPluginGui, themed with Studio's theme colors so it works in light and dark Studio.
+- overlays: editor-only adornments that are never saved into the place (Archivable false, or parented where the place file never stores them).
+- edits recorded with ChangeHistoryService so undo works.
+- the plugin reads and writes the same unlock config the game uses (`roblox-gameplay` unlock-tree), never a parallel copy.
+
+THE DELTA
+- keep: in-world tree, cards, padlocks, layer toggles, docked panel.
+- change: cards to one name and one cost, scaled by distance, full detail on selection.
+- fix: arrowheads, draw-on-top links, readable text, requirement name on locks.
+- add: validator errors in red (cycles, unknown requirements, unreachable buttons), the curve time per button, selection highlights the whole chain up and down.
+- remove: the duplicated name rows.
+
+ONE-PARAGRAPH SPEC
+a Studio plugin that draws the tycoon unlock tree over the plot. a docked dark panel (themed to Studio) holds Create actions and layer toggles for buttons, droppers, upgraders, links and plots. each button gets a dark card with its name and cost, shrinking and fading with distance and expanding on selection; gated buttons show a padlock naming their requirement. arrowed lines, always drawn on top and colored by link kind, connect each button to what it unlocks, and selecting one lights its whole chain. errors from the unlock tree validator show in red. every edit is undoable and written to the game's own unlock config.

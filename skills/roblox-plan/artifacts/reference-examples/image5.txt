@@ -1,0 +1,52 @@
+reference sheet: night launch pad (example)
+
+the user's ask (practice, assumed): "the launch site for our space game, like this, at dusk"
+references: image5.png (1350x756, a stylised render of a rocket on its pad at dusk)
+reading of the ask: keep the composition, the dusk light and the floodlit pad; build it as a playable area. confirmed with the user: assumed, default stated.
+
+EXPANSION
+- subject and purpose: the game's launch site, a hub and the stage for launches.
+- silhouette and proportions: a centered rocket, tall and thin (about 12:1), beside a taller square service tower. two lattice towers, taller than both, frame the scene left and right. long cables sag from the lattice tops to the service tower top. low cylinder tanks fill the foreground.
+- scale next to a standard character: rocket about 120 studs tall, service tower about 140, lattice towers about 170, tanks about 15 studs tall.
+- parts, big to small:
+  - rocket: an orange core stage (foam insulation look, faint vertical panel lines), two white side boosters, a white upper stage and a pointed nose.
+  - service tower: a white square tower with a dark open lattice face toward the rocket, swing arms reaching to the rocket, a crew access arm near the top.
+  - pad: a raised concrete platform with a ramp, a flame trench, a circular mount under the rocket, pipe runs.
+  - lattice towers: tapering steel lattice, a red light on top, cables to the service tower.
+  - tanks: white vertical cylinders with domed tops and dark blue bands.
+  - floodlight poles: thin poles with a lamp head, around the pad.
+  - ground: dark flat grass; a line of dark trees at the horizon.
+- palette (sampled): sky top #1F326B, sky mid #273F7F, horizon glow #E5E3D4 to warm cream, rocket orange #D18434, booster and tower white #C3CCDE (lit) / #7B8DAF (shade), clouds pink-grey #B69FA0 with shadow #958893, grass #051508.
+- value structure: the floodlit pad and white boosters are the brightest; the rocket's orange is the most saturated; the grass is near black.
+- light and effects: dusk sky gradient, deep blue overhead to a pale warm horizon. floodlights pool white light on the pad and boosters. clouds lit warm on top. red aircraft lights on the lattice towers.
+- motion and sound: none visible. added below.
+- wear and story: clean and new, an active site.
+- style rules: stylised realism, clean hard-surface shapes, flat materials with little texture, soft volumetric clouds.
+- signature details: orange rocket against a blue dusk sky, framing lattice towers with cables, the floodlit pad, the row of white tanks.
+
+JUDGEMENT
+| trait | good or bad | why | action |
+| orange against blue | good | complementary colors put the eye on the rocket | keep |
+| lattice towers and cables | good | frame the view and lead the eye to the rocket | keep |
+| floodlit pad in a dark field | good | pools of light, a clear focal area at night | keep |
+| clouds the same size and evenly spread | bad | read as a pattern of popcorn | clusters of mixed size, a few large banks low on the horizon |
+| empty dark field | bad | nothing to walk to, no story | crawler road, fences, a control bunker, signage, a viewing stand |
+| no ground detail near the pad | bad | flat at player height | concrete aprons, cable trays, puddles, scorch marks near the trench |
+| tanks with no connections | bad | look placed, not built | pipes from tanks to the pad |
+
+ROBLOX FIT
+- lattice towers: meshes, not hundreds of parts; collision as one simple box.
+- cables: Beams with a curve, or thin meshes; never ropes simulated in physics.
+- clouds: the Clouds object for the sky layer, plus a few mesh or particle cloud banks for the shaped puffs.
+- floodlights: SpotLights with shadows on a few hero lights only (phones).
+- dusk: Lighting ClockTime near sunset, Atmosphere for the horizon glow, ColorCorrection for the blue cast.
+
+THE DELTA
+- keep: the composition, colors, light pools and signature details.
+- change: clouds into mixed-size clusters.
+- fix: the empty field (landmark ring), ground detail at player height, tank piping.
+- add: the landmark ring of a launch site: crawler road, fence and gate, control bunker, viewing stand, signage. venting vapor from the rocket at idle, a low hum of pumps, a countdown display on the tower.
+- remove: nothing.
+
+ONE-PARAGRAPH SPEC
+a launch site at dusk: an orange-cored rocket with white boosters stands floodlit on a raised concrete pad beside a taller white service tower whose swing arms reach to it. two tapering lattice towers with red lights frame the view, their cables sagging to the service tower. white banded tanks piped to the pad sit in the foreground. the sky runs from deep blue overhead to a pale warm horizon, with cloud clusters of mixed size lit warm on top. around the pad: a crawler road, fences, a control bunker, a viewing stand and signage, with concrete aprons, cable trays and scorch marks at player height. vapor vents from the rocket, pumps hum, and a countdown shows on the tower.

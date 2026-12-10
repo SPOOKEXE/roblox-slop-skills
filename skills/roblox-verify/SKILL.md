@@ -63,7 +63,7 @@ capture at three sizes, each with its own shots. one size hides problems at the 
 
 ### reference side by side
 
-place the reference images (or the approved ui mockup) next to the matching screenshots in one image, so the critic compares them directly.
+place the reference images (or the approved ui mockup) next to the matching screenshots in one image, from the same angles, so the critic compares them directly. list the reference sheet's signature details under the image, each marked present or missing.
 
 ## performance
 

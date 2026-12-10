@@ -1,0 +1,51 @@
+reference sheet: weapon upgrade panel and tooltip (example)
+
+the user's ask (practice, assumed): "an upgrade screen and item tooltip like this for our weapons"
+references: image4.png (1273x838, a block-game inventory with an upgrade panel and a hover tooltip on a sword)
+reading of the ask: keep the upgrade flow (inputs, arrow, result) and the dense, color-coded tooltip; rebuild in this game's ui theme and make it work on touch and gamepad. the block-game look, its font and its names are not taken. confirmed with the user: assumed, default stated.
+
+EXPANSION
+- subject and purpose: a station screen where a weapon plus materials becomes an upgraded weapon, and the tooltip that explains any item.
+- layout, upgrade panel:
+  - vertical tabs on the left edge with icons (the current station, a second station).
+  - header: a large station icon and the title "Upgrade Gear".
+  - input row: an empty slot (a shield outline placeholder), the weapon, a material stack with a count (64), then a big arrow, then the result slot showing a ghosted preview of the upgraded item.
+  - inventory grid below: 9 columns, item icons with stack counts bottom right, a durability bar under a damaged item.
+- layout, tooltip:
+  - a dark panel with a thin lighter border, anchored next to the cursor.
+  - title in white.
+  - "Durability: 5,464 / 5,464" with the numbers in green.
+  - a list of modifiers, each a different color by kind, with roman numeral levels (III, I, II).
+  - progressive disclosure hints: "Hold Shift for stats", "Hold Ctrl for more", with the key names colored.
+  - a stats block, "When in Main Hand:", values in green, one per line.
+  - a special effect line with a small icon, two highlighted percentages joined by a colored "and".
+  - a source footer in italic blue.
+- palette (sampled and estimated): panel grey #C6C6C6, slot dark #8B8B8B, tooltip background #110210, tooltip border #2A0F5A (estimated), title white #FFFFFF, positive green #55FF55, modifier colors tan #C2A26B, mint #55FFAA, pale grey #D0D0D0, violet #8B5CF6, orange #E0703A, footer blue #5555FF.
+- value structure: near-black tooltip over a mid-dark world; white title brightest; colored lines mid value.
+- motion: none visible. added below.
+- style rules: pixel font, hard edges, bevelled slots, no rounded corners.
+- signature details: inputs, arrow, ghosted result; modifiers colored by kind with numeral levels; stats behind a hold-to-expand hint; green numbers for good values.
+
+JUDGEMENT
+| trait | good or bad | why | action |
+| input, arrow, ghosted result | good | the player sees the outcome before paying | keep, add stat deltas |
+| modifiers colored by kind | good | scan by color, read by text | keep, add an icon per kind (color is never the only signal) |
+| progressive disclosure | good | short by default, detail on demand | keep, as a "More" toggle on touch and gamepad |
+| roman numeral levels | good | compact, game-like | keep |
+| hold Shift / Ctrl hints | bad on Roblox | desktop only | a tap-to-expand row; gamepad shows its button glyph |
+| dark violet text on near black | bad | low contrast | lift dark colors to pass contrast |
+| pixel font at small size | bad | hard to read on phones | the theme font at body size or larger |
+| tooltip covers inventory slots | bad | hides what the player compares | on touch, a fixed detail card ("grid selects, card acts", `roblox-ui` flows.md); on desktop, flip side to stay clear |
+| modifier names with no explanation | bad | opaque until learned | each modifier expands to one line of effect |
+| no comparison with the equipped item | missing | the main question when upgrading | show +/- deltas per stat in green and red |
+| source footer | not needed | names the source mod, irrelevant in one game | remove |
+
+THE DELTA
+- keep: the upgrade row with a ghosted result, colored modifiers with levels, disclosure, green values.
+- change: theme font and colors, rarity color on the title, icon per modifier kind.
+- fix: contrast, touch and gamepad disclosure, tooltip placement.
+- add: stat deltas against the equipped item, a confirm hold on the upgrade button, a success burst and sound on upgrade, materials owned vs needed in the slot ("12/64").
+- remove: the source footer, key-only hints.
+
+ONE-PARAGRAPH SPEC
+an upgrade station screen in the game's theme: the weapon and its materials sit in input slots (owned vs needed shown as "12/64"), an arrow points to a ghosted preview of the upgraded weapon, and a hold-to-confirm button upgrades it with a burst and a sound. the item card shows the name in its rarity color, durability, and a list of modifiers, each with an icon, its own color and a roman numeral level, each expandable to one line of effect. a "More" row reveals the full stats, with green and red deltas against the equipped item. on desktop the card follows the cursor and flips to stay clear of the slots; on touch and gamepad it is a fixed detail card.

@@ -43,6 +43,7 @@ look outward before inventing. read [sources.md](sources.md) before researching:
 
 - borrow mechanics and structures, never a game's names, characters, art, levels or look.
 - for each reference, name why it works with the design lenses (`roblox-plan`): its focal point, its rhythm, its landmark ring.
+- a specific feature, item or zone from a reference game that an idea builds on gets a reference sheet (`roblox-plan` references.md): its details, what is good and bad about it, and what changes in this game.
 
 done when the doc lists at least five references or theme sources, each with the one idea worth taking from it.
 

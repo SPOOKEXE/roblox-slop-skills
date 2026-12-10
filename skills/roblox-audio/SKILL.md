@@ -7,6 +7,8 @@ description: Design and mix sound for Roblox games. Use when adding sound effect
 
 sound is half of polish and the cheapest kind of juice. engine rules (SoundGroups, client vs server playback) are in `roblox-engine`.
 
+a reference image, game or named asset from the user is expanded into a **reference sheet** before any work (`roblox-plan` references.md): layers, tone, pitch, envelope, space. a sound reference is listened to in its context, not alone.
+
 ## principles
 
 - depth layers: sfx (actions, hits, ui), ambience (wind, crowd, machinery, birds), music (mood and pacing). each layer is a SoundGroup with its own volume slider.

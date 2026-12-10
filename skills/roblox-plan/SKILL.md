@@ -1,6 +1,6 @@
 ---
 name: roblox-plan
-description: Plan a Roblox game or system before building. Use when starting any Roblox feature, system or map: grilling the user on decisions, gathering design references, writing the style brief, and breaking the work into a dependency graph of solvable pieces.
+description: Plan a Roblox game or system before building. Use when starting any Roblox feature, system or map: grilling the user on decisions, gathering and expanding design references (images, games, named assets the user gives), writing the style brief, and breaking the work into a dependency graph of solvable pieces.
 ---
 
 # roblox-plan
@@ -75,6 +75,8 @@ the **landmark ring** matters most when expanding: a core system arrives with it
 
 ## 2. design references
 
+every reference the user gives (an image, a game, a named asset, a style) is expanded into a written **reference sheet** before anything is built: researched, broken into concrete details, judged good and bad, and changed by the user's ask. read [references.md](references.md) whenever a reference appears. the expansion is what makes the result consistent with the reference.
+
 - ask the user for pictures of the design or theme they want.
 - for layout, ask for a top-down sketch with a color legend (red is roads, orange is the shop). it beats any description.
 - for structures and props, a real-world reference ("a normal road bridge with low fences", "a pickup like a full-size truck, unbranded") beats mood words, and metaphors get built literally. no brand names or trademarks in the result.
@@ -82,13 +84,13 @@ the **landmark ring** matters most when expanding: a core system arrives with it
 - look at other work in the session to see what style is wanted.
 - otherwise pick a design that fits the concept and theme the user describes. dark, horror, scary => gothic, zombie apocalypse, haunted house, or dirty and gritty. build around the idea.
 
-when looking at references, name what makes them work (depth layers, focal point, light sources, color accents, edge detail) with the `roblox-environment` terms, so the build copies the ideas, not the exact image.
+when looking at references, name what makes them work (depth layers, focal point, light sources, color accents, edge detail) with the `roblox-environment` terms, so the build copies the ideas, not the exact image. the style rules from each reference sheet join the style brief.
 
 done = `style-brief.md` written before any visual building:
 - theme, era, palette, materials, lighting mood
 - detail level (stylised vs realistic)
 - ui style (fonts, shapes, textures, icon style, how much ui lives in the world vs on screen)
-- the references used
+- the references used, each with its reference sheet
 
 ## 3. break it into pieces
 
@@ -125,4 +127,6 @@ repeat until every piece meets its done bar:
 ## artifacts
 
 example code and templates. copy and adapt them, they are starting points, not finished systems.
+- [artifacts/reference-sheet.md](artifacts/reference-sheet.md): the reference sheet template, with a worked ice sword: expansion, good and bad, the delta, the one-paragraph spec
+- [artifacts/reference-examples/](artifacts/reference-examples/): six worked expansions, `imageN.png` with its sheet in `imageN.txt`: an orb field render, a stackable hive diagram, a tycoon authoring plugin, an upgrade panel and tooltip, a night launch pad, an overgrown city
 - [artifacts/plan-example.md](artifacts/plan-example.md): a finished plan for a door system: decisions, lenses, pieces, tracer bullet

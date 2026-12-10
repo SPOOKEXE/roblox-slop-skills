@@ -17,6 +17,7 @@ the **critic** judges finished work inside its own domain, scores it, and says e
   - repetition: no prop recognisable twice in one shot
   - scale: doors, cars and stairs right next to a standard character
 - score each part out of 10 against it before the first fix.
+- a piece built from a reference: every line of its reference sheet is a checklist item, and a missing signature detail is a major finding.
 - score the reference too (e.g. the reference = 8.5). this calibrates the critic, so scores mean the same every round.
 - fix the lowest scoring part first. the weakest part drags the whole piece down most.
 

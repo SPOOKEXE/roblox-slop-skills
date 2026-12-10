@@ -57,6 +57,19 @@ combine the user's change with the judgement into one list:
 - the style rules join the style brief, so the next sword, shield and ui frame match this one.
 - several references: write one sheet each, then a shared list of the traits they agree on. where they disagree, ask which one wins.
 
+## examples
+
+worked expansions in [artifacts/reference-examples/](artifacts/reference-examples/), each an image with its sheet in the matching `.txt`. read the one closest to the reference in hand before writing a new sheet.
+
+| example | kind | what it shows |
+|---|---|---|
+| image1 | lighting and materials | a render's noise is the renderer, not the look; a focal point by size; density thinned for phones |
+| image2 | model from a diagram | a technical drawing turned into a stylised model; separate layers become upgrade tiers |
+| image3 | tool and editor ui | a cluttered plugin turned into readable overlays driven by the game's config |
+| image4 | game ui | a desktop-only tooltip rebuilt for touch and gamepad; color never the only signal |
+| image5 | scene composition | complementary colors and framing kept; an empty field given its landmark ring |
+| image6 | biome | haze and the overgrowth rule kept; paths, species sets and budgets added |
+
 ## domains
 
 the same steps, with the parts that matter per domain:

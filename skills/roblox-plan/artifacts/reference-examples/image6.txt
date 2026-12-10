@@ -1,0 +1,47 @@
+reference sheet: overgrown ruined city (example)
+
+the user's ask (practice, assumed): "a biome like this for the deep zone, an old city taken back by jungle"
+references: image6.png (1359x756, a high-end voxel render of overgrown ruins with a hazy skyline)
+reading of the ask: keep the depth, the haze, the overgrowth on every ledge and the warm light; build it as a walkable Roblox zone within phone budgets. the fps counter in the corner is not part of the look. confirmed with the user: assumed, default stated.
+
+EXPANSION
+- subject and purpose: a large biome; ruins the player explores and climbs, with a skyline that promises more beyond.
+- silhouette and proportions: a stepped, terraced ruin mound in the middle (like a ziggurat of broken buildings), lower terraced ruins to the right, blocky towers on the far right and a wall of tall blocks across the background. the skyline is busy but low except for the far right towers.
+- depth layers:
+  - foreground: a sea of dense, sunlit tree canopy, with a ruined wall top peeking through at the right.
+  - midground: the central terraced ruin, crowned and draped with vegetation.
+  - background: tall blocky buildings fading into pink and then blue haze.
+- scale next to a standard character: terraces about 12 to 20 studs high per step, windows about 4 studs, far towers 200+ studs.
+- parts, big to small:
+  - ruin masses: stacked concrete blocks, recessed window grids, broken floors open to the sky.
+  - vegetation: trees and bushes on every flat top and ledge, spilling over edges; vines hanging down faces.
+  - ground: hidden under canopy; no visible paths.
+  - far buildings: simple boxes with faint window grids, softened by haze.
+- palette (sampled and estimated): sky #BFCEE2, far buildings salmon pink #D8A49B (estimated) shading to lavender #9C98B8 in haze, ruin stone #4E4D53 in shade and #77706A lit, canopy lit olive #858A45 and #AFA85E, canopy shade #37362E.
+- value structure: the sky and far buildings are light and low contrast; the midground ruin is darkest; the lit canopy tops are the brightest warm point.
+- light and effects: low warm sun from the right, rim light on foliage tops, strong atmospheric perspective (distance turns pink, then blue), soft shadows.
+- motion and sound: none visible. added below.
+- wear and story: a city abandoned long ago: collapsed floors, plants on everything, no people.
+- style rules: realistic light on chunky, blocky shapes; foliage as dense clusters; haze does the depth work.
+- signature details: vegetation capping every ledge and spilling over, the terraced central ruin, the pink-to-blue haze skyline, warm rim light on the canopy.
+
+JUDGEMENT
+| trait | good or bad | why | action |
+| atmospheric perspective | good | instant depth and scale, cheap on Roblox | keep, with Atmosphere |
+| plants on every horizontal surface | good | the nature rule that sells "reclaimed" | keep, by scatter rule (flat tops and ledges only) |
+| terraced central ruin | good | a landmark and a climbing route | keep as the zone's focal point |
+| warm rim light | good | separates canopy from ruin | keep |
+| far blocks repeat the same box | bad | reads as filler | vary heights, add 2 or 3 distinct silhouettes (a broken spire, a leaning tower) |
+| one kind of green everywhere | bad | foliage turns into noise | 3 to 4 species per zone with distinct color and shape |
+| no visible ground or paths | bad for play | no route for the player | trails through the canopy, broken roads, bridges between terraces |
+| foliage volume | bad on Roblox | far too many leaves for phones | mesh clusters with LOD, impostor canopy far away, terrain grass up close |
+
+THE DELTA
+- keep: the haze, the overgrowth rule, the terraced landmark, the rim light.
+- change: skyline silhouettes varied; foliage limited to a species set.
+- fix: paths and routes through the zone; foliage within budgets.
+- add: vines that sway, birds lifting off the canopy, distant ambience (insects, wind in leaves, dripping), light shafts where the canopy breaks.
+- remove: the fps overlay (not part of the scene).
+
+ONE-PARAGRAPH SPEC
+a reclaimed city biome under a low warm sun: a terraced ruin of broken concrete blocks rises in the middle as the landmark and climbing route, every ledge capped with trees and bushes that spill over the edges and drop vines down the faces. lower ruins step away to the right, and a skyline of blocky towers with two or three distinct broken silhouettes fades from salmon pink to blue haze. a dense, warm-lit canopy covers the ground, cut by trails, broken roads and bridges between terraces. three or four plant species set the palette, vines sway, birds lift off the canopy, light shafts fall where it breaks, and the air hums with insects and wind in the leaves.

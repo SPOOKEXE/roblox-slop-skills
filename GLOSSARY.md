@@ -59,6 +59,10 @@ _Avoid_: priority, quality level
 The short written description of theme, palette, materials, lighting, detail level and ui style that all visual work is judged against.
 _Avoid_: art direction doc, mood board
 
+**Reference sheet**:
+The written expansion of a reference image, game or asset: concrete details big to small, palette, style rules, signature details, what is good and bad, and the user's change. The spec a piece is built and scored against.
+_Avoid_: moodboard, inspiration
+
 **Landmark ring**:
 The surroundings or supporting systems a central thing needs to work and to look believable.
 

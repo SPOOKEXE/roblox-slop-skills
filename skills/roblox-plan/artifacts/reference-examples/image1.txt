@@ -1,0 +1,48 @@
+reference sheet: lobby orb field (example)
+
+the user's ask (practice, assumed): "make the orb field in our lobby look like this"
+references: image1.png (256x170, a path-traced render of many spheres)
+reading of the ask: keep the composition, the materials and the soft light; rebuild it as a real-time Roblox scene. the render noise is an artifact of the renderer, not part of the look. confirmed with the user: assumed, default stated.
+
+EXPANSION
+- subject and purpose: a lobby showpiece. a field of collectible orbs around one giant mirror orb that players gather at.
+- silhouette and proportions: low camera, about head height. one giant sphere fills a third of the frame, right of center. a second large sphere (glass) and a third (matte brown) sit behind it, half its size. dozens of small spheres, each about 1/8 of the giant one, spread to the horizon with no gaps.
+- scale next to a standard character: giant orb about 40 studs across, small orbs 3 to 5 studs, so players walk between the small ones and stand under the giant one.
+- parts, big to small:
+  - giant orb: polished chrome, a perfect mirror of the field and sky, a soft bright top.
+  - glass orb: clear, refracts what is behind it, slightly darker rim.
+  - matte orb: dull brown, no shine.
+  - small orbs: one material each, randomly matte, metal or glass, in random colors.
+  - ground: a flat pale plane with soft contact shadows under every orb.
+- palette (sampled, approximate): sky #DDEBFF, chrome highlight #B6B9BD, chrome body #9AA7B5, ground in shade #8D9DB3, orb accents: deep red #960E07, teal #4FB3A6, royal blue #2A3FC8, forest green #1E6B4E, ochre #B98A3C, plum #6B3C78.
+- value structure: brightest is the sky and the chrome top. darkest is the contact shadow under each orb. the giant orb is mid value but the largest shape, so it is the focal point by size, not by brightness.
+- light and effects: overcast sky light from every direction, no hard sun. soft contact shadows. reflections of the field in the chrome.
+- motion and sound: none in the reference. added below.
+- wear and story: none. clean, toy-like.
+- style rules: smooth perfect spheres, physically based materials (matte, metal, glass), soft global light, no outlines, no textures.
+- signature details: the giant mirror orb, the sea of mixed-material orbs reaching the horizon, the soft overcast light with contact shadows.
+
+JUDGEMENT
+| trait | good or bad | why | action |
+| giant mirror orb | good | instant focal point by size, reflects the whole scene | keep |
+| mixed materials per orb | good | variety without new shapes | keep, from a small material set |
+| soft overcast light | good | calm lobby mood, flattering to every color | keep |
+| per-pixel noise | bad | renderer artifact, reads as broken | remove: Roblox renders clean |
+| random colors with no palette | bad | muddy, nothing stands out | limit to 6 to 8 colors from the style brief, and tie each color to an orb rarity |
+| ground blends into the sky at the horizon | bad | no horizon line, the field floats | darker ground tint and Atmosphere haze to set the horizon |
+| orbs packed to the horizon | bad on Roblox | hundreds of glass and metal spheres cost frame time on phones | dense near the spawn, thinning with distance, far ones as simple matte |
+
+ROBLOX FIT
+- chrome: Metalness 1, Roughness near 0 (SurfaceAppearance or material). Roblox reflections show the sky and environment, not every nearby part: check the current docs, and expect a less exact mirror than the render.
+- glass: Glass material or transparency with low roughness. refraction is approximate.
+- soft light: Future lighting, overcast sky, low sun intensity, ambient raised, soft shadows.
+
+THE DELTA
+- keep: the giant mirror orb, the mixed materials, the soft light.
+- change: colors from the style brief, one color per rarity.
+- fix: the noise (gone by construction), the horizon (haze), the density (thinner far away).
+- add: orbs bob slightly out of phase, a soft chime when a player touches one, a slow glint sweep across the giant orb.
+- remove: nothing else.
+
+ONE-PARAGRAPH SPEC
+a lobby field under a soft overcast sky: a giant chrome orb, about 40 studs across, stands right of the spawn as the gathering point, with a glass orb and a matte brown orb half its size behind it. hundreds of small orbs (3 to 5 studs), each matte, metal or glass in one of six rarity colors, fill the field densely near the spawn and thin toward a hazy pale horizon. every orb casts a soft contact shadow, bobs gently out of phase and chimes when touched. the scene is clean and toy-like, with no textures and no outlines.

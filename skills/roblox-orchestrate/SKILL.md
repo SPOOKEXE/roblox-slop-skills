@@ -41,6 +41,7 @@ one folder per game project, `docs/game/`. every agent reads it at the start of 
 - `decisions.md`: user decisions and the reason behind each, one line each, plus the standing rules (hard rules the user states, such as "this zone is always dark").
 - `backlog.md`: ideas parked during a slice, with who asked and why. read back at the end of each slice.
 - `feedback.md`: every playthrough or review note with an owner and a status, closed only with evidence.
+- `references/<piece>.md`: the reference sheet for each piece built from a reference.
 - `explore/<topic>.md`: content explorations from `roblox-new-content-explore`: the gap, research, ideas, fit table and idea cards.
 - `words.md`: the game's terms, one word per concept, so code, ui text and saves use the same names as the design.
 - `systems.md`: one row per system: what it does, the save keys it owns, its entry points (remotes, public functions), its folder. checked against the code at every piece review.
@@ -77,7 +78,7 @@ every subagent brief carries:
 - the area it owns in Studio, and what it must not touch.
 - what blocks it and what it blocks.
 - the skills to load (see below) and the glossary.
-- the style brief and any reference images.
+- the style brief, the reference images and their reference sheets (`roblox-plan` references.md). a reference without a sheet is expanded before dispatch.
 - its done criteria (the "done" section of its domain skill, see `roblox-verify`) and its done bar from `roblox-critic`.
 - where its evidence goes, and that it updates `pieces.md` and `scores.md` when finished.
 

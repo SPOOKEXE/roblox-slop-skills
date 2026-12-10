@@ -12,7 +12,7 @@
 - skills: <domain skill>, roblox-engine, roblox-polish, roblox-verify, plus <other skills found for this domain>
 - glossary: roblox-orchestrate/GLOSSARY.md
 - game notes: docs/game/ (read style-brief.md, words.md, shot-list.md and the standing rules in decisions.md first)
-- references:
+- references: <images or links> and their reference sheets (docs/game/references/). the sheet's one-paragraph spec opens the work section
 
 ## the work
 

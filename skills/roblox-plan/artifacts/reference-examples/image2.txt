@@ -1,0 +1,45 @@
+reference sheet: stackable beehive (example)
+
+the user's ask (practice, assumed): "a beehive for our bee game based on this, where upgrades add boxes"
+references: image2.png (504x600, a labelled exploded diagram of a stacked box hive)
+reading of the ask: keep the real hive's parts and stacking; make it a stylised game model where each upgrade adds a box. the diagram's flat colors and labels are not the look. confirmed with the user: assumed, default stated.
+
+EXPANSION
+- subject and purpose: the player's hive. a placeable model that grows taller as the player upgrades storage.
+- silhouette and proportions: a stack of square-ish boxes, slightly wider than deep. the brood box is the tallest; honey boxes above it are a little shorter. a thin floor board below, a lid that overhangs on top. the exploded view spreads the layers apart vertically.
+- scale next to a standard character: base box about 6 by 5 studs and 3 studs tall, so a full stack of five reaches above the player's head.
+- parts, bottom to top:
+  - entrance wedge: a thin removable bar that narrows the entrance slot.
+  - bottom board: a frame with a raised rim and an open front lip; a fine mesh screen in the middle; a slide-out tray under it.
+  - brood box: open box holding about ten vertical frames side by side; a recessed hand-hold slot on each side.
+  - queen excluder: a thin flat grid sheet between brood box and honey boxes.
+  - honey box 1 and 2: same as the brood box, shorter, frames inside, hand-hold slots.
+  - inner cover: a flat board with a raised rim and a small oval hole in the center.
+  - top cover: a lid that overhangs the stack on all sides, with a slatted top surface.
+- palette (sampled): box yellow #F9D72F, inner faces and excluder olive #8A8A3A (estimated), frames light grey #D8D8D8, screen pale yellow #F9E478, lid top white slats.
+- value structure: outer faces light, inner faces darker, frames mid grey. the entrance slot is the darkest point.
+- light and effects: none in the diagram (flat technical art). added below.
+- motion and sound: none in the reference. added below.
+- wear and story: none. a clean technical diagram.
+- style rules from the reference: clean straight edges, flat fills, every part separable. for the game: stylised wood with soft bevels, painted color, visible plank seams.
+- signature details: stacked boxes with hand-hold slots, the dark entrance slot at the bottom front, frames visible from the top, the overhanging lid.
+
+JUDGEMENT
+| trait | good or bad | why | action |
+| every part is a separate layer | good | maps directly to upgrades: each honey box is a storage tier | keep, one box per upgrade |
+| hand-hold slots and entrance slot | good | small real details that sell "hive" at a glance | keep |
+| exploded view | good | a great build or upgrade animation: the new box drops in from above | use for the upgrade moment |
+| flat yellow everywhere | bad | reads as a diagram, not wood | painted wood with grain, color variants per tier |
+| labels and typos ("Supper", "greed") | bad | diagram text, not part of the model | ignore |
+| frames only seen in cutaway | bad for gameplay | players never see inside | show frame tops under a lid that lifts when honey is collected |
+| thin excluder and inner cover | bad at distance | vanish at gameplay distance | merge into the box edges as a darker band |
+
+THE DELTA
+- keep: the stacking order, hand-hold slots, the entrance slot, the overhanging lid.
+- change: stylised painted wood; each tier changes at least two channels (box color and a trim or metal corner).
+- fix: flat fills become wood with grain; thin layers become bands.
+- add: bees flying in and out of the entrance, honey drips on full boxes, a hum that grows with hive size, the exploded drop-in for upgrades.
+- remove: the slide-out tray and wedge as separate parts (too small to read).
+
+ONE-PARAGRAPH SPEC
+a stylised wooden beehive that grows by stacking: a floor board with a dark entrance slot at the front, a tall brood box, then one shorter honey box per storage upgrade, capped by an overhanging slatted lid. every box is painted wood with plank seams and a recessed hand-hold on each side; a darker band marks each joint. upgrading drops the new box in from above with a short bounce, and its color and corner trim change by tier. bees fly in and out of the entrance, full boxes drip honey, and the hum grows with the stack.

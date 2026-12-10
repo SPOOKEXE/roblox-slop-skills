@@ -15,6 +15,8 @@ before any particle, write a beat sheet for the effect: what each beat looks lik
 3. impact: the brightest, biggest frame. flash, sparks, shake, sound, damage, all on the same frame.
 4. dissipation: smoke, embers, fading ring, scorch mark. the longest and quietest beat. it says "it is over".
 
+a reference image, game or named asset from the user is expanded into a **reference sheet** before any work (`roblox-plan` references.md): shapes, colors over time, timing per beat, sound. the beat sheet is written from it.
+
 answer these first: trigger, origin (hand attachment, mouse hit, target, ground, sky, ui object), who sees it (caster, victim, others), duration, element, **polish tier**, budget.
 
 example, ice slam: pale blue ground ring grows over 0.25s (telegraph, exact hitbox radius) -> shards rise on a spiral and converge -> lift at 0.25s, slam and damage at 0.65s with a white flash, snow burst and a camera kick -> cracks and mist fade over 1.2s. half the shard count on low graphics.

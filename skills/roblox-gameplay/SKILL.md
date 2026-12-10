@@ -7,6 +7,8 @@ description: Design Roblox gameplay systems such as combat, controls, camera, mo
 
 how a system plays. the code for it follows `roblox-scripting`, security and data rules are in `roblox-engine`.
 
+a game or mechanic named as a reference is expanded like any other (`roblox-plan` references.md): the loop, the first minute, the controls, the feedback, the moment players talk about, judged good and bad, then rebuilt in this game's theme.
+
 ## principles
 
 - depth layers: moment-to-moment play (seconds), session goals (minutes), long-term progression (days). every system says which layer it feeds.

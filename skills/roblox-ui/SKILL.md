@@ -28,6 +28,7 @@ if the ui could be dropped into any other game unchanged, it is too generic. pic
 
 ## mockup first
 
+0. a reference image, game or named asset from the user is expanded into a **reference sheet** before any work (`roblox-plan` references.md): frame shapes, type, color tokens, button style, motion.
 1. grey box the flow first: shapes, real copy, every state. no color until a fresh player finds the main action.
 2. design the styled screens in figma (through a figma mcp when available) or as html/css rendered to screenshots, at a desktop frame and a phone frame. iterating there is much faster than in studio.
 3. the mockup goes through `roblox-verify` and `roblox-critic` (theme, states, hierarchy) before any roblox ui is built.

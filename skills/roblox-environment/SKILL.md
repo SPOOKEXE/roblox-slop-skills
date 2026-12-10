@@ -92,6 +92,7 @@ buildings fit their terrain: perched on cliffs, stilts in water, steps cut into 
 
 ## 3d models in blender
 
+- a reference image, game or named asset from the user is expanded into a **reference sheet** before any work (`roblox-plan` references.md). the builder works from the sheet's parts list, palette and signature details, with the image beside it.
 - anything past simple part builds (organic shapes, weapons, vehicles, characters, detailed props) is modeled in blender through the blender mcp.
 - modeling checks happen in blender: face orientation overlay for flipped normals, merge by distance for loose verts, applied transforms, clean uvs, bevels and modifiers applied before export.
 - set the origin where roblox needs the pivot (a door's origin on its hinge, a gun's at the grip), so `:GetPivot()` and `:PivotTo()` work without fixes.

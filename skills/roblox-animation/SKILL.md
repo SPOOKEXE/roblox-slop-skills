@@ -9,6 +9,8 @@ engine rules (Animator, priorities, weights, ownership, markers) are in `roblox-
 
 ## order of work
 
+a reference image, game or named asset from the user is expanded into a **reference sheet** before any work (`roblox-plan` references.md): key poses, timing, weight, arcs. study a reference video frame by frame for the key poses.
+
 1. key poses that read clearly on their own. get the movement right here first.
 2. in-betweens and easing between the key poses.
 3. secondary and tertiary motion, then layering with the animations that play at the same time.
