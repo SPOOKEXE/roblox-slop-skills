@@ -295,6 +295,33 @@ dark, horror, scary => build it more gothic, zombie apocalypse, haunted house, o
 done = a short style brief written down before building: theme, era, palette, materials, lighting mood, detail level (stylised vs realistic), ui style (fonts, shapes, textures, icon style, how much ui lives in the world vs on screen), and the references used.
 work-validation-and-confirmation checks the finished work against this brief.
 
+# tools
+
+use the tool built for the job, then bring the result into roblox.
+
+### 3d models: blender + mcp
+
+- anything past simple part builds (organic shapes, weapons, vehicles, characters, detailed props) is modeled in blender through the blender mcp.
+- blender is where modeling checks happen: face orientation overlay for flipped normals, merge-by-distance for loose verts, apply transforms, clean uvs, bevels and modifiers applied before export.
+- set the origin where roblox needs the pivot (a door's origin on its hinge, a gun's at the grip), so :GetPivot()/:PivotTo() work without fixes.
+- take model shots from blender renders while iterating, then again in studio after import, since materials and lighting change.
+- export fbx (or obj / gltf), import with the 3d importer, then check scale next to a standard character and stay under roblox's per-mesh triangle limit.
+- reuse lives in blender too: shared rigs/armatures, kit pieces in one .blend library, geometry nodes for variants.
+- building kits and blockouts can stay as studio parts. move a piece to blender when it needs shapes parts cannot make well.
+
+### ui: figma or html mockups
+
+- design ui screens first as mockups in figma (through a figma mcp when available) or as html/css pages rendered to screenshots. iterating there is much faster than in studio.
+- the mockup goes through screenshot-verification (critic, theme check, states) before any roblox ui is built.
+- the approved mockup becomes the reference image for the side-by-side check of the finished roblox ui.
+- porting into roblox:
+  - design tokens (colors, fonts, text sizes, spacing, radius) -> the theme module
+  - auto layout / flexbox -> UIListLayout, UIGridLayout, UIPadding, AutomaticSize
+  - constraints / percentages -> Scale + AnchorPoint
+  - frames, borders and textures -> images exported at 2x with SliceCenter (9-slice) so they stretch cleanly
+  - icons -> exported png, uploaded as images
+- use a converter plugin when one fits the project, otherwise rebuild by hand from the mockup using the shared components.
+
 # user-interface
 
 ui is part of the game world's look and feel, not a layer slapped on top. it fits the theme, is polished, and is fun to use.
@@ -411,10 +438,10 @@ each layer gets its own enable/disable option and goes through detail vs perform
 the same three steps apply everywhere:
 - building: blocky placeholder parts for mass and layout (1) -> swap in detailed kit pieces with variants (2) -> combine into clusters, tune density, add set dressing, lighting and atmosphere (3).
 - city zones: districts as flat colored rectangles with main roads (1) -> block types, landmarks, side streets, what each zone is for (2) -> transitions between zones, variety per block, story spots, sightlines to landmarks (3).
-- modeling: primitive silhouette (1) -> detail, materials, variants like clean/worn/broken (2) -> kits and combos (stacked crates, gun + scope + mag combos) shown in context (3).
+- modeling (in blender, see tools): primitive silhouette (1) -> detail, materials, variants like clean/worn/broken (2) -> kits and combos (stacked crates, gun + scope + mag combos) shown in context (3).
 - animation: key poses that read clearly on their own (1) -> in-betweens and easing between those poses (2) -> overlap and secondary motion (head, cloth, breathing, weight shift), layered with other animations that play at the same time (3).
 - visual scripting: the base feature working plainly (1) -> each visual feature added on its own (tweens, particles, sounds, camera shake), each with an enable/disable option (2) -> all features combined and tuned together (3). toggle layers on and off in screenshots to show each one helps.
-- user interface: grey wireframe boxes showing layout, hierarchy and flow between screens (1) -> styled components from the theme with every state, real fonts, icons and copy (2) -> juice and layers combined: open/close transitions, press feedback, sounds, particles on rewards, ui reacting to gameplay (3).
+- user interface: grey wireframe boxes showing layout, hierarchy and flow between screens, as a figma or html mockup (1) -> styled components from the theme with every state, real fonts, icons and copy (2) -> juice and layers combined: open/close transitions, press feedback, sounds, particles on rewards, ui reacting to gameplay (3).
 - codebase layout: client/server/shared folders and module names as empty boxes, with what talks to what (1) -> each module filled out with its interface, config and tests (2) -> modules linked together with linked tests, profiling hooks and logging (3).
 
 ### show each step
