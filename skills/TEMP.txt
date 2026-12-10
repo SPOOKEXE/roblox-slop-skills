@@ -19,7 +19,7 @@ we always test each part of the code.
 we always make a few compound test for one module,
 and that tests for everything (we want to try trigger race conditions and whatnot, we want to verify that it behaves as it should, we want to verify we send in and receive out the correct data).
 
-for example; door system may seem simple, but we can have multiple types of doors for a game, we want to separate client and server (client does visual, server does data, we tell client current states and when they update), we need to use collectionservice to handle doors streaming in and out, we need to make it easy to have various types of designs on the doors but a standardized 'door chassis' if you will. i.e. we have a hinge part, the door model is a Model, we use :GetPivot() and :PivotTo() and a configurable opening angle as the way to manage that door through the system. We can then handle various types of doors in the same way, we can have a :Toggle(enabled: boolean) function that does this toggle for us in each door, or we can have two separate function tables that take in door data and manage the state like;
+for example; door system may seem simple, but we can have multiple types of doors for a game, we want to separate client and server (client does visual, server does data, server writes state as attributes on the door model so it replicates and streams in with the door), we need to use collectionservice to handle doors streaming in and out, we need to make it easy to have various types of designs on the doors but a standardized 'door chassis' if you will. i.e. we have a hinge part, the door model is a Model, we use :GetPivot() and :PivotTo() and a configurable opening angle as the way to manage that door through the system. We can then handle various types of doors in the same way, we can have a :Toggle(enabled: boolean) function that does this toggle for us in each door, or we can have two separate function tables that take in door data and manage the state like;
 -- DoorsConfigs shared (ReplicatedStorage in a standardised spot)
 ```luau
 local Module = {}
@@ -65,8 +65,8 @@ function Module.CanPlayerInteractWithDoor(player: Player, door: Model): (boolean
 end
 
 function Module.PlayerAttemptInteraction(player: Player, door: Model): (boolean, string)
-	-- we flip the door state then send to all clients the state
-	-- send the Instance -> true/false
+	-- we flip the door state via door:SetAttribute("IsOpen", not door:GetAttribute("IsOpen"))
+	-- attributes replicate to clients by themselves, no remote needed for state
 	return false, "NotImplemented"
 end
 
@@ -89,8 +89,8 @@ function Module.Init(_)
 end
 
 function Module.Start()
-	-- setup remote event OR use collection service to setup proximity prompts via SetupDoorInstance and CleanupDoorInstance, really depends on architecture choice here.
-	-- also setup remote to receive when client wants all current door states then send it to them,we send a hashmap {Instance: boolean}
+	-- use collection service (GetTagged + GetInstanceAddedSignal/GetInstanceRemovedSignal) to call SetupDoorInstance and CleanupDoorInstance
+	-- SetupDoorInstance sets the default "IsOpen" attribute and creates the proximity prompt that calls PlayerAttemptInteraction
 end
 
 return Module
@@ -153,16 +153,17 @@ function Module.Init(_)
 end
 
 function Module.Start()
-	-- connect to server update event
-	-- fire to server to receive ALL door updates at once (we receive the Instance -> true/false)
+	-- use collection service (GetTagged + GetInstanceAddedSignal/GetInstanceRemovedSignal) so doors streaming in and out are handled
+	-- on added: build DoorDataClient from the model attributes, call HandleState, connect GetAttributeChangedSignal("IsOpen") to HandleState
+	-- on removed: disconnect that door's connections
 end
 
 return Module
 ```
 this may not match code standards, but its hella easy to manage and is far more readable and less bloated.
 you have to strike this important balance. the dev needs to be able to read it, and it needs to make sense.
-also note the lack of comments here, the code explains itself with a quick read, so no need for comments in this scenario.
-usually you dont really want to add comments if the code explains itself, as they eventually are likely to be removed. instead, use comments to explain more tricky behavior, or act as docstring for a higher-level manager interface, adapter, module or node which calls many of these more 'atomic' level functions (i.e. a intake pipeline for data that goes through several preprocessing states, comments would be useful to explain what we extract out of each stage and what is passed to next).
+also note the comments here only state intent, gameplay context, or TODOs. the code itself explains what it does with a quick read, so no line-by-line comments.
+dont add comments that repeat what the code already says, they rot and get removed. use comments to explain tricky behavior, the why behind a choice, or as a docstring for a higher-level manager, interface, adapter, module or node which calls many of the more 'atomic' level functions (i.e. a intake pipeline for data that goes through several preprocessing stages, comments explain what we extract out of each stage and what is passed to next).
 its easy to find the one you are after, and it makes more sense overall once you start reading it.
 the enumerations make the code consistent everywhere, even if it chains a dependency. the enumeration names makes this simple though.
 
