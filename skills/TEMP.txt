@@ -1,6 +1,4 @@
 
-# standardized-progression
-
 # work-validation-and-confirmation
 
 when you complete something, always validate and verify/confirm it works.
