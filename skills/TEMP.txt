@@ -10,7 +10,79 @@ if its building, always check architecture, layout, design, theme and 'taste' an
 
 # top-tier-code
 
-basically code design on a good quality. build for the future, modular, expandable, uses code designs like interfaces, includes hooks and profilings by default with enable/disable options, built-in per-module configuration where applicable, specialised for the particular work (i.e. projectile module = we want more ecs-driven so its lightning fast, banking system = more interface, modular, verifiable, logging, locks and dupe-prevention, race condition handling via locking, structured, queue systems, etc). we always test each part of the code. we always make a few compound test for one module, and that tests for everything (we want to try trigger race conditions and whatnot, we want to verify that it behaves as it should, we want to verify we send in and receive out the correct data).
+basically code design on a good quality.
+build for the future, modular, expandable, uses code designs like interfaces,
+includes hooks and profilings by default with enable/disable options in expensive paths,
+built-in per-module configuration where useful,
+specialised systems for the particular work (i.e. projectile module = we want more ecs-driven so its lightning fast, banking system = more interface, modular, verifiable, logging, locks and dupe-prevention, race condition handling via locking, structured, queue systems, etc).
+we always test each part of the code.
+we always make a few compound test for one module,
+and that tests for everything (we want to try trigger race conditions and whatnot, we want to verify that it behaves as it should, we want to verify we send in and receive out the correct data).
+
+for example; door system may seem simple, but we can have multiple types of doors for a game, we need to use collectionservice to handle doors streaming in and out, we need to make it easy to have various types of designs on the doors but a standardized 'door chassis' if you will. i.e. we have a hinge part, the door model is a Model, we use :GetPivot() and :PivotTo() and a configurable opening angle as the way to manage that door through the system. We can then handle various types of doors in the same way, we can have a :Toggle(enabled: boolean) function that does this toggle for us in each door, or we can have two separate function tables that take in door data and manage the state like;
+```luau
+-- IsLocked / FriendsOnly would be gameplay features that are specifically added in design (i.e. useful for roleplay games like cops and criminals, or city roleplays, etc).
+export type DoorData = {Id: string, Model: Model, IsOpen: boolean, IsLocked: boolean, FriendsOnly: boolean}
+
+local WOCache = {}
+local function WarnOnceStr(msg: string)
+	if WOCache[msg] then
+		return
+	end
+	warn(msg)
+	WOCache[msg] = true
+end
+
+local Module = {}
+
+Module.DOOR_HANDLERS = {}
+
+Module.DOOR_HANDLERS.DOOR_SINGLE_DOOR = {
+	Open = function(data: DoorData)
+		-- TODO: hinge + door model pivot + tween
+	end,
+	Close = function(data: DoorData)
+		-- TODO: hinge + door model pivot + tween
+	end,
+}
+
+Module.DOOR_HANDLERS.DOOR_DOUBLE_DOOR = {
+	Open = function(data: DoorData)
+		-- TODO: two hinges + two separate door models + two tweens
+	end,
+	Close = function(data: DoorData)
+		-- TODO: two hinges + two separate door models + two tweens
+	end,
+}
+
+Module.DOOR_HANDLERS.DOOR_DOUBLE_DOOR_VARIANT = Module.DOOR_HANDLERS.DOOR_DOUBLE_DOOR
+
+function Module.ToggleDoor(data: DoorData, forced_state: boolean?)
+	local door_handler = Module.DOOR_HANDLERS[data.Id]
+	if not door_handler then
+		WarnOnceStr(string.format("Door of id %s does not have a handler!", tostring(data.Id)))
+		return
+	end
+
+	if typeof(forced_state) ~= nil then
+		data.IsOpen = forced_state
+	else
+		data.IsOpen = not data.IsOpen
+	end
+
+	if data.IsOpen then
+		door_handler.Open(data)
+	else
+		door_handler.Close(data)
+	end
+end
+
+return Module
+```
+this may not match code standards, but its hella easy to manage and is far more readable and less bloated.
+you have to strike this important balance. the dev needs to be able to read it, and it needs to make sense.
+also note the lack of comments here, the code explains itself with a quick read, so no need for comments.
+also it is slightly ugly how i did the `Module.DOOR_HANDLERS`, but its split the code up instead of having one ugly big table, its easy to find the one you are after, and it makes more sense overall once you start reading it.
 
 # grill-to-max-quality
 
