@@ -2,9 +2,21 @@
 
 things the player uses in the world, and pointing them at the next one. read when adding prompts, pickups, doors, npc talk, machines, or objective markers. remote validation basics are in `roblox-engine`, custom prompt UI and screen-edge arrows in `roblox-ui`.
 
+## pick the trigger
+
+| trigger | fits | server checks |
+|---|---|---|
+| ProximityPrompt | doors, chests, npcs, machines, buy buttons: anything used on purpose up close | distance, hold, state (below) |
+| walk-in zone | sell pads, checkpoints, claim pads, safe zones, area triggers | overlap query on the server tick, never `Touched` alone. debounce per player |
+| aim and activate | clicking ores or targets, tools, ranged use, clicker sources | the server raycasts or checks range and line of sight itself. rate cap per player |
+| ClickDetector | simple click-only props in mouse-first games | the same checks as a prompt. no gamepad or touch glyphs, so pair it with a prompt on those devices |
+| ui button | menus, shops, remote actions not tied to a spot | the same remote validation as any request |
+
+most games mix them. one game-wide rule per kind of thing (all doors use prompts, all sell spots are zones) keeps players from guessing.
+
 ## prompts
 
-- ProximityPrompt for every world use. it handles keyboard, gamepad and touch, and shows the right glyph per device.
+- ProximityPrompt handles keyboard, gamepad and touch, and shows the right glyph per device.
 - parent to an Attachment where the hand would go (handle, keypad, chest lid), not the model's centre.
 - `MaxActivationDistance` 8 to 10 for most things, 6 for small pickups. `RequiresLineOfSight` on, unless the parent is inside a closed model.
 - `HoldDuration` 0 for cheap or reversible actions (doors, talk), 0.5 to 1.5 for costly or irreversible ones (buy, revive, plant). taps on a buy button are how players spend by accident.
@@ -30,7 +42,7 @@ things the player uses in the world, and pointing them at the next one. read whe
 
 ## guidance
 
-- the server decides what the current objective is (quest step, next tycoon button, sell zone). the client decides how to show it.
+- the server decides what the current objective is (quest step, next unlock, sell zone). the client decides how to show it.
 - read the target from server-approved state (attributes, replicated config), never from text on a button.
 - world-space: a beam from the player's feet to the target (artifact), or a floating marker over it. re-resolve the target twice a second, not every frame.
 - hide the guide within about 8 studs of the target, while seated, in cutscenes and in combat. a settings toggle turns it off.

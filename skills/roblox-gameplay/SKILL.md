@@ -1,6 +1,6 @@
 ---
 name: roblox-gameplay
-description: Design Roblox gameplay systems such as combat, controls, camera, movement, interaction, building placement, tycoons, npcs, economy, quests, progression, spawning and weather. Use when designing or reviewing how a Roblox game plays, or planning any gameplay system, including ones not listed here.
+description: Design Roblox gameplay systems such as combat, controls, camera, movement, interaction, building placement, currency loops (tycoons, simulators, idle, clicker), npcs, economy, quests, progression, spawning and weather. Use when designing or reviewing how a Roblox game plays, or planning any gameplay system, including ones not listed here.
 ---
 
 # roblox-gameplay
@@ -23,18 +23,19 @@ how a system plays. the code for it follows `roblox-scripting`, security and dat
 
 ## combat systems
 
+combat comes in many shapes: action melee, shooters, tower defense, turn-based, pvp arenas, wave survival. the resolver and server checks apply to all of them; guard, parry and poise only where the design has them.
 - every damage source (basic attacks, skills, boss patterns, area zones) goes through one hit resolver, in a fixed order:
-  1. alive and hostile
+  1. alive and hostile (team, pvp rules, safe zones)
   2. invulnerability frames and perfect evade
-  3. guard and parry
+  3. guard, parry, shields, armor
   4. damage
-  5. poise
+  5. poise or stagger
   6. hit reaction
-  7. confirm to clients
+  7. confirm to clients (and any reward, through the economy's `Grant`)
   
-  an attack that skips the resolver also skips dodge and guard.
-- attack tokens cap how many enemies attack one player at once. the rest circle and wait.
-- players have poise too, so groups of enemies cannot flinch-lock them.
+  skip the steps the game does not have, keep the order. an attack that skips the resolver also skips every defence.
+- with enemy crowds, attack tokens cap how many enemies attack one player at once. the rest circle and wait.
+- in action combat, players have poise too, so groups of enemies cannot flinch-lock them.
 - telegraphs and hit tests call the same geometry function, so the red zone is exactly the hit zone.
 - bosses are data: phases by health fraction, attack recipes drawn from the shared skill registry, and a selection mode. a stunned boss is interrupted between recipe steps.
 - an input buffer holds a few early presses. a press into a full buffer replaces the last one.
@@ -59,12 +60,16 @@ how a system plays. the code for it follows `roblox-scripting`, security and dat
 - the server decides the current objective, the client shows it. guides hide near the target and can be turned off.
 - [interaction.md](interaction.md): read when adding prompts, pickups, doors, npc talk, machines or objective markers.
 
-## placement and plots
+## currency loops
+
+- earn from sources, spend at sinks, spending makes sources stronger. tycoons, simulators, idle and clicker games are this loop as the core. sources vary: passive generators, production chains, clicks, kills, territory, trade.
+- unlocks are config with effects per source, buy checks run at buy time, every earn goes through one server `Grant`, physical drops are presentation.
+- [currency-loop.md](currency-loop.md): read when designing any earn and spend system, unlock tree, prestige or owned plot.
+
+## placement
 
 - the client ghost and the server call the same fit check, so green always means placeable. the client sends grid cells, never a CFrame.
-- tycoons: unlock tree as config, buy checks at buy time, income on a server tick, drops are presentation.
 - [placement.md](placement.md): read when building build modes, base editors or purchase previews.
-- [tycoon.md](tycoon.md): read when designing a tycoon or plot-based unlock game.
 
 ## test arena
 
@@ -84,5 +89,5 @@ example code and templates. copy and adapt them, they are starting points, not f
 - [artifacts/interactions.server.luau](artifacts/interactions.server.luau): one server entry point for all ProximityPrompts with distance, hold time, cooldown and lock checks
 - [artifacts/placement.luau](artifacts/placement.luau): shared grid snap, cell validation and fit check used by both the ghost and the server
 - [artifacts/placement-preview.client.luau](artifacts/placement-preview.client.luau): the placement ghost, snapped, gliding and tinted from the shared fit check
-- [artifacts/tycoon-unlocks.luau](artifacts/tycoon-unlocks.luau): tycoon unlock tree as pure functions: buy checks, available buttons, next goal, income, tree validation
+- [artifacts/unlock-tree.luau](artifacts/unlock-tree.luau): unlocks for any currency loop as pure functions: buy checks per currency, available unlocks, next goal, yield per source, tree validation
 - [artifacts/objective-beam.client.luau](artifacts/objective-beam.client.luau): world-space guidance beam to the current objective, re-resolved twice a second

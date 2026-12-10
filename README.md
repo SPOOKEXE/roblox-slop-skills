@@ -13,7 +13,7 @@ Collection of tailored skills for different parts of the Roblox workflow with or
 | `roblox-vfx` | effects: beat sheets, particles, beams, ability choreography, ui effects, cleanup, cost |
 | `roblox-animation` | key poses first, layering, procedural rules |
 | `roblox-audio` | sound layers, mix, variations |
-| `roblox-gameplay` | core loop, pacing, input, camera, movement, interaction, placement, tycoons |
+| `roblox-gameplay` | core loop, pacing, combat, input, camera, movement, interaction, placement, currency loops |
 | `roblox-polish` | polish ladder, small details, polish tiers, reuse |
 | `roblox-verify` | evidence: studio playtests, shot list, performance budgets |
 | `roblox-critic` | scores out of 10, done bar, research when fixes fail |

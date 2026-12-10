@@ -51,7 +51,7 @@ client-server, remotes and attributes are in `roblox-engine`. module structure a
 - a failed write may still have landed. before refunding or re-granting, read back with `DataStoreGetOptions.UseCache = false`.
 - studio uses a mock store or a separate test experience. live data is only touched on purpose, behind a flag.
 - link the key to the user id (`profile:AddUserId`, or the userIds arg) so right-to-be-forgotten deletion can find it.
-- deep: [data.md](data.md): read before writing any save, migration, trade, gift, leaderboard or tycoon persistence.
+- deep: [data.md](data.md): read before writing any save, migration, trade, gift, leaderboard or currency loop persistence.
 
 ## purchases
 
@@ -105,15 +105,15 @@ client-server, remotes and attributes are in `roblox-engine`. module structure a
 - all player-to-player chat goes through TextChatService TextChannels. any other player text (signs, pet names, bios) goes through TextService:FilterStringAsync before anyone else sees it, and is re-filtered when loaded from a save.
 - deep: [compliance.md](compliance.md): every policy field, chat and filtering rules, private chat, subscriptions rules, data deletion requests.
 
-## economy persistence (tycoons, simulators)
+## economy persistence (currency loops)
 
-the build and unlock flow is in `roblox-gameplay` (tycoon.md). this is what gets saved.
+the earn, spend and unlock flow is in `roblox-gameplay` (currency-loop.md). this is what gets saved.
 
-- the saved record holds config ids and numbers (bought button ids, upgrade levels, cash), never instances. the plot is rebuilt from ids on load.
+- the saved record holds config ids and numbers (owned unlock ids, upgrade levels, wallet per currency, prestige count), never instances. the base is rebuilt from ids on load.
 - earnings tick in memory and reach the store through autosave, never one write per drop or click.
 - offline earnings use `os.time()` saved at last save, capped, computed once on load on the server.
 - plot ownership is per-server runtime state, never saved. free the plot on leave.
-- placements are saved as `{ itemId, cellX, cellZ, turns }` relative to the plot. on load, run the shared fit check again and refund anything that no longer fits (`roblox-gameplay` placement.md).
+- placements are saved relative to the plot or area (grid cells and turns, or a local offset and yaw), never world positions. on load, run the shared fit check again and refund anything that no longer fits (`roblox-gameplay` placement.md).
 - key rebinds are saved as KeyCode names, never enum numbers.
 - rebirth, trade and craft are single in-memory edits on session-locked records, then a save. see [data.md](data.md) for trades and gifts across servers.
 

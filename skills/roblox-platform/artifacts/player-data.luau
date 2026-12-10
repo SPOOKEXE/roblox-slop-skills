@@ -22,7 +22,7 @@ local TEMPLATE = {
 	SchemaVersion = Migrations.CURRENT,
 	Cash = 0,
 	OwnedItems = {} :: { [string]: true },
-	PlotUnlocks = {} :: { string }, -- config ids of bought tycoon buttons, rebuilt into instances on load
+	Unlocks = {} :: { string }, -- config ids of owned unlocks, rebuilt into instances on load
 	ProcessedReceipts = {} :: { string }, -- newest last, trimmed to RECEIPT_HISTORY
 	LastSeen = 0, -- os.time() at last save, for capped offline earnings
 }

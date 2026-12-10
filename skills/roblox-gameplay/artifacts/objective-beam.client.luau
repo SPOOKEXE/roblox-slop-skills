@@ -6,7 +6,7 @@
 --
 -- usage:
 --   ObjectiveBeam.Start(function(): BasePart?
---       local id = TycoonUnlocks.Next(ITEMS, owned, rebirths)
+--       local id = UnlockTree.Next(ITEMS, owned, prestige)
 --       return id and plot.Buttons:FindFirstChild(id) :: BasePart?
 --   end)
 --   ObjectiveBeam.Stop()   -- cutscene, combat, objective done

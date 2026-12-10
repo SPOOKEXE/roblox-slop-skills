@@ -22,6 +22,7 @@ who owns the view and how it moves. read when building custom camera modes, aim 
 ## modes
 
 - top-down or isometric: fixed pitch about -55 degrees, distance about 40, FieldOfView 30 to 40 for a flatter look.
+- side view (2.5D): camera locked to one axis at a fixed distance, following the character on the other two with a dead zone. movement input is projected onto the play plane.
 - cutscene: disable the play input context, hide the HUD, tween `CFrame` and `Focus` between keyframes or follow an animated camera part. skippable after the first viewing. restore on end and on skip. call `player:RequestStreamAroundAsync(position)` first when streaming is on.
 - spectate: `CameraSubject` = target humanoid. when the target dies, leaves or streams out, move to the next target or back to self. never error in a loop.
 - aim: the client aims from the camera centre, the server rechecks the shot from the character (`roblox-engine` hit claims).
