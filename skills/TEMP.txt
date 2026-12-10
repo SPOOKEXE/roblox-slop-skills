@@ -8,6 +8,7 @@ if its scripting, run the top-tier-code tests, then run it in studio and read th
 if its modeling, always check the model itself and verify its highly polished or to the style the user wants. done = screenshots from front, side, top and close-up, checked for normals, holes, z-fighting, and scale next to a standard character.
 if its animating, always take keyframe screenshots and verify it moves as we want in the animation. done = a screenshot of every keyframe plus one mid-tween, with priority and weights checked against what else plays at the same time.
 if its building, always check architecture, layout, design, theme and 'taste' and quality that befits the theme of the game. if its realism, go realistic - look at every detail. done = the full shot list below, every path walkable, and the result matches the style brief from design-references.
+if its user interface, check it fits the game theme, reads at a glance, feels good to use and works on every device. done = screenshots in the Device Emulator on phone, tablet, desktop and console, of every screen in every state (default, hover, pressed, selected, disabled, empty, loading, error), taken over real gameplay, plus a full pass using only a gamepad and only touch.
 
 ## screenshot-verification
 
@@ -38,6 +39,7 @@ judge every shot against a checklist, never a general "looks good". build the ch
 - repetition: no copy-pasted prop recognisable twice in the same shot, vary scale/rotation/color
 - scale: doors, cars, stairs and props sized right next to a standard character
 - mistakes: floating parts, gaps, z-fighting, clipping, stretched textures
+- ui: fits the theme, clear hierarchy, readable text at phone size, no overlap with the top bar or device notches, nothing covering what the player needs to see
 
 ### fresh critic
 
@@ -48,10 +50,11 @@ builder fixes the findings, retakes the same shots, critic looks again. the loop
 
 place the reference images from design-references next to the matching screenshots. the critic compares them directly and names what the reference has that the build is missing.
 
-### models and animations in context
+### models, animations and ui in context
 
 - models: shot in context (held by a character, placed in the level) as well as alone. a gun is judged in the hand, a car on the street.
 - animations: a frame strip of every keyframe plus mid-tweens, from at least two angles, played alone and layered with what else runs at the same time (walk + aim, idle + reload).
+- ui: shot over real gameplay in the real lighting (a busy, bright or dark scene), never over an empty baseplate. transitions shot as a frame strip like animations.
 
 ### detail vs performance
 
@@ -66,6 +69,7 @@ built-in per-module configuration where useful,
 specialised systems for the particular work (i.e. projectile module = we want more ecs-driven so its lightning fast, banking system = more interface, modular, verifiable, logging, locks and dupe-prevention, race condition handling via locking, structured, queue systems, etc).
 aim for deep modules: a small public surface with lots of behaviour behind it (the door example below has one `HandleState` call hiding every door kind).
 add an interface/adapter split when two real implementations vary across it (live datastore vs mock datastore, two door kinds). one implementation = plain module, add the split when the second one shows up.
+ui code follows the same bar: state lives apart from the view, screens are built from shared components, and the code rules in user-interface apply.
 
 we always test each part of the code.
 we always make a few compound test for one module,
@@ -237,7 +241,7 @@ repeat until most items in the plan reach a reasonable level of polish:
 grilling works as a design tree: every decision branches into the decisions that hang off it.
 each round, grill the frontier: every open decision whose parent decisions are already settled.
 facts (what services exist, what the place already has, how an api behaves) you look up yourself.
-decisions (gameplay, style, scope) go to the user as numbered questions, each with your recommended answer.
+decisions (gameplay, style, ui flow, scope) go to the user as numbered questions, each with your recommended answer.
 the plan is ready when the frontier is empty: every branch visited, nothing silently assumed.
 
 repeat until most items are built, verified, and polished to a reasonable level:
@@ -264,7 +268,9 @@ if gun flash looks crap, polish and redesign the flash, use :Emit() to test,
 if there is lag, find source of lag and improve,
 if latency, minimise traffic and checks where possible,
 if animations look crap, check priorities, the animation weights, the animations themselves, etc. remember empty rows keyframes will not hold the limbs they will be free.
+if the ui looks crap (ammo counter, crosshair, hit markers, reload bar), check it against the theme, the hierarchy and the juice rules in user-interface, then polish and redesign.
 also consider "possibilities" within each domain (scripting, modeling, building, animation) and what can go wrong in those specific areas; script = bad code, no verification of running, modeling = bad normals, broken meshes, etc, building = bad alignments, terrible designing, bad architecture, bad layouts, not 'normal and functional' and 'pretty', animation = bad keyframes, locking limbs via animation rows when they should be free, animation priority wrong, animation looks crap, not doing keyframing first to get movement you want before polishing in-between.
+ui = generic look that ignores the theme, text too small on phone, buttons under the thumb zone or the top bar, broken on gamepad, no feedback on press, hud covering the action, offset-only sizing that breaks on other screens.
 
 # reuse-reuse-reuse
 
@@ -275,6 +281,7 @@ scripting - modular code, adaptable design, interfaces, adapters, isolatable and
 building - modular builds and re-usable pieces, set size standards, user-customisation, procedural generation using algorithms via scripts, props and furniture that are specific to environments but can be re-used across environments, try use same meshes and primitives with different scales and rotations for variation but efficient in engine-level.
 modeling - usually the atomic piece but some examples are; we can still re-use magazines across similar guns instead of making new ones all the time (or we can clone and modify existing ones), we can create a set of scopes to use across many guns, we can create a human rig to which we apply clothing and accessories on top of, we build modular systems in 3d modeling like clonable amatures for different models or geometric nodes for similar-creature animating.
 animations - we try to re-use animations where possible but are usually built-specific. more entails "different types of running" -> animation only applies to legs, allows upper body/hands to be free for other animations to run at same time. we can also "weight" different animations together to form new more procedural ones (i.e. aiming, leaning left and running, more upright slight left lean whilst aiming gun, and in gun system depending on game design we can have it shake the scope more or automatically slow down character movement to a slight jog to make aim more steady).
+user interface - one theme module (colors, fonts, text sizes, corner radius, stroke, spacing, sounds) that every screen reads from, plus shared components (button, panel, modal, list item, tooltip, toast, progress bar). a new screen is mostly composed from existing components, and a theme change restyles the whole game in one place.
 
 # design-references
 
@@ -285,8 +292,60 @@ animations - we try to re-use animations where possible but are usually built-sp
 
 dark, horror, scary => build it more gothic, zombie apocalypse, haunted house, or just 'dirty' and 'gritty'. build around the idea.
 
-done = a short style brief written down before building: theme, era, palette, materials, lighting mood, detail level (stylised vs realistic), and the references used.
+done = a short style brief written down before building: theme, era, palette, materials, lighting mood, detail level (stylised vs realistic), ui style (fonts, shapes, textures, icon style, how much ui lives in the world vs on screen), and the references used.
 work-validation-and-confirmation checks the finished work against this brief.
+
+# user-interface
+
+ui is part of the game world's look and feel, not a layer slapped on top. it fits the theme, is polished, and is fun to use.
+
+### theme first
+
+the ui style comes from the style brief. a zombie apocalypse game gets stencil and hand-written fonts, taped paper, worn metal, radio static on transitions. a cute simulator gets round chunky shapes, bright colors and bouncy motion. a sci-fi game gets thin lines, glow and scan effects.
+if the ui could be dropped into any other game unchanged, it is too generic. pick one memorable thing (a signature frame, a font, a transition) and keep the rest quiet and consistent.
+
+### hierarchy and layout
+
+- each screen has one most important thing, and it is the biggest, brightest or most central thing on it.
+- the hud shows only what the player needs right now. things needed only sometimes (health when full, ammo when not shooting) fade out and come back when they matter.
+- keep the center of the screen clear for the action. important info sits near the edges, in the same spots every time.
+- consider in-world ui (diegetic) where the theme suits it: ammo count on the gun, health shown on the character, signs and screens inside the map. strong for horror and immersive games.
+- align everything to a spacing scale (4/8/16/24/32 px or the scale equivalent). consistent gaps make ui look designed.
+- thumb zones on phone: main actions in the bottom corners, nothing important under the jump button or the top bar.
+
+### typography
+
+- one or two font families per game, chosen for the theme. set them through FontFace so weight and style are controlled.
+- a small fixed set of text sizes (title, heading, body, small) defined in the theme module, used everywhere.
+- text stays readable at phone size: TextScaled always paired with a UITextSizeConstraint min/max, or fixed sizes driven by UIScale.
+- contrast: text over the game world gets a UIStroke, shadow or backing panel so it reads over bright and dark scenes.
+- copy is short and says what happens. a button says "Buy 50 Coins", not "OK". the same action keeps the same name everywhere (button "Equip" -> toast "Equipped").
+
+### feel and juice
+
+- every press answers: scale pop (tween a UIScale), color shift and a sound, in under 0.1s.
+- screens open and close with a short transition (0.15 to 0.3s, eased), never popping in.
+- rewards are celebrated: counting-up numbers, particles, a sound sting. the bigger the reward, the bigger the moment.
+- motion answers the player's actions. idle loops stay rare and cheap (no constantly spinning or pulsing elements everywhere).
+- errors and "not allowed" say why and what to do, using the reason strings from the server (see `CanPlayerInteractWithDoor`).
+
+### cross-platform and accessibility
+
+- size and position with Scale plus AnchorPoint, UIAspectRatioConstraint to keep shapes, or Offset plus a UIScale driven by screen size. never pure offset.
+- ScreenGui ScreenInsets set to CoreUISafeInsets for anything interactive, so nothing sits under the top bar or a notch.
+- console: bigger ui (around 1.5x) since players sit far away. full gamepad navigation with a clear selection highlight and sensible up/down/left/right order.
+- input prompts change with the active input (show "E" on keyboard, "X" on gamepad, a button on touch).
+- color is never the only signal (rarity also gets an icon or label), and there is a reduced camera shake / reduced motion option.
+
+### code
+
+- use GuiButton.Activated for clicks so mouse, touch and gamepad all work.
+- layout objects (UIListLayout, UIGridLayout, UIPadding, AutomaticSize) over hand-placed positions.
+- state lives apart from the view: a ui module reads game state and renders it, it never owns gameplay data. the server stays the source of truth (shop prices, currency, inventory).
+- shared components and the theme module from reuse-reuse-reuse. a screen is built from components, styled only from the theme.
+- one ui framework per project (plain instances with a small component helper, or a library like Fusion / React-luau / Vide). pick at planning time and stick with it.
+- tweens are cancelled or replaced when a new one starts on the same element, so spam clicking never leaves ui half open.
+- test ui logic (filters, sorting, can-afford checks, selection order) through its public functions like any other module.
 
 # atomic-parallel-work
 
@@ -311,6 +370,8 @@ example, "zombie apocalypse city":
 - street block -> facade kit, prop kit, wrecked vehicles, ground (roads, cracks, puddles), lighting mood
 - wrecked car -> body, smashed glass, rust and blood decals, open door, flat tire
 "wrecked car" is solvable. "zombie city" is not.
+
+ui breaks down the same way: ui -> theme module + shared components -> screens (hud, inventory, shop, menus) -> each screen's states and transitions. a shared button with all its states is solvable. "the shop ui" is not.
 
 take a `car system` for example for a city-rp game:
 - need a standardised car chassis (blocked by: nothing)
@@ -353,6 +414,7 @@ the same three steps apply everywhere:
 - modeling: primitive silhouette (1) -> detail, materials, variants like clean/worn/broken (2) -> kits and combos (stacked crates, gun + scope + mag combos) shown in context (3).
 - animation: key poses that read clearly on their own (1) -> in-betweens and easing between those poses (2) -> overlap and secondary motion (head, cloth, breathing, weight shift), layered with other animations that play at the same time (3).
 - visual scripting: the base feature working plainly (1) -> each visual feature added on its own (tweens, particles, sounds, camera shake), each with an enable/disable option (2) -> all features combined and tuned together (3). toggle layers on and off in screenshots to show each one helps.
+- user interface: grey wireframe boxes showing layout, hierarchy and flow between screens (1) -> styled components from the theme with every state, real fonts, icons and copy (2) -> juice and layers combined: open/close transitions, press feedback, sounds, particles on rewards, ui reacting to gameplay (3).
 - codebase layout: client/server/shared folders and module names as empty boxes, with what talks to what (1) -> each module filled out with its interface, config and tests (2) -> modules linked together with linked tests, profiling hooks and logging (3).
 
 ### show each step
@@ -367,7 +429,7 @@ same for code: a module passing its own tests still needs the linked tests from 
 ### polish tiers
 
 rank pieces by how much the player sees them, and spend polish there:
-- hero: spawn area, main streets, weapons in hand, main character animations. full ladder plus extra critic rounds.
+- hero: spawn area, main streets, weapons in hand, main character animations, hud, main menu, shop. full ladder plus extra critic rounds.
 - common: props and kit pieces used everywhere. full ladder once, then reused everywhere. polish pays most here, every copy in the game gets better.
 - background: far buildings, skyline, out-of-reach areas. ladder up to step 2 (detail and vary), judged only from player distance.
 
@@ -397,7 +459,7 @@ general tier (opus / sol 6.1 / glm 5.4 / kimi k3.1):
 - every other solvable piece: scripting, tests, building, kit pieces, animations, variants
 - reports back to the orchestrator with evidence (logs, test output, screenshots) when done
 
-visual work (3d models, building, animation, vfx, screenshot critique) goes to claude or gpt models only. glm and kimi take scripting, tests, data and config work.
+visual work (3d models, building, animation, vfx, user interface, screenshot critique) goes to claude or gpt models only. glm and kimi take scripting, tests, data and config work.
 
 move a piece up a tier when it fails the critic twice at the same ladder step. the high tier model gets the piece, the critic findings and the shots, and reworks it.
 
