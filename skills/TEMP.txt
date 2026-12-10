@@ -172,12 +172,12 @@ the enumerations make the code consistent everywhere, even if it chains a depend
 - take the tasks
 - plan the tasks
 
-N iterations (once it believes polish has reached most items to a reasonable level):
+repeat until most items in the plan reach a reasonable level of polish:
 - grill the plan
 - expand the plan
 - polish the plan
 
-N iterations  (once it believes build and verification has reached most items to a reasonable level):
+repeat until most items are built, verified, and polished to a reasonable level:
 - build
 - verify
 - polish
