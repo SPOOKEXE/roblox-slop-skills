@@ -378,3 +378,26 @@ rank pieces by how much the player sees them, and spend polish there:
 - when handing work to a subagent, the brief carries: the piece to build, the sections of these skills that apply to its domain (scripting gets top-tier-code, building gets design-references and the style brief, etc), its done criteria from work-validation-and-confirmation, and what it is blocked by or blocks.
 - treat a subagent's "done" as a claim. check its evidence (logs, test output, screenshots) before marking the piece done.
 
+## picking models
+
+higher level models take the complex work. cheaper models take quick tasks they are smart enough for. pick the cheapest model that can do the piece at the quality we need.
+
+| tier | claude | gpt | glm | kimi |
+|---|---|---|---|---|
+| high | fable | astra | none | none |
+| general | opus | sol 6.1 | glm 5.4 | kimi k3.1 |
+
+high tier (fable / astra):
+- planning, grilling and orchestrating
+- complex 3d models
+- reworking pieces a general model made that came back bad from the critic
+- the fresh critic on hero tier pieces
+
+general tier (opus / sol 6.1 / glm 5.4 / kimi k3.1):
+- every other solvable piece: scripting, tests, building, kit pieces, animations, variants
+- reports back to the orchestrator with evidence (logs, test output, screenshots) when done
+
+visual work (3d models, building, animation, vfx, screenshot critique) goes to claude or gpt models only. glm and kimi take scripting, tests, data and config work.
+
+move a piece up a tier when it fails the critic twice at the same ladder step. the high tier model gets the piece, the critic findings and the shots, and reworks it.
+
