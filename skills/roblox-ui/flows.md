@@ -7,10 +7,10 @@ the screens around the core loop: joining, being told what to do, buying and equ
 - the loading screen lives in ReplicatedFirst and calls `ReplicatedFirst:RemoveDefaultLoadingScreen()` first.
 - arm the watchdog before any yield: a hard cap of about 15s closes the screen whatever is still loading, and a teardown backstop destroys the gui even if the close animation errors.
 - the bar eases exponentially toward about 0.92 and never fills while waiting. when loading is truly done it jumps to full in 0.25s, then the screen closes (an iris: the root's UIScale to 0). a bar that reaches 100% and then waits reads as frozen.
-- preload in two waves: the first screen's content ids (hud icons, the first menu, the first sounds) in one `ContentProvider:PreloadAsync` call while the screen is up, everything else after it drops. never preload every descendant one call at a time.
+- preload in two waves: the first screen's content ids (hud icons, the first menu, the first sounds) in one `ContentProvider:PreloadAsync` call while the screen is up, everything else after it drops. one call per wave, not one call per descendant.
 - "done" is latched (a local attribute or a module flag plus a `WhenDone(callback)` that runs at once if already done), so a listener that starts late still sees it.
 - the client tells the server when its screen drops. the server sets a replicated attribute on the Player, and other players see a "still loading" state on that player (nameplate, race bar, team list) until it flips.
-- post-join popups (daily reward, offers, update notes, tutorial) wait for the load-complete signal, then go through the prompt arbiter or the menu stack one at a time. never a pile of popups on top of a loading screen.
+- post-join popups (daily reward, offers, update notes, tutorial) wait for the load-complete signal, then go through the prompt arbiter or the menu stack one at a time, most important first. after the first, the rest wait as badge dots on their menu buttons. a pile of popups over a loading screen is closed unread.
 - the rewards screen opens on join only when something is claimable. otherwise it stays a menu button.
 
 ## the instruction look
@@ -56,7 +56,8 @@ discovery nudges, for systems the tutorial never shows:
 - a pass whose id is not set yet shows "soon", never a broken buy button.
 - a claimed one-time product hides itself. owned state flips live the moment a purchase lands, with no rejoin.
 - consumables are offered with x1, x5 and x10 buttons or a quantity picker. players buying one unit ten times in a row are a missing button.
-- place offers where the need is: intermission, the pre-run shop, 3D displays in the lobby, the moment the player hits a limit (bag full, slot cap). one offer at a time through the menu stack, never stacked purchase modals.
+- place offers where the need is: intermission, the pre-run shop, 3D displays in the lobby, the moment the player hits a limit (bag full, slot cap). one offer at a time through the menu stack, so purchase modals never stack.
+- roblox's purchase prompt is core ui: it cannot be styled and it draws over everything. while it is open the buy button shows pending and opens no second prompt. a cancel returns to idle with no error toast. the purchase is celebrated when the server's grant arrives, not when the prompt closes (`roblox-platform` purchases.md).
 - in-world buy buttons sit along the paths players already walk.
 - a daily rotating offer shows exactly what is inside before buying, then "sold out" until the next rotation.
 - wording stays calm for a young audience: "View", not "GET IT NOW". no fake timers or guilt copy (`roblox-platform` compliance.md).
@@ -86,6 +87,6 @@ discovery nudges, for systems the tutorial never shows:
 
 - rewards within 4s of each other merge into the active card. duplicates collapse to "(x3)" with a 1.28x scale pulse.
 - at most 6 cards on screen, 4 per row, each living 6s.
-- one place fires each notice. two systems that both toast the same reward double it.
+- one place fires each notice ([screen-space.md](screen-space.md), the notification queue).
 - the card's icon falls back to the item definition's icon when the event carries none.
 - countdowns (event timers, restocks) tick locally from a replicated server end time and are corrected on every sync, never by a remote per second.

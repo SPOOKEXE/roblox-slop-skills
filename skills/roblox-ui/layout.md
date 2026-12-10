@@ -24,8 +24,8 @@ different screens can use different strategies. inside one panel use one, so num
 
 ## per device
 
-- GuiService.ViewportDisplaySize: Small (phones, tablets, handhelds), Medium (laptops, monitors), Large (TVs). use it to pick a layout. never use IsTenFootInterface to detect a console.
-- UserInputService.PreferredInput (KeyboardAndMouse, Gamepad, Touch) picks prompts and control layouts.
+- GuiService.ViewportDisplaySize: Small (phones, tablets, handhelds), Medium (laptops, monitors), Large (TVs). use it to pick a layout. IsTenFootInterface is true on every console whatever the screen or input, so it is not a layout signal.
+- UserInputService.PreferredInput (KeyboardAndMouse, Gamepad, Touch, MicroGamepad) picks prompts and control layouts. MicroGamepad is a pad with no thumbstick, such as a TV remote: d-pad navigation and a confirm button, so every action must be reachable by selection alone.
 - both change mid-session (a tablet gets a bluetooth pad, a window resizes). listen with GetPropertyChangedSignal and rebuild layouts, keeping draft state outside the view.
 - UIScale per screen = the fit of the viewport to that screen's reference frame, times a boost on Large displays (1.25 to 1.5, players sit 2.5 to 3 m away), times the player's hud scale setting (0.8 to 1.2), clamped.
 - small screens collapse: secondary buttons move into a menu button, side panels become full-screen pages, tab bars become a scrolling row. TVs show fewer things per screen and drill down instead.
@@ -41,6 +41,7 @@ different screens can use different strategies. inside one panel use one, so num
 - set ScreenInsets explicitly. IgnoreGuiInset and SafeAreaCompatibility FullscreenExtension are legacy paths for old ui.
 - touch: the thumbstick zone (bottom left) and jump button zone (bottom right) belong to roblox. place custom action buttons relative to the jump button (find "JumpButton" in PlayerGui and wait for IsLoaded), so they stay in thumb reach on both phones and tablets. a button 40% down from the top is reachable on a phone and out of reach on a tablet.
 - design the hud with the chat window and player list open, to see what they cover.
+- the on-screen keyboard covers the lower half of a phone. a TextBox sits in the top half, or its panel moves up while UserInputService.OnScreenKeyboardVisible is true.
 - TVs may crop edges: keep important ui about 5% in from each edge.
 
 ## layouts
@@ -54,9 +55,10 @@ different screens can use different strategies. inside one panel use one, so num
 - UIGridLayout for uniform tiles (inventory, shop). for square cells, parent a UIAspectRatioConstraint to the UIGridLayout itself, not to the ScrollingFrame. CellSize in Scale of the parent width (0.23 for 4 columns with 0.02 CellPadding) or in Offset under the root UIScale.
 - UIPageLayout for carousels and paged tabs with swipe and gamepad support.
 - text frames that hold names or variable copy widen with the text past a set length (e.g. 12 characters), up to a cap, then wrap. a fixed box either truncates long names or leaves short ones floating.
+- player names show Player.DisplayName, laid out for 20 wide characters with TextTruncate AtEnd as the last resort. where identity matters (trade, gift, report) the @Name sits beside it.
 - AutomaticSize: Size becomes the minimum. pair TextWrapped labels with AutomaticSize Y so paragraphs grow with translated or bigger text. AutomaticSize respects AnchorPoint, so a (1, 0) anchored label grows leftward.
 - ScrollingFrame: AutomaticCanvasSize on the scroll axis, CanvasSize 0, ScrollingDirection on that one axis, a themed ScrollBarImageColor3, ScrollBarThickness 6 to 8 px, UIPadding inside so the first and last items do not touch the edge, content starting top left.
-- ZIndexBehavior Sibling (the default). order siblings with LayoutOrder and ZIndex, and whole layers with ScreenGui.DisplayOrder.
+- ZIndexBehavior Sibling, set explicitly on every ScreenGui built in code. order siblings with LayoutOrder and ZIndex, and whole layers with ScreenGui.DisplayOrder.
 
 ## StyleSheets
 
@@ -68,22 +70,24 @@ different screens can use different strategies. inside one panel use one, so num
   - child and descendant: ".Menu > TextButton", ".Menu >> TextButton"
   - state: "TextButton:Hover" (GuiState Idle, Hover, Press, NonInteractable)
   - modifier: "Frame.Card::UICorner"
-- built-in queries: @ViewportDisplaySizeSmall, Medium and Large, @PreferredInputTouch, Gamepad and KeyboardAndMouse, @ReducedMotionEnabledTrue. a StyleQuery with MinSize, MaxSize or AspectRatioRange makes a container query.
+- built-in queries need no StyleQuery instance: @ViewportDisplaySizeSmall, Medium and Large, @PreferredInputTouch, Gamepad and KeyboardAndMouse, @PreferredTextSizeMedium, Large, Larger and Largest, @ReducedMotionEnabledTrue and False. a StyleQuery child with MinSize, MaxSize or AspectRatioRange makes a container query, matched as "@QueryName".
+- a property set on the instance itself beats the rule. code that writes a styled property (a tween on BackgroundColor3) takes it out of the sheet's hands, so a styled property is animated through the sheet or not styled.
+- rules carry transitions: StyleRule:SetPropertyTransition(property, TweenInfo or "$Token") tweens every change to that property's styled value, which covers hover and press states with no code. transitions run once (no repeat, no reverse); sequenced motion stays in TweenService.
 - pick one styling path at planning. the Luau theme module works with any framework and is easy to test. StyleSheets are editable in studio's Style Editor and switch per device without code. using both: generate the sheet from the theme module ([artifacts/theme-styles.luau](artifacts/theme-styles.luau)) so values have one source.
-- style transitions are in beta. animate with TweenService until they ship.
 
 ## appearance
 
-- UIStroke for every border and text outline, never BorderSizePixel. ApplyStrokeMode Border on frames, Contextual on text. BorderStrokePosition Inner, Center or Outer matches the mockup's inside, center or outside stroke. StrokeSizingMode ScaledSize when the stroke should grow with the element.
+- UIStroke for every border and text outline, with BorderSizePixel at 0. ApplyStrokeMode Border on frames, Contextual on text. BorderStrokePosition Inner, Center or Outer matches the mockup's inside, center or outside stroke. StrokeSizingMode ScaledSize when the stroke should grow with the element. the position, sizing and offset properties arrived with the Improved UIStrokes beta: check they exist in the target build before relying on them.
 - UICorner radius from tokens. UDim.new(0.5, 0) makes pills and circles.
-- UIShadow for drop shadows (BlurRadius, Offset, Spread, follows UICorner). it shadows the box, not text, and has no inset mode.
-- UIGradient for fills and fades. a Transparency sequence fades list edges.
-- radial meter with no image assets: two half-width frames with ClipsDescendants, each holding a full circle (UICorner 0.5) whose UIGradient Transparency steps from 0 to 1 at 0.5. the gradient's Rotation sets how much of that half is filled (one half covers 0 to 50%, the other 50 to 100%).
+- UIShadow for shadows with no image: BlurRadius, Offset and Spread, following the parent's UICorner and Rotation. Mode Text shadows a label's glyphs, Inset = true draws an inner shadow, and several UIShadows stack by ZIndex.
+- UIGradient for fills and fades. a Transparency sequence fades list edges. Type picks the shape: Linear, Radial and Elliptical (vignettes, glows and spotlights with no image), Conical (sweeps).
+- radial meter with no image assets: one circle (UICorner 0.5) with a UIGradient of Type Conical whose Transparency steps from 0 to 1 at the fill fraction. Rotation sets where the sweep starts. keep the step between 0.001 and 0.999 and show a plain full or empty circle outside that. a smaller circle on top turns the pie into a ring.
 - 9-slice: ImageLabel ScaleType Slice, SliceCenter in image pixels, SliceScale to match the root UIScale. export frames at 2x.
 - sprite sheets: ImageRectOffset and ImageRectSize per icon or frame, 2 px transparent gutters between cells so neighbours never bleed in. ResampleMode Pixelated for pixel art.
 - CanvasGroup only to fade or tint one static panel as a whole (GroupTransparency, GroupColor3). see [pitfalls.md](pitfalls.md) for its costs.
 - preload menu images with ContentProvider:PreloadAsync during loading, so the first open is never blank.
 - a menu backdrop can blur the world with a Lighting BlurEffect (it does not blur ui), plus a dim scrim. watch its cost on phones.
+- player portraits need no upload and no yield: an ImageLabel with `rbxthumb://type=AvatarHeadShot&id=<UserId>&w=150&h=150` (sizes 48, 60, 100, 150, 180, 352, 420).
 
 ## world-space ui
 
@@ -91,3 +95,11 @@ different screens can use different strategies. inside one panel use one, so num
 - SurfaceGui on parts: signs, screens, diegetic counters. SizingMode PixelsPerStud around 50 keeps text crisp.
 - buttons in a BillboardGui or SurfaceGui only get input when the gui lives under PlayerGui with Adornee set to the part.
 - world ui is a budget. pool billboards and cull by distance instead of keeping hundreds alive.
+- a themed ProximityPrompt: Style = Custom turns off roblox's prompt, and a client script draws its own on ProximityPromptService.PromptShown and removes it on PromptHidden. the prompt is a BillboardGui under PlayerGui adorned to the prompt's parent, showing ActionText, ObjectText and the key for the input type PromptShown passes. hold progress fills over HoldDuration between PromptButtonHoldBegan and PromptButtonHoldEnded. on touch the prompt is a button that calls prompt:InputHoldBegin() and InputHoldEnd(). the server-side checks stay as they are (`roblox-gameplay` interaction.md).
+- off-screen target arrows: Camera:WorldToViewportPoint gives the target in full-viewport pixels plus whether it is on screen, so the arrow lives in a ScreenGui with ScreenInsets None. on screen, the marker sits on the target. off screen, the point is clamped to a rect inset from the safe area and the arrow rotates toward it. a target behind the camera (negative depth) is mirrored through the screen centre first, or the arrow points the wrong way. show the distance, and keep arrows out of the center keep-clear box.
+
+## 3d previews in ui
+
+- a ViewportFrame draws models inside a panel (the selected shop item, season rewards, a character preview). it renders no shadows and no post-processing, and Neon and Glass at their lowest quality, so tune the preview inside the frame, not in the world. an animated rig goes in a WorldModel inside the frame, created when shown and destroyed when hidden.
+- one camera per frame, framed from the model's bounding box so every item fills the same share of the tile.
+- viewports are for the selected item and a few hero rewards. a grid of a hundred items uses pre-rendered icons, with one viewport on the detail card.

@@ -18,7 +18,9 @@ lines, ribbons and math-driven motion. code for paths and lightning is in [artif
 - TextureSpeed is cycles per second, Attachment0 toward Attachment1. negative reverses. 2 to 5 on lasers, 0.5 to 1 on tethers.
 - Width0 and Width1 taper the ends. a tether tapers toward the target, a laser stays even.
 - two beams on the same attachments: a thin bright core and a wide dim glow (LightEmission 1). give them different ZOffset values so they do not flicker against each other.
-- LightEmission, LightInfluence and Brightness work like particles: glow does not light the world.
+- LightEmission, LightInfluence and Brightness work like particles: glow does not light the world. set LightInfluence on purpose on every beam and trail too.
+- a beam ends where the damage ends: its far attachment sits on the hit point of the same raycast the damage uses, so it stops at walls.
+- a beam needs something at both ends: an origin flash and an impact burst or light. a bare beam reads as a floating line.
 
 beam recipes:
 - laser: core Width 0.2 to 0.4, glow Width 1 to 1.5 at Transparency 0.6, TextureSpeed 3, FaceCamera, Segments 1. a PointLight at the hit point.
@@ -31,11 +33,12 @@ beam recipes:
 
 - a Trail draws a ribbon between its two attachments as they move. the distance between the attachments is the ribbon width.
 - Enabled only during the active frames (the swing marker window, the projectile flight). Enabled false stops new segments and lets old ones expire.
-- `:Clear()` removes existing segments. call it before reusing or teleporting a trailed object, or a giant line crosses the map.
+- `:Clear()` removes existing segments. when reusing or teleporting a trailed object: disable the trail, move, `:Clear()`, then enable, or a giant line crosses the map.
 - Lifetime: 0.1 to 0.2s for sword slashes, 0.05 to 0.1s for bullet tracers, 0.3 to 0.6s for dashes and projectiles.
 - MinLength (default 0.1) stops jitter segments. MaxLength (default 0, unlimited) caps long trails on fast objects.
 - WidthScale 1 to 0 and Transparency 0.2 to 1 for a tapering tail.
 - FaceCamera true for tracers, false for slashes and tire marks that must keep their plane.
+- a trail adds segments as its attachments move, frame by frame. a fast swing at 30 fps gives 4 or 5 straight segments, so hero slashes use a mesh arc or a flipbook slash, and trails carry common swings and anything slower.
 
 trail recipes:
 - sword slash: attachments at blade base and tip, Lifetime 0.15, enabled between the swing start and end markers, additive core plus a darker outer trail.
@@ -53,9 +56,9 @@ pick the simplest path that reads. a straight line beats a cubic bezier when the
 - a path for many-point artist curves only when quadratic and cubic are not enough.
 - sampling: fixed t steps for placement (a ring of 12 shards), `elapsed / duration` clamped to 0 to 1 for motion, with an easing curve for anticipation or impact.
 - face along the path with `CFrame.lookAt(point, point + tangent)`. the tangent is the derivative, or the next sample minus this one.
-- move one object along the path, and let a ParticleEmitter handle the swarm. never move hundreds of single spark parts per frame.
+- move one object along the path, and let a ParticleEmitter handle the swarm. hundreds of single spark parts moved per frame is the slow way to draw one emitter.
 - a projectile's visual path matches its hitbox path. a curve that bends away from where damage lands is a lie.
-- telegraph paths are never random. randomness is for cosmetic layers only, seeded.
+- telegraph paths are exact and repeatable. randomness is for cosmetic layers only, seeded.
 
 ## lightning
 

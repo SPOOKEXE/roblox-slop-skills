@@ -1,6 +1,6 @@
-# modeling: topology, edge flow, shading, triangle cost and collision
+# modeling: topology, edge flow, shading, triangle cost, collision, export
 
-read when modeling anything curved, round, swept or deforming in blender, when cleaning a sculpt, boolean or generated mesh, when a model's shading looks dented, wavy or faceted, or when setting triangle density and collision for props. worked examples: `roblox-plan` reference-examples image10 (boss on a curved panel), image11 (face loops), image12 (swept spiral).
+read when modeling anything curved, round, swept or deforming in blender, when cleaning a sculpt, boolean or generated mesh, when a model's shading looks dented, wavy or faceted, when setting triangle density and collision for props, or when exporting from blender and importing into studio. worked examples: `roblox-plan` reference-examples image10 (boss on a curved panel), image11 (face loops), image12 (swept spiral).
 
 ## loops follow the form
 
@@ -22,7 +22,7 @@ bolts, portholes, hubs, knobs and eyes cut into a curved body:
 coils, pipes, horns, cables, handles, spirals:
 - build them as a curve with a bevel or a screw modifier, so the section has one fixed segment count along the whole length.
 - 8 to 12 segments around for props at play distance, 16 for hero pieces seen close.
-- a sculpt, boolean or remesh result is retopologised or rebuilt as a sweep before import, never shipped as a dense directionless mesh.
+- a sculpt, boolean, remesh or generated mesh (the studio mcp `generate_mesh`, any ai mesh) is a shape reference: retopologise it or rebuild it as a sweep before import. shipped as is, it is a dense directionless mesh.
 
 ## deforming meshes
 
@@ -53,7 +53,7 @@ rules that follow:
 - aim for every triangle to cover about 8x8 pixels or more at the distance it is normally seen. on a phone, far things shrink to a few pixels fast, so detail that only reads up close is wasted from the second ring out.
 - density by view distance, not by care taken: hero props seen close get the loops, background and skyline pieces get a few big triangles.
 - fat triangles, not slivers. keep triangles near equilateral; long thin ones cost like many tiny ones.
-- triangulate visible caps and n-gons yourself before export, with blender's triangulate modifier set to beauty (close to max area: fat in the middle, small at the rim). no fans from a center vertex (poke, ear clipping) and no strips on round faces. roblox triangulates whatever it is given, its way.
+- triangulate visible caps and n-gons yourself before export, with blender's triangulate modifier set to beauty (close to max area: fat in the middle, small at the rim). a fan from a center vertex (poke, ear clipping) or a strip across a round face is all slivers. roblox triangulates whatever it is given, its way.
 - delete faces nobody sees: bottoms sunk into the ground, backs against walls, insides of merged pieces.
 - max area is not "as big as possible": one giant mesh spanning the map is drawn whenever any part of it is on screen, and it streams as one piece. split big environment meshes into chunks of roughly a room or a street, so culling and streaming can drop the parts out of view.
 - deforming meshes still need even, small quads at joints (above); this section is about rigid props and scenery.
@@ -69,7 +69,8 @@ collision is a second, invisible model, and it costs memory even when nothing to
 - Hull: one convex wrap. medium props a player bumps into (crates, barrels, rocks, trunks).
 - Default: a voxel-based split into several hulls. fast to build, but loses holes, doorways and hollows, so an arch or doorway mesh on Default can block the gap.
 - PreciseConvexDecomposition: the closest fit and the most costly. only where players walk on or through the real shape and simple parts cannot stand in.
-- Tunable: a precision slider from 0 to 1, set from a plugin only.
+- Tunable: a decomposition with a precision slider (`CollisionPrecision`, 0 for cheapest to 1 for closest), writable only at plugin level.
+- CollisionFidelity is set in edit mode (the properties window, the importer, or edit-mode code). a running game cannot read or change it, so it is decided at import, per piece.
 - non-collide pieces: Box, almost always, with `CanCollide`, `CanTouch` and `CanQuery` off. the collision geometry is stored even when collision is off, and Box is the smallest. this covers:
   - bushes, plants, grass, flowers, vines, leaf canopies.
   - non-collide water meshes, such as deforming waves. swimming comes from a separate swim system (zones or volumes), never from the wave mesh's collision.
@@ -78,8 +79,19 @@ collision is a second, invisible model, and it costs memory even when nothing to
 - colliding pieces too: `CanTouch` off unless touch events involve that part, either its own `.Touched` or another part's touch that must register on it (both sides need CanTouch on, so a projectile using `.Touched` needs the walls it hits left on). it is on by default. the bigger saving is on non-collide pieces with CanTouch and CanCollide both off.
 - big walkable pieces (bridges, stairs, arches, ruins): invisible simple parts as the collision, with the mesh's own collision off. cheaper than Precise and walks better: flat floors, no snag edges.
 - a tree: the trunk collides (Hull or a hidden cylinder). the canopy is a separate non-collide mesh on Box.
-- check it: studio settings, physics, show decomposition geometry. look at it on every imported hero piece.
+- check it: turn on Collision fidelity in the viewport's Visualization Options and look at every imported hero piece.
 - composite meshes from SLIM and streaming meshes have no collision or raycasts at all; the real parts handle that while streamed in.
+
+## export and import
+
+- one blender object per MeshPart, named for what it is. apply all transforms, apply modifiers, set the origin where the pivot belongs, and recalculate normals outward before export.
+- geometry roblox accepts: watertight, some thickness everywhere, inside the per-mesh triangle cap (triangle size, above). a single-sided card (leaf, hair, cloth, a decal plane) vanishes from behind unless `MeshPart.DoubleSided` is on, so turn it on for cards and leave it off for closed meshes.
+- fbx from blender: Apply Scalings set to FBX Unit Scale (the mesh then imports at the scale it has in blender), Add Leaf Bones off, Bake Animation off unless the file carries an animation, Path Mode Copy with Embed Textures when textures ride along. gltf and glb need no scale setting.
+- one unit standard for the whole project, written in the style brief, and a character-height reference object in every .blend, so pieces from different files meet at the same scale.
+- textures sized by the piece's size in studs, per roblox's guidance: 256 for about 5x5 studs, 512 for 10x10, 1024 for 20x20. bigger than the piece needs only costs memory.
+- pbr goes through a SurfaceAppearance: color, normal, roughness and metalness maps. normal maps in OpenGL format, tangent space; a DirectX normal map reads as dents where bumps should be.
+- import with the 3d importer once per asset, then duplicate in studio. importing the same file twice makes two MeshIds that never batch.
+- after import, per piece: scale next to a standard character, pivot, CollisionFidelity (collision, above), `CastShadow` off on small pieces, and a shot in the game's lighting.
 
 ## checks
 

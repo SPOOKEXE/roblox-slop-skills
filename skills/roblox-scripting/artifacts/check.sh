@@ -82,6 +82,9 @@ fi
 
 echo "== sourcemap and types"
 rojo sourcemap default.project.json -o sourcemap.json
+# the roblox api as types. analyze does not download it, so fetch it once (delete the file to refresh it)
+[ -f globalTypes.d.luau ] ||
+	curl -fsSL -o globalTypes.d.luau https://raw.githubusercontent.com/JohnnyMorganz/luau-lsp/main/scripts/globalTypes.d.luau
 luau-lsp analyze --sourcemap sourcemap.json --definitions=globalTypes.d.luau src
 
 echo "== lune tests"

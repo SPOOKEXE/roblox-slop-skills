@@ -13,7 +13,10 @@ read this when code asks "what is here", "is something in the way" or "how do i 
 | what exactly touches this shape now | `GetPartsInPart(part, params)` | full geometry check, exact for any shape |
 | which things of a kind exist | CollectionService tags | narrow by tag first, then by space |
 
+- a cast returns nil on a miss. check for nil before reading `.Instance`, `.Position`, `.Normal`, `.Material` or `.Distance`.
+- direction is an offset, not a target point: `(target - origin)`, or `unit * range`. passing a world position as the direction is the classic ray that hits nothing.
 - casts never report parts already overlapping at the start. for a sweep that must count starting contact, run `GetPartsInPart` (or a bounds query) first, then the cast.
+- on a client with streaming, queries only see streamed-in content ([streaming.md](streaming.md)).
 - Touched is not a query. it misses fast parts, fires many times and costs physics. use it only for cheap, forgiving triggers.
 - the old `FindPartOnRay*`, `FindPartsInRegion3*` and `IsRegion3Empty*` are deprecated.
 - every WorldRoot has these methods, so a WorldModel inside a ViewportFrame can be queried too.
@@ -21,7 +24,7 @@ read this when code asks "what is here", "is something in the way" or "how do i 
 ## params
 
 - build RaycastParams / OverlapParams once per query path and reuse them. update the filter only when its members change.
-- `FilterType = Enum.RaycastFilterType.Exclude` with the shooter's character, or `Include` with a small named root (a hitbox folder, the map).
+- `FilterType = Enum.RaycastFilterType.Exclude` with the shooter's character, or `Include` with a small named root (a hitbox folder, the map). the filter covers descendants, so one folder or character is one entry.
 - `params:AddToFilter(instanceOrList)` appends without rebuilding the array.
 - `CollisionGroup = "Name"` makes the query obey that group's collision matrix. one setting replaces long exclude lists (projectiles ignore other projectiles and pickups).
 - `RespectCanCollide = true` skips CanCollide=false parts. otherwise CanQuery decides: a part with CanQuery=false is invisible to every query. turn CanQuery off on decorative parts, and on vfx and invisible zone parts that queries should ignore.
@@ -41,7 +44,8 @@ read this when code asks "what is here", "is something in the way" or "how do i 
 
 ## collision groups
 
-- define every group and its matrix in one place. best at edit time (studio's Collision Groups editor). in code: one server startup pass, `RegisterCollisionGroup(name)` only when `IsCollisionGroupRegistered(name)` is false, then `CollisionGroupSetCollidable(a, b, false)` for each pair that passes through. matrix changes are server only.
+- define every group and its matrix in one place, in one script. best at edit time (studio's Collision Groups editor). in code: one server startup pass, `RegisterCollisionGroup(name)` only when `IsCollisionGroupRegistered(name)` is false, then `CollisionGroupSetCollidable(a, b, false)` for each pair that passes through. registration spread over several scripts races: a part gets assigned a group that does not exist yet. matrix changes are server only.
+- the methods live on PhysicsService and on every WorldRoot (`workspace:RegisterCollisionGroup`). a WorldModel can hold its own groups for its queries.
 - registering, renaming and unregistering cost time that scales with the number of parts in workspace. never do it per round or per spawn.
 - assign with `BasePart.CollisionGroup = "Name"`. `SetPartCollisionGroup` and `CreateCollisionGroup` are deprecated.
 - groups are per part. a character needs every part set, including accessories and tools added later (DescendantAdded), and again on every respawn. see `artifacts/collision-groups.server.luau`.
@@ -58,7 +62,10 @@ read this when code asks "what is here", "is something in the way" or "how do i 
 
 - unanchored parts near a player are simulated by that player's client unless set otherwise. that client can move them anywhere.
 - `part:SetNetworkOwner(nil)` keeps gameplay-critical assemblies (npcs, physics puzzles, the ball in a sports game) on the server. it costs server cpu, so give cosmetic debris to clients.
-- check `part:CanSetNetworkOwnership()` first: anchored and welded-to-anchored parts cannot be set.
+- check `part:CanSetNetworkOwnership()` first: anchored and welded-to-anchored parts cannot be set. the server always owns anchored parts.
+- setting the owner on one assembly sets it for every assembly in the mechanism. anchoring and unanchoring a lone assembly resets it to automatic, so set the owner again after unanchoring.
+- a vehicle goes to its driver: `SetNetworkOwner(player)` when they take the seat, `SetNetworkOwnershipAuto()` when they leave. with automatic ownership the first passenger in can own the car and the driver's input lags.
+- the server still checks what a client-owned assembly does (speed, position, where it may go). ownership is a latency choice, never trust.
 - competitive games that must stop movement cheats use the server authority model instead (see `runtime.md`).
 
 ## movers
@@ -76,7 +83,8 @@ read this when code asks "what is here", "is something in the way" or "how do i 
 - `PathfindingService:CreatePath(params)` once per agent size, reused for every compute. params (defaults): AgentRadius 2, AgentHeight 5, AgentCanJump true, AgentCanClimb false, WaypointSpacing 4, Costs nil.
 - match params to the rig: a 3 stud wide monster with radius 2 walks into walls and gets stuck in doorways.
 - `pcall(path.ComputeAsync, path, start, goal)`, then only use waypoints when `path.Status == Enum.PathStatus.Success`. handle NoPath (pick a fallback goal or idle) and ClosestNoPath / ClosestOutOfRange.
-- limits: start to goal straight-line distance at most 3000 studs. long trips go through intermediate goals.
+- limits: start to goal straight-line distance at most 3000 studs, and a search budget of 20,000 nodes that open worlds and mazes hit well before that. long trips go through intermediate goals.
+- compute from the ground. a path computed while the agent is falling starts from a guessed position.
 - `path.Blocked:Connect(function(index)` fires when an obstacle lands on the path. recompute only if `index >= currentWaypointIndex`; blockages behind the agent do not matter.
 - `waypoint.Action == Enum.PathWaypointAction.Jump` means set `humanoid.Jump = true` before moving on. `waypoint.Label` carries a PathfindingLink label for custom traversal.
 - `Humanoid:MoveTo` gives up after 8 seconds and fires MoveToFinished(false). each waypoint gets its own MoveTo; add stuck detection (no progress for ~1s) that recomputes.

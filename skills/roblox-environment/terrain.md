@@ -1,6 +1,6 @@
 # terrain
 
-smooth terrain by tool and by script. read when sculpting or generating landscapes, carving caves and craters, setting water, or recoloring and retexturing terrain materials. the look rules (slope, moisture, clusters, edges) are in SKILL.md under nature rules.
+smooth terrain by tool and by script. read when sculpting or generating landscapes, importing a heightmap, carving caves and craters, setting water, or recoloring and retexturing terrain materials. the look rules (slope, moisture, clusters, edges) are in SKILL.md under nature rules.
 
 ## terrain or parts
 
@@ -11,7 +11,8 @@ smooth terrain by tool and by script. read when sculpting or generating landscap
 
 ## by hand
 
-- Generate tool for a quick biome base, or import a heightmap (bright = high) with an optional colormap for exact layouts.
+- Generate tool for a quick biome base, or import a heightmap (bright = high) with an optional colormap for exact layouts. one heightmap pixel is 4 studs, up to 4096x4096 pixels, png or jpg. black and white span the height of the selection region, so set that height to the relief the plan calls for.
+- a heightmap is the way to make terrain match a top-down sketch: paint the sketch's hills, valleys and flat build pads as grey levels, with every road and building pad a flat tone.
 - sculpt with the brush tools: Draw and Sculpt (Ctrl subtracts, Shift smooths), Flatten for building pads and roads, Paint to set materials. smooth every cut.
 - Sea Level fills or evaporates water in a box. far easier than painting water.
 - wrap edits made by script in edit mode in a ChangeHistoryService recording so they can be undone.
@@ -24,9 +25,9 @@ smooth terrain by tool and by script. read when sculpting or generating landscap
 - partial occupancy on the surface voxel is what makes terrain smooth. writing only 0 and 1 gives stairs.
 - generate in chunks (64 studs square) with `task.wait()` between them, seeded so the same seed rebuilds the same land (artifact).
 - `ReplaceMaterial(region, 4, from, to)` for biome swaps and seasonal changes.
-- copy a region with `CopyRegion` before a destructive edit if it must be restored (round reset, destructible ground).
+- copy a region with `CopyRegion` before a destructive edit if it must be restored (round reset, destructible ground), and put it back with `PasteRegion`.
 - terrain edits at runtime happen on the server, except purely local effects.
-- avoid the removed legacy cell APIs (`SetCell`, `GetCell`, `SetCells`).
+- every edit goes through the fill and voxel apis above. the legacy cell apis (`SetCell`, `GetCell`, `SetCells`) belong to a terrain engine that was removed.
 - `workspace:Raycast` hits terrain and returns `RaycastResult.Material`, so footsteps, spawns and scatter can read the ground type.
 
 ## materials and color
@@ -46,5 +47,6 @@ smooth terrain by tool and by script. read when sculpting or generating landscap
 
 - terrain cost scales with visible surface area and water, not with volume. huge flat oceans are cheap, complex cave networks are not.
 - keep terrain inside the playable area plus a background ring. distant mountains can be low-detail meshes.
+- after any generate or large fill, flatten under every road, pad and building footprint and re-check that no terrain pokes through road parts (the world audit in `roblox-verify`).
 - grass decoration costs on low-end phones. check in the device emulator, and keep grass off areas players never see up close.
 - with streaming on, terrain streams in by region like parts. cutscenes and teleports request the area first (`roblox-engine`).

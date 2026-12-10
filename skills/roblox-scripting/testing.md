@@ -1,6 +1,6 @@
 # testing
 
-test behaviour at the cheapest place that still tells the truth. a test that would not fail when the feature breaks is deleted.
+test behaviour at the cheapest place that still tells the truth. a test earns its place by failing when the feature breaks: see every new test fail once (write it before the fix, or break the line it guards, run, restore). one that stays green is deleted.
 
 ## where each test runs
 
@@ -20,12 +20,24 @@ name the claim before picking the place. never report a lune pass as proof that 
   - normal: each valid use.
   - refused: bad input, not allowed, not enough, on cooldown, failed dependency. assert the reason code and that state did not change.
   - edges: 0, 1, max, empty, duplicate id, unknown id, expired, exactly at the limit.
-  - hostile (server-facing code): nan, infinities, wrong types, nil, huge strings, nested tables, another player's instance, a stale revision, a client-declared outcome.
-- races: fire the same request many times in one frame with `task.spawn` and assert the end state equals one request.
+- anything a client can reach: the exploit tests below.
+- invariants for value code (wallet, trade, crafting, inventory): run a few hundred commands from a seeded `Random` and assert after each one what must always hold: no balance below 0, a trade moves items and creates none, the total across both players is unchanged. the seed goes in the failure message so the run repeats.
 - dependency failure: the data adapter throws, throttles or returns old data; a reply never arrives. the module ends in a known state.
 - content lint: authored config against design rules (every attack has at least 0.45s of startup, every shop item has a price and an icon).
 - every bug fixed gets one test that failed before the fix.
 - migrations: each numbered step gets a test from a literal old save to the expected new save, plus one test that runs the whole chain from the oldest version.
+
+## exploit tests
+
+every function a client can reach (a remote handler, a prompt, a command) gets these, and every reward source gets them before it ships. each asserts the reason code and that state did not change.
+- hostile payloads: nan, infinities, negative and fractional counts, wrong types, nil, a missing argument, an extra argument, a 100,000 character string, a table nested 50 deep, a table where an id belongs.
+- someone else's things: another player's instance, item id, plot or pet; an instance that is not in the place the server expects; an id that exists in config but is not owned.
+- a client-declared outcome: a price, a damage number, a hit position, "i won". the server's own value is the one used.
+- out of state: the action while dead, mid-trade, on cooldown, in the wrong zone or round phase, before data has loaded, after the round ended.
+- races: the same request 20 times in one frame with `task.spawn`. the end state equals one request ([artifacts/studio-tests/Bank.spec.luau](artifacts/studio-tests/Bank.spec.luau)).
+- replays: the same request id, or a stale revision, sent again. the second is refused or is a no-op.
+- floods: past the rate limit the handler refuses without doing the work, and warns once per window, not once per call.
+- leaving mid-action: the player is removed between the first yield and the grant. nothing is granted to a gone player and nothing is lost from the save.
 
 ## test first
 
@@ -54,7 +66,7 @@ a handful of sharp tests per module beats a long list of shallow ones.
 ## lune tests
 
 - for modules with no `game`, `Instance`, services or yields at require time. keep rules that way so they stay testable here.
-- [artifacts/lune/harness.luau](artifacts/lune/harness.luau) loads a module with a stubbed `script`, `require`, `task.delay` and a fake clock (`Harness.Advance(seconds)`).
+- [artifacts/lune/harness.luau](artifacts/lune/harness.luau) loads a module with a stubbed `script` and `require`, and a fake clock: `task.delay`, `task.defer` and `workspace:GetServerTimeNow()` only move on `Harness.Advance(seconds)`. `os.clock` stays real, so a module tested here takes its clock from those or as a parameter.
 - a module that calls `game:GetService` or `Instance.new` at load is not pure. pull the logic into a pure module and keep the shell thin.
 - run them on every change: `lune run lune/tests/<name>.test.luau`. a failure exits non-zero.
 

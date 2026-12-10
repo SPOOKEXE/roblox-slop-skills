@@ -1,6 +1,6 @@
 # effects rubric
 
-covers vfx, lighting and audio. how effects are built is in `roblox-vfx`.
+covers vfx and lighting. how effects are built is in `roblox-vfx`. sound has its own rubric, [audio.md](audio.md).
 
 | metric | what it checks |
 |---|---|
@@ -11,7 +11,7 @@ covers vfx, lighting and audio. how effects are built is in `roblox-vfx`.
 | layering | each layer earns its place (layer-toggle strip), no noise hiding the hit frame |
 | physical truth | light, smoke, fire and fog behave like the real thing or a deliberate style |
 | exposure | nothing blown out to pure white or crushed to pure black unless intended, reads on bright and dark backgrounds |
-| mix | sounds balanced by SoundGroup, nothing too loud or missing |
+| sound sync | each beat has its sound, on the same frame as its flash (scored fully in [audio.md](audio.md)) |
 | cleanup | spam and interrupt tests leave nothing behind |
 | cost | live particles, lights, beams and shadow casters within budget, still reads at the lowest graphics level |
 
@@ -21,7 +21,7 @@ covers vfx, lighting and audio. how effects are built is in `roblox-vfx`.
 - enemy attacks with no telegraph, or a telegraph bigger or smaller than the hitbox
 - the hit frame buried under smoke, glow and shake
 - glow-only (additive) effects that vanish over bright sky, snow or sand
-- every hit shakes the camera
+- every hit shakes the camera, or kicks and trauma shake stack (`roblox-polish` feel.md)
 - vfx timed with `task.wait` chains instead of animation markers, drifting from the swing
 - burst emitters left Enabled, or Transparency sequences that do not end at 1, so particles pop out
 - effects destroyed before their particles finish, cutting them off mid-life
@@ -35,8 +35,6 @@ covers vfx, lighting and audio. how effects are built is in `roblox-vfx`.
 - reviewed only from the caster's camera, never from the victim or a third player
 - faking a physical effect (glowing cards as light rays) instead of building the real one
 - light with no visible source
-- one sound stacking dozens of times
-- the same sound with no variation on a frequent event
 - effects tested once with :Emit() but never in a real playtest
 - a hand-rolled emission pump calling `:Emit` every Heartbeat instead of Enabled and Rate
 - every action x family combination hand-written as its own timeline with hard-coded asset ids
@@ -44,5 +42,3 @@ covers vfx, lighting and audio. how effects are built is in `roblox-vfx`.
 - one system switching off speed lines or FOV another system still wants
 - an effect stopped early that pops out because nothing fades its Transparency sequences
 - a chance-based drop that plays an effect on a miss
-- one shared button Sound cut off by rapid clicks
-- volume fades run in a RenderStepped loop, or mute done by setting a sound's Volume to 0

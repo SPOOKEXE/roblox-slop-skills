@@ -23,6 +23,8 @@ judge strategy (does the screen solve the right problem), then structure (flow, 
 - equal-sized cards with no featured item, or random gaps off the spacing scale
 - text too small on phone, or TextScaled labels each at a different size
 - text over the world with no stroke, backing panel or shadow, unreadable over sky or snow
+- state or a warning carried by sound alone, missed with the game muted
+- open menus, drafts or hud state lost on respawn
 - rarity or status shown by color alone
 - buttons under the thumb zones, the jump button or the top bar, or under 44 px on phone
 - broken or missing gamepad navigation: selection escapes the menu, starts nowhere, or is lost on close
@@ -50,6 +52,9 @@ judge strategy (does the screen solve the right problem), then structure (flow, 
 - typewriter text paced by a wait per glyph, so speed follows frame rate
 - reduced motion never read anywhere in ui code, or no PreferredInput handling at all
 - a loading screen with no watchdog, a bar that fills and then waits, or post-join popups stacked on top of it
+- several popups at join (daily reward, offer, update notes) shown at once instead of one at a time, the rest left as badges
+- a badge dot that is always on, or that stays after the thing was seen or claimed
+- emoji used as icons, or icons from mixed sets (different grid, stroke weight or light direction)
 - prompts that each draw their own banner, flicker from one to the next, or keep showing after the player did the thing
 - tapping a shop tile buys it instead of selecting it
 - a shop preview or reward preview that does not come from the real asset or the server's payout function

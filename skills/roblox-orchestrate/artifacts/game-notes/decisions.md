@@ -1,9 +1,9 @@
 # decisions
 
-one line each: date, decision, why.
+one line each: date, decision, why, and who decided: user, or assumed (an agent's default the user has not confirmed yet).
 
-- 2026-12-10: doors use attributes for state, not remotes. attributes replicate and stream in with the door.
-- 2026-12-10: ui framework is plain instances with a small component helper. small team, few screens.
+- 2026-12-10: doors use attributes for state, not remotes. attributes replicate and stream in with the door. (assumed)
+- 2026-12-10: ui framework is plain instances with a small component helper. small team, few screens. (user)
 
 ## standing rules
 

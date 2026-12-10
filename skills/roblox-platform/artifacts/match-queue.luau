@@ -1,18 +1,16 @@
 --!strict
---!nolint DeprecatedApi
 -- MatchQueue (lobby server ModuleScript): cross-server queue that fills reserved match servers.
 -- flow: Join adds a ticket to a MemoryStore queue. every lobby server runs the matcher; ReadAsync hides the
 -- tickets it took (invisibility timeout) so two servers never fill a match with the same tickets.
--- the matcher reserves a server and writes one assignment per user to a hash map. each player's own server
--- picks up the assignment (on a MessageBus nudge, or by polling) and teleports its player. the hash map is
--- the truth, the message only says "look now".
+-- the matcher names a reserved server (a GUID) and writes one assignment per user to a hash map. each player's
+-- own server picks up the assignment (on a MessageBus nudge, or by polling) and teleports its player. the hash
+-- map is the truth, the message only says "look now".
 --   MatchQueue.Start()
 --   MatchQueue.Join(player)  -- from a validated remote
 --   MatchQueue.Leave(player)
 -- the match place reads TeleportData.matchId and re-checks everything server side. tickets of players who
 -- left can still be matched, so the match server handles missing players (start short or backfill).
--- ReserveServerAsync is the only way to get an access code before anyone teleports; some type definitions
--- flag it in favour of TeleportAsync + ShouldReserveServer, which only works when the group shares one server.
+-- the reserved server is created by the first teleport that carries its id, so the matcher makes no reserve call.
 
 local HttpService = game:GetService("HttpService")
 local MemoryStoreService = game:GetService("MemoryStoreService")
@@ -25,12 +23,12 @@ local MATCH_PLACE_ID = 0 -- replace with the match place id
 local MATCH_SIZE = 4
 local TICKET_TTL = 120 -- seconds; a ticket nobody matched expires on its own
 local ASSIGNMENT_TTL = 60
-local INVISIBLE_FOR = 30 -- reserve + write assignments must finish inside this, or tickets reappear
+local INVISIBLE_FOR = 30 -- writing assignments must finish inside this, or tickets reappear
 local MATCH_EVERY = 2
 local POLL_EVERY = 5
 
 type Ticket = { u: number, t: string, at: number }
-type Assignment = { m: string, c: string, t: string }
+type Assignment = { m: string, s: string, t: string } -- match id, reserved server id, ticket id
 
 local queue = MemoryStoreService:GetQueue("mm_default_v1", INVISIBLE_FOR)
 local assignments = MemoryStoreService:GetHashMap("mm_assign_v1")
@@ -75,10 +73,7 @@ local function claimAssignment(player: Player)
 	pcall(function()
 		assignments:RemoveAsync(`u{player.UserId}`)
 	end)
-	local options: any = Instance.new("TeleportOptions")
-	options.ReservedServerAccessCode = assignment.c
-	options:SetTeleportData({ matchId = assignment.m })
-	SafeTeleport.Teleport(MATCH_PLACE_ID, { player }, options)
+	SafeTeleport.ToReserved(MATCH_PLACE_ID, { player }, assignment.s, { matchId = assignment.m })
 end
 
 local function runMatcherOnce()
@@ -90,16 +85,11 @@ local function runMatcherOnce()
 	end
 
 	local matchId = HttpService:GenerateGUID(false)
-	local reserved, accessCode = pcall(function()
-		return game:GetService("TeleportService"):ReserveServerAsync(MATCH_PLACE_ID)
-	end)
-	if not reserved or type(accessCode) ~= "string" then
-		return -- do not remove: tickets become visible again after INVISIBLE_FOR
-	end
+	local serverId = HttpService:GenerateGUID(false)
 
 	local userIds = {}
 	for _, ticket: Ticket in items do
-		local assignment: Assignment = { m = matchId, c = accessCode, t = ticket.t }
+		local assignment: Assignment = { m = matchId, s = serverId, t = ticket.t }
 		pcall(function()
 			assignments:SetAsync(`u{ticket.u}`, assignment, ASSIGNMENT_TTL)
 		end)

@@ -3,10 +3,12 @@
 -- the call throwing (pcall + backoff), and the call succeeding but the hop failing later (TeleportInitFailed).
 --   SafeTeleport.Start()                                  -- once, connects TeleportInitFailed
 --   SafeTeleport.ToPlace(placeId, players)                -- public server
---   local code = SafeTeleport.ToNewReserved(placeId, players, { matchId = id })
+--   local serverId = SafeTeleport.ToReserved(placeId, players, nil, { matchId = id })  -- new reserved server
+--   SafeTeleport.ToReserved(placeId, latePlayers, serverId, { matchId = id })           -- same server again
 -- teleport data is visible to and editable by the client. send ids, never rewards or currency.
--- teleports do not run in studio playtests; test in a published place.
+-- TeleportAsync runs in a Studio Test playtest and in Team Test; JobId and PrivateServerId differ there.
 
+local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local TeleportService = game:GetService("TeleportService")
 
@@ -78,24 +80,26 @@ function SafeTeleport.ToPlace(placeId: number, players: { Player }): boolean
 	return SafeTeleport.Teleport(placeId, players, nil)
 end
 
--- reserves a new server for a group that is all on this server (max 50) and sends them there.
--- returns the access code so the caller can store it (memory store, match record) for late joiners.
--- for groups spread over several servers, reserve first with ReserveServerAsync and share the code instead.
-function SafeTeleport.ToNewReserved(placeId: number, players: { Player }, teleportData: { [string]: any }?): string?
-	assert(#players <= MAX_PER_CALL, "one reserved server takes at most 50 players per call")
-	local options: any = Instance.new("TeleportOptions")
-	options.ShouldReserveServer = true
+-- sends players to a reserved server named by reservedServerId: a GUID made by the caller, or a fresh one
+-- when nil. the first teleport with a new id creates the server, and any server reusing the id reaches the
+-- same one, so a match spread over several lobby servers shares the id through its match record.
+-- returns the id, or nil when every try failed.
+function SafeTeleport.ToReserved(
+	placeId: number,
+	players: { Player },
+	reservedServerId: string?,
+	teleportData: { [string]: any }?
+): string?
+	local serverId = reservedServerId or HttpService:GenerateGUID(false)
+	local options: any = Instance.new("TeleportOptions") -- any: older type definitions lack ReservedServerId
+	options.ReservedServerId = serverId
 	if teleportData then
 		options:SetTeleportData(teleportData)
 	end
-	local result, err = teleportBatch(placeId, players, options)
-	if not result then
-		for _, player in players do
-			SafeTeleport.onGaveUp(player, err or "teleport failed")
-		end
+	if not SafeTeleport.Teleport(placeId, players, options) then
 		return nil
 	end
-	return result.ReservedServerAccessCode
+	return serverId
 end
 
 local function onInitFailed(player: Player, result: Enum.TeleportResult, message: string, placeId: number, options: TeleportOptions)

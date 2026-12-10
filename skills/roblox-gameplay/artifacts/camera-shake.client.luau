@@ -3,7 +3,7 @@
 -- Add() stacks trauma from 0 to 1. strength is trauma squared, so small hits stay subtle and big ones read big.
 -- the last offset is removed before the camera scripts run and the new one applied after them,
 -- so the default camera never drifts. it is bound to render step only while trauma is above 0.
--- reduced motion cuts the shake to a quarter. for a light hit, use the discrete kick in roblox-polish.
+-- reduced motion cuts the shake to a quarter. for a light hit, use the discrete kick in roblox-polish feel.md.
 --
 -- usage:
 --   CameraShake.Add(0.6)                          -- nearby explosion

@@ -1,6 +1,6 @@
 ---
 name: roblox-new-content-explore
-description: Research and invent new content for a Roblox game (features, items, zones, enemies, bosses, modes, events, quests, cosmetics, mechanics) that fits its theme and loop and plays well. Use when the user asks for ideas, what to add next, an update or content drop, or a new mechanic, or when a game has a retention gap, a stall or a content drought.
+description: New content ideas for a Roblox game (features, items, zones, enemies, bosses, modes, events, quests, cosmetics, mechanics), researched, fit-checked against its theme and loop, and written as idea cards with a cheap kill test. Use when the user asks for ideas, what to add next, an update or content drop, or a new mechanic, or when a game has a retention gap, a progression stall or a content drought.
 ---
 
 # roblox-new-content-explore
@@ -8,6 +8,16 @@ description: Research and invent new content for a Roblox game (features, items,
 turns "what should we add?" into a few **idea cards** that fit the game, are friendly to players and can be built on systems the game already has. it ends before building: accepted cards go to `roblox-plan` as pieces.
 
 ideas are cheap and building is not. most of this skill is cutting: many ideas in, three cards out, one cheap test before any real build.
+
+## size the exploration
+
+| the ask | run |
+|---|---|
+| an open question ("what should we add next?", "plan the next update", a gap with no cause known) | every step |
+| a scoped ask ("five boss ideas", "a new item for the shop") | step 1, take the kind as given and name the gap it should serve in one line, then steps 4 and 5 inside that kind (8 or more ideas, two generators), and answer with the survivors as one-liners plus your pick. cards and kill tests only for what the user accepts |
+| one idea the user already has ("should we add fishing?") | step 1, then steps 5 to 7 on that idea: the gates, the scorecard, a card, its kill test |
+
+at every size the gates in step 5 run in full. an idea that breaks a standing rule, the theme or compliance is cut whoever proposed it, with the reason said plainly.
 
 ## 1. read the game
 
@@ -45,13 +55,13 @@ look outward before inventing. read [sources.md](sources.md) before researching:
 - for each reference, name why it works with the design lenses (`roblox-plan`): its focal point, its rhythm, its landmark ring.
 - a specific feature, item or zone from a reference game that an idea builds on gets a reference sheet (`roblox-plan` references.md): its details, what is good and bad about it, and what changes in this game.
 
-done when the doc lists at least five references or theme sources, each with the one idea worth taking from it.
+done when the doc lists at least five references or theme sources, each with its strength (strong, medium, weak) and the one idea worth taking from it.
 
 ## 4. remix
 
 generate wide before judging. read [generators.md](generators.md) for the generators: loop-step attach, motivation fill, verb by noun, existing kind plus a field, twists, theme mining, context and zone variants.
 
-done when there are at least 15 one-line ideas from at least four generators, none of them judged yet. a list from one generator is one idea written fifteen ways.
+done when there are at least 15 one-line ideas from at least four generators and at least four content kinds, each tagged with its generator, none of them judged yet. a list from one generator is one idea written fifteen ways.
 
 ## 5. fit check
 
@@ -75,11 +85,11 @@ done when every card answers every field. an empty field is an unexamined risk.
 
 before any real build, run each card's kill test: a greybox in one zone, a config-only variant on an existing kind, or a paper walkthrough with the user ("you join, you see X, you press Y"). use the `prototype` skill when it is available.
 
-done when each card has a result: keep, change, or kill, with what was seen.
+done when each card has a result: keep, change, or kill, with what was seen. a test nobody ran is written as "not run", and its card goes to the user as untested.
 
 ## 8. hand off
 
-- show the user the cards with your recommended pick and why.
+- show the user the cards with your recommended pick and why, and what each costs to build next to what it is expected to move (the gap's number).
 - accepted cards go to `roblox-plan`, which breaks them into pieces in `pieces.md`. the first piece is a **slice** of the content, played before it widens.
 - rejected and parked ideas go to `backlog.md` with the reason, so the same idea is not pitched again next week.
 - the exploration doc stays in `docs/game/explore/<topic>.md`.

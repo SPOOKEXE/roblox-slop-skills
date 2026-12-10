@@ -2,22 +2,17 @@
 
 syncing vfx with animation, sound, camera and gameplay. code: [artifacts/ability-timeline.luau](artifacts/ability-timeline.luau).
 
-## beat order
-
-1. anticipation: warning, charge, target mark, aim line.
-2. travel or build: projectile, wave, beam, trail.
-3. impact: flash, sparks, shake, sound, damage frame.
-4. resolution: knockback, lingering field, smoke, fade, cleanup.
-
-the gameplay read comes first. the player always knows when the hit lands and when the danger is over.
+the beats (anticipation, travel or build, impact, dissipation) and the beat sheet are in SKILL.md. this file hangs them on the animation, so the player always knows when the hit lands and when the danger is over.
 
 ## the animation drives the timeline
 
-- the animation owns the timing. vfx, sound and hit frames hang off its markers (`AnimationTrack:GetMarkerReachedSignal`), never off separate `task.wait` chains that drift from the animation.
+- the animation owns the timing. vfx, sound and hit frames hang off its markers (`AnimationTrack:GetMarkerReachedSignal`). a separate `task.wait` chain drifts from the animation the first time the frame rate dips.
+- the beat sheet times become the marker positions in the clip. when a time changes, move the marker, and the effect follows.
 - standard marker names across all abilities, agreed with `roblox-animation`: `Windup`, `Release`, `Hit`, `TrailOn`, `TrailOff`, `End`. one vocabulary means one timeline module plays every ability.
 - every cue also has a fallback time. if the marker never fires (missing from the clip, animation not loaded, track not owned by the experience owner), the fallback fires it, so effects never stall. log the fallback, it means the clip is wrong.
 - a cue fires once: whichever of marker or fallback comes first.
-- the track stopping before `End` means cancelled: pending cues are dropped, streams are disabled, active layers fade out fast (0.1s), connections disconnected. the cancel variant is part of the ability, not an afterthought.
+- the track stopping before `End` means cancelled: pending cues are dropped, streams are disabled, active layers fade out fast (0.1s), connections disconnected. the cancel variant is part of the ability and has its own line on the beat sheet.
+- an effect with no animation (a trap, a pickup, a world event) runs the same timeline with no track, every cue on its fallback time.
 - the timeline speeds up with the track. read `track.Speed` for fallback times, so attack-speed buffs keep vfx in sync.
 
 ## sync on the impact frame
@@ -25,15 +20,17 @@ the gameplay read comes first. the player always knows when the hit lands and wh
 on `Hit`, in the same frame:
 - core flash and spark burst at the contact point
 - impact sound (see `roblox-audio`)
-- hitstop: the attack track and the impact emitters freeze together (`AdjustSpeed(0)` on the track, `TimeScale = 0` on the emitters), then resume. numbers in `roblox-polish`.
+- hitstop: the attack track and the impact emitters freeze together (`AdjustSpeed(0)` on the track, `TimeScale = 0` on the emitters), then resume. numbers in `roblox-polish` feel.md.
 - hit flash on the victim (a Highlight) and the camera kick
 - damage numbers in the ui
 
-a whoosh sound starts 1 to 2 frames before the swing peak. a trail turns on at `TrailOn` and off at `TrailOff`, never left on outside the swing.
+the contact point comes from the hit test (the raycast or overlap result), so sparks sit on the surface that was struck and fly along its normal. the victim's root position is a fallback only.
+
+a whoosh sound starts 1 to 2 frames before the swing peak. a trail turns on at `TrailOn` and off at `TrailOff`, so it draws only inside the swing.
 
 ## camera
 
-- not every hit shakes. light hits get none or the discrete kick in `roblox-polish`, slams and explosions get trauma shake (`roblox-gameplay` camera.md and its camera-shake artifact).
+- camera feedback is sized to the hit. light hits get none or the discrete kick in `roblox-polish` feel.md, slams and explosions get trauma shake (`roblox-gameplay` camera.md and its camera-shake artifact).
 - shake only for the caster and players near the impact, scaled down with distance. each client shakes itself from the event.
 - fov punch and shake respect the reduced motion setting (`GuiService.ReducedMotionEnabled`) and the game's own shake option.
 - an fov punch is one factor in the composed FOV, never a write that another system reads back. camera-attached effects (speed lines, screen-space particles) go in the render-step order table and bind after the last camera writer, or they lag a frame. both rules in `roblox-gameplay` camera.md.
@@ -48,10 +45,9 @@ speed reads from several small cues together, none of them alone:
 
 ## multiplayer
 
-- the caster plays the full sequence locally on input. the server validates and broadcasts, other clients play it from the broadcast. the caster ignores their own broadcast.
-- other clients start late. they skip to the beat matching `workspace:GetServerTimeNow() - startTime` and never replay a telegraph that already ended.
+who draws what, the event payload, late joiners and seeds are in SKILL.md (where effects run). for abilities, on top of those:
 - telegraphs that warn of damage play for everyone, at full length, from the reliable event. the server waits out the telegraph before applying damage, so a late client still gets its warning.
-- seeded randomness (`Random.new(seed)`) makes the bolt, shard spread and debris the same for every viewer.
+- the server's damage time is the telegraph's start time plus its length, sent in the event. clients grow the fill toward that server time, so every viewer's fill touches the rim on the damage frame.
 - check from three views: caster, victim, a third player. effects that only look right from the caster's camera fail.
 
 ## occurrence patterns
@@ -74,6 +70,8 @@ where an ability's effect starts:
 ## checks
 
 - step through frames with emitter `TimeScale` at 0.1 and the track speed at 0.1. flash, sound and damage land on the same frame.
+- the output shows no fallback warnings: every cue fired from its marker.
+- play the ability at 0.5x and 2x track speed: every cue still lands on its pose.
 - interrupt the ability at every beat (stun, death, respawn): nothing stays on.
 - ten players casting at once: still readable, still within budget.
 - friendly and enemy versions of the same ability are told apart by shape as well as color.

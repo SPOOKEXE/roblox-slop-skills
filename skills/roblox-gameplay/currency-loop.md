@@ -21,7 +21,7 @@ a currency loop is any system where the player earns currency from sources, spen
 | combat | kill enemies, bosses, waves, other players | pay on the server's kill confirm in the hit resolver. split by damage share. no pay from dummies, diminishing pay for spawn camping or farming one player |
 | territory | claim land, plots, zones or capture points that pay while held | the server owns ownership and capture timers. contested land needs a visible owner and a clear way to take it |
 | trade and sell | sell zones, orders, a market, player trades | prices from config or a server-side market. trades go through `roblox-platform` data.md |
-| time and social | daily rewards, playtime, friends or group boosts, codes | live-ops in `roblox-platform` live-ops.md. a bonus, never the main source. sized in minutes of earning (numbers) |
+| time and social | daily rewards, playtime, friends or group boosts, codes | live-ops in `roblox-platform` live-ops.md. a bonus on top of the main source, sized in minutes of earning (see numbers) |
 
 ## sinks
 
@@ -36,17 +36,18 @@ a currency loop is any system where the player earns currency from sources, spen
 ## numbers
 
 - costs grow faster than income, so each goal takes about the same or slightly longer than the last. geometric costs (1.15 to 1.5 per step) against income that grows by additions and a few multipliers.
-- simulate the whole curve in a pure test: time to each next purchase over a full run, with the starting and maxed player. no early step over about 2 minutes, no late step over the session length the game targets.
+- the curve test: simulate the whole curve in a pure test, time to each next purchase over a full run, with the starting and maxed player. no early step over about 2 minutes, no late step over the session length the game targets. combat and pacing numbers join the same table ([balance.md](balance.md)).
 - prestige: first one after 30 to 60 minutes of play. the bonus is about 10% income per prestige, or paid in a prestige currency spent on permanent upgrades.
 - show large numbers abbreviated (1.2K, 3.4M, 5.6B) with a rate (+120/s). doubles stay exact only up to 2^53, so very late economies store a mantissa and exponent, or cap values.
 - free rewards (playtime, daily, codes, quest payouts) are sized in minutes of the player's current earn rate, never flat values. flat values get outrun by the core source and retuned forever. include them in the curve test.
 - multiple currencies only when each has a job: a soft currency earned everywhere, a prestige or event currency, and a premium one sold for Robux. more than three confuses.
+- a live game watches earned against spent per currency per day (`roblox-platform` live-ops.md economy events). earning that outruns spending for a week means the sinks stopped scaling.
 - one name per currency, the same in ui, quests, toasts and code. "Coins" in the hud and "Gold" in a quest reads as two currencies.
 - player levels: tune the XP curve and the level gates together in the curve test. a flat XP curve against gates at 2, 3 and 5 hits every gate in the first minutes and then nothing.
 
 ## unlocks as data
 
-- every unlock is config: cost and currency, requirements, prestige needed, and its effects (artifact). buttons, shop rows and tree nodes are generated from it, not placed by hand.
+- every unlock is config: cost and currency, requirements, prestige needed, and its effects ([artifacts/unlock-tree.luau](artifacts/unlock-tree.luau)). buttons, shop rows and tree nodes are generated from it, not placed by hand.
 - an effect adds to or multiplies one source (`Passive`, `Click`, `Kill`, `Territory`), so one tree drives every kind of loop.
 - validate the tree in a test: no unknown requirements, no cycles, every item reachable.
 - an unlock shows when its requirements are owned. the server checks them again at buy time.
@@ -81,16 +82,17 @@ a currency loop is any system where the player earns currency from sources, spen
 
 ## the first 5 minutes
 
-- the game is fun within 5 minutes, ideally the first minute. short, mid and long goals are visible from the start (next buy, next area, the prestige or big unlock).
+- the first-minute targets are in SKILL.md. by minute 5 the player has bought something, seen it make them stronger, and can see the short, mid and long goals (next buy, next area, the prestige or big unlock).
 - early XP thresholds are low, so the first levels land in the first minutes.
 - the onboarding chain follows the loop in order, one step per loop action, each with the item's icon and a payout that ramps (e.g. place, install, plant 5, add 3, harvest 10, sell 10, paying 50 rising to 150).
 - the starting bag holds everything the first producer needs, so the first loop never stalls on space.
-- the tutorial ends on a designed moment of joy (a big first sale, a rare drop, a level-up burst), not a fade out.
+- the tutorial ends on a designed moment of joy: a big first sale, a rare drop, a level-up burst.
 
 ## tutorial
 
-- tutorial steps are server state. the client shows them, never advances them.
-- tutorial steps never grant rewards. rewards come from the real action the step teaches, through `Grant`.
+- tutorial steps are server state. the server advances them, the client shows them.
+- rewards come from the real action a step teaches, through `Grant`. the step itself pays nothing.
+- a returning player skips it: the tutorial state is saved, and a rejoin resumes at the current step.
 - every gated system says why it is locked and when it unlocks. a silent dead button is a bug.
 
 ## where paid items attach
@@ -111,7 +113,7 @@ a currency loop is any system where the player earns currency from sources, spen
 for games where each player builds on their own space (plots, land claims, bases):
 - one owner per plot. claim on join (first free plot), by touching a claim pad, or by capture. release and reset on leave.
 - every buy and placement checks that the plot belongs to the player.
-- show other players' bases for social proof, never let them use another owner's buttons.
+- other players' bases are visible for social proof, and their buttons answer only to the owner.
 - placement on the plot: [placement.md](placement.md).
 
 ## edges

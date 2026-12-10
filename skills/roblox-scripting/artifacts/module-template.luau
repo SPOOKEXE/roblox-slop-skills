@@ -2,7 +2,8 @@
 -- ModuleName: one line on the module's one job.
 -- public: DoMainThing, Init, Start. everything else is private.
 
-local Config = {
+-- runtime switches, both off by default. tuning numbers go in a frozen config module, not here.
+local Flags = {
 	Debug = false, -- prints major branches
 	Profile = false, -- wraps expensive paths in MicroProfiler labels
 }
@@ -12,22 +13,22 @@ export type Thing = {
 }
 
 local Module = {}
-Module.Config = Config
+Module.Flags = Flags
 
 local function log(...: any)
-	if Config.Debug then
+	if Flags.Debug then
 		print("[ModuleName]", ...)
 	end
 end
 
 local function profileBegin(label: string)
-	if Config.Profile then
+	if Flags.Profile then
 		debug.profilebegin(label)
 	end
 end
 
 local function profileEnd()
-	if Config.Profile then
+	if Flags.Profile then
 		debug.profileend()
 	end
 end

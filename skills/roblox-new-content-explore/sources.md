@@ -46,7 +46,7 @@ the players already in the game say what is missing, mostly through behaviour.
 ## the platform
 
 new engine and platform features are content in themselves, and the first games to use one well get noticed.
-- the Roblox creator roadmap, devforum announcements and release notes (`roblox-engine` docs section).
+- the Roblox creator roadmap, devforum announcements and release notes (`roblox-engine` references).
 - new features change what content is possible: a new physics, avatar, audio or ui capability, a new way to sell or trial.
 - check the current docs before designing on a feature; dates and limits change every few months.
 

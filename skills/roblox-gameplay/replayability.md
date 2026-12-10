@@ -55,7 +55,7 @@ pick 3 to 5 the game serves, write them in the game notes, and give each a featu
 
 ## social hooks
 
-- compact maps where players see each other. no solo instances that split friends into separate copies of the world.
+- compact maps where players see each other. friends stay in one shared copy of the world.
 - co-op goals (shared bosses, server-wide targets), trading, parties that join and teleport together.
 - leaderboards in three windows: daily, weekly, all-time. a new player can top a daily board, never an all-time one.
 - veterans can gift newcomers (spare items, a starter boost), so experienced players have a reason to help.
@@ -65,8 +65,8 @@ pick 3 to 5 the game serves, write them in the game notes, and give each a featu
 new content ideas, from the gap to tested idea cards: `roblox-new-content-explore`.
 - build reusable systems first (a zone kind, an enemy kind, an event kind), then make content as data on them.
 - cheap variants: recolours, new item sets on an existing system, remixed layouts. most of a drop should be these.
-- never build a new system inside a cadence release. ship the system early behind a flag, then fill it with content drops.
-- do not let most players finish a drop at once. gate part of it by progress or time, so the next drop lands before the last one is done.
+- a cadence release carries content only. a new system ships early behind a flag, then content drops fill it.
+- gate part of each drop by progress or time, so the next drop lands before most players finish the last one.
 - weekly fixed drops spike play but go stale without depth: each drop needs something to chase for weeks, not an afternoon.
 
 ## edges

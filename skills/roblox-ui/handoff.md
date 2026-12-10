@@ -15,7 +15,7 @@ the approved mockup is the reference, and the port must match it side by side. m
 
 - frames built with auto layout and components, with a variant per state.
 - layer and component names match the code: "Button/Primary/Pressed", "ShopItem/Rare". consistent names let a converter or an agent map them. "button v3 final" does not.
-- tokens as figma variables, exported as json into the theme module. never retype tokens from a screenshot.
+- tokens as figma variables, exported as json into the theme module, so no value is retyped from a screenshot.
 - only fonts that exist in roblox. a font with no roblox match blocks the port.
 - review the mockup with whoever ports it before building: can every part be made from existing components? list what is missing.
 
@@ -42,21 +42,27 @@ when an image model or html generator makes the mockup:
 | constraints (left, center, right, scale) | AnchorPoint + Position Scale 0 / 0.5 / 1, or Scale size |
 | corner radius | UICorner |
 | stroke inside / center / outside | UIStroke BorderStrokePosition Inner / Center / Outer |
-| drop shadow | UIShadow (boxes only) or a 9-sliced shadow image |
+| drop shadow | UIShadow (Mode Text for a text shadow) |
+| inner shadow | UIShadow with Inset on |
 | background blur | not available on ui. bake it into an image, or blur the world with a Lighting BlurEffect behind a scrim |
 | linear gradient | UIGradient (Rotation, Color and Transparency sequences) |
+| radial or angular gradient | UIGradient Type Radial, Elliptical or Conical |
 | layer opacity on a group | CanvasGroup GroupTransparency (static panels only) |
 | text style | FontFace + TextSize token + LineHeight |
 | letter spacing | none. pick a font that does not need it |
 | ornate frame or textured panel | ImageLabel with 9-slice |
 | component variants and states | component state in code, or StyleRule ":Hover" / ":Press" / ":NonInteractable" |
+| hover and press transitions | tweens from the theme's motion tokens, or StyleRule:SetPropertyTransition |
+| key or button hint | InputActionLabel bound to the action |
+| player avatar | ImageLabel with an `rbxthumb://type=AvatarHeadShot` url |
+| 3D item preview | ViewportFrame with its own camera |
 | prototype links | menu stack open, close and back calls |
 
 ## assets
 
 - export at 2x the largest on-screen size, as png.
 - 9-slice frames: write each SliceCenter rect (in pixels) next to the asset id.
-- icons share one grid (e.g. 64 px with 4 px padding), one stroke weight and one light direction.
+- icons export on one grid (e.g. 64 px with 4 px padding), white on transparent where they are tinted in code with ImageColor3.
 - sprite sheets keep 2 px transparent gutters between cells.
 - keep every asset id in one assets module, never inline in screens.
 

@@ -1,58 +1,76 @@
 ---
 name: roblox-gameplay
-description: Design Roblox gameplay systems such as combat, controls, camera, movement, interaction, building placement, currency loops (tycoons, simulators, idle, clicker), round-based events and leaderboards, npcs, economy, quests, progression, replayability, spawning, weather and zones. Use when designing or reviewing how a Roblox game plays, or planning any gameplay system, including ones not listed here.
+description: Gameplay design for Roblox, how a game or system plays. Covers the core loop, combat and enemy ai, controls, camera, movement, interaction, zones, placement, economy and currency loops (tycoon, simulator, idle, clicker), quests and onboarding, rounds and leaderboards, replayability, difficulty and balance. Use when designing, tuning or reviewing any gameplay system or its numbers, including a system not listed here.
 ---
 
 # roblox-gameplay
 
-how a system plays. the code for it follows `roblox-scripting`, security and data rules are in `roblox-engine`.
+how a system plays: what the player does, what answers, what it costs and why they do it again. the code follows `roblox-scripting`. server authority and remote rules are in `roblox-engine`, saving and selling in `roblox-platform`.
 
 a game or mechanic named as a reference is expanded like any other (`roblox-plan` references.md): the loop, the first minute, the controls, the feedback, the moment players talk about, judged good and bad, then rebuilt in this game's theme.
+
+## order of work
+
+1. name the loop. the core loop is one sentence: the verb, the reward, and what the reward buys back into the verb ("mine ore, sell it, buy a pick that mines faster"). a system names the layer of that loop it feeds: seconds, minutes or days. done when the sentence is in the plan and every system has a layer. a system that feeds none is cut or rethought.
+2. write the system sheet, one line each:
+   - the verbs: what the player presses, and what answers within 0.1 s.
+   - the targets: seconds per action, minutes per goal, time to kill ([balance.md](balance.md)).
+   - the state it adds, and the one owner of each piece.
+   - failure: what the player loses, and how fast they are back in play.
+   - the landmark ring: every supporting piece it arrives with.
+   - the edge players it must survive (see principles).
+   - every reward source, and what the server checks before paying.
+
+   done when no line is blank. a blank is a question for the user, asked with a recommended answer.
+3. greybox it and play it. placeholder art, real inputs, real numbers from config. done when the loop runs start to finish in a playtest and the feel numbers have had one tuning round.
+4. run the balance pass on one table ([balance.md](balance.md)). numbers typed in while building are placeholders until then.
+5. check it against done, below.
 
 ## principles
 
 - depth layers: moment-to-moment play (seconds), session goals (minutes), long-term progression (days). every system says which layer it feeds.
-- one focal point: one core loop that everything else supports. a system that supports nothing gets cut or rethought.
+- one focal point: one core loop that everything else supports.
 - leading lines: quests, paths, rewards and npc behaviour pull the player toward the next thing to do.
 - rhythm: pacing alternates tension and rest (fight, loot, safe zone, fight). rewards land at a steady, slightly rising rhythm.
 - every light has a source: every reward, death, drop and price has a cause the player can see and understand.
 - warm against cool: tense moments against safe moments. a safe zone feels safe because danger exists elsewhere.
 - landmark ring: a main feature arrives with its supporting pieces (a boss brings its arena, intro, music, telegraphs, rewards, retry flow, leaderboard).
-- edges hold detail: first-time players, rejoining players, reconnecting players, players at max level, players with nothing, and exploits at every reward source.
-- clusters of mixed size: enemy waves, loot drops and rewards mixed in size and rarity, never uniform.
-- nature rules: spawns, weather, prices and difficulty follow rules tied to the world state (time, location, player count, progress), stored as config.
+- edges hold detail: first-time players, rejoining players, reconnecting players, players at max level, players with nothing, a solo player on an empty server, and exploits at every reward source.
+- clusters of mixed size: enemy waves, loot drops and rewards mixed in size and rarity.
+- nature rules: spawns, weather, prices and difficulty follow rules tied to the world state (time, location, player count, progress), stored as config. new content is a new row.
 - level of development locks facts: the core loop is locked and fun with placeholder art before content is made for it.
-- pacing has numbers: target minutes per stage and hours to the end of the content, set in the plan. without them pacing comes out far too short.
-- balance is its own pass: enemy damage and health, prices and income in one table, scaled against the player's stage. numbers typed in while building content are placeholders.
 
-## combat systems
+## the first minute
 
-combat comes in many shapes: action melee, shooters, tower defense, turn-based, pvp arenas, wave survival. the resolver and server checks apply to all of them; guard, parry and poise only where the design has them.
-- every damage source (basic attacks, skills, boss patterns, area zones) goes through one hit resolver, in a fixed order:
-  1. alive and hostile (team, pvp rules, safe zones)
-  2. invulnerability frames and perfect evade
-  3. guard, parry, shields, armor
-  4. damage
-  5. poise or stagger
-  6. hit reaction
-  7. confirm to clients (and any reward, through the economy's `Grant`)
-  
-  skip the steps the game does not have, keep the order. an attack that skips the resolver also skips every defence.
-- with enemy crowds, attack tokens cap how many enemies attack one player at once. the rest circle and wait.
-- in action combat, players have poise too, so groups of enemies cannot flinch-lock them.
+- the player does the core verb within about 15 s of spawning, gets the first reward inside the first minute and makes the first purchase or upgrade within about 3 minutes.
+- the spawn faces the first thing to do, in sight and a few seconds' walk away.
+- teach by doing: one instruction on screen at a time, each cleared by the player doing it. the first input comes before any wall of text or long cutscene.
+- the onboarding chain, tutorial rules and the first 5 minutes of a currency loop: [currency-loop.md](currency-loop.md).
+
+## failure and loss
+
+- failing costs time. banked progress stays: the player loses the unbanked part of a run, a streak or a position, and keeps what was saved.
+- back in play within about 5 s: respawn at a checkpoint or the nearest safe spot (`Players.RespawnTime` defaults to 5), close enough that the walk back is under about 15 s.
+- every death names its cause: what hit the player, from where. an unexplained death reads as a bug.
+- a waiting player has something to do: spectate, a next-round countdown, a shop. waits stay under about 10 s outside round modes.
+- every state has a way forward: a player with no currency, no tool, no ammo or a stuck character can still earn or reset, and a reset costs no banked progress.
+- dropping items on death belongs to modes built around it (extraction, open pvp), stated before the player enters.
+- repeated failure eases in the open, and difficulty rises as a sawtooth ([balance.md](balance.md)).
+
+## combat
+
+- every damage source goes through one hit resolver in a fixed order: alive and hostile, invulnerability, guard, damage, poise, reaction, confirm. a new damage source is a new caller, so it inherits every defence.
 - telegraphs and hit tests call the same geometry function, so the red zone is exactly the hit zone.
-- bosses are data: phases by health fraction, attack recipes drawn from the shared skill registry, and a selection mode. a stunned boss is interrupted between recipe steps.
-- an input buffer holds a few early presses. a press into a full buffer replaces the last one.
-- soft targeting scores `distance * (2 - dot)`, preferring targets in front over targets that are merely close.
-- timed states (hitstun, stagger, knockdown) have priorities: higher replaces lower, and knockdown is never refreshed, only outranked.
+- enemies commit to a target, leash home, and reset when they cannot reach the player.
+- [combat.md](combat.md): read when designing anything that deals damage: the resolver steps, attack shape, defence options, enemy behaviour and aggro, bosses, pvp and co-op fairness, the test arena.
 
 ## controls and camera
 
 - actions are named by intent (Dash, Interact), bound per device through the Input Action System, and reachable on keyboard, gamepad and touch. input only sends intent; the server decides.
 - one owner per shared value: one modifier stack sets WalkSpeed, one mode switcher owns the camera, one state owner says stunned or dashing.
 - feel is numbers tuned in a playtest: walk 16, sprint 24, coyote time and jump buffer 0.1 s, dash 50 studs/s for 0.15 s.
-- camera and haptics are local presentation. shake and rumble respect reduced motion and a settings toggle, and are never the only signal.
-- [input.md](input.md): read when adding controls, touch or gamepad support, rebinding, or haptics.
+- camera and haptics are local presentation. shake and rumble respect reduced motion and a settings toggle, and always pair with a visual and a sound.
+- [input.md](input.md): read when adding controls, touch or gamepad support, input glyphs, rebinding, or haptics.
 - [movement.md](movement.md): read when tuning walk, jump and sprint, adding movement abilities, or using the Character Controller Library.
 - [camera.md](camera.md): read when building camera modes, cutscenes, spectate, handovers between cameras, or shake.
 
@@ -66,7 +84,7 @@ combat comes in many shapes: action melee, shooters, tower defense, turn-based, 
 
 ## zones and context
 
-a zone is a named area that changes rules and presentation together: home base, shop, safe zone, a danger ring, a boss arena, a biome. read from one module ([artifacts/zones.luau](artifacts/zones.luau)).
+a **zone** is a named area that changes rules and presentation together: home base, shop, safe zone, a danger ring, a boss arena, a biome. read from one module ([artifacts/zones.luau](artifacts/zones.luau)).
 - the server asks the zone before any zone-only action. the client tracks the player's zone, and every layer watches it.
 - each layer keys its own config by zone name:
   - hud panels and prompts (`roblox-ui`)
@@ -75,10 +93,10 @@ a zone is a named area that changes rules and presentation together: home base, 
   - camera mode, input actions, footstep sounds
   - spawn tables, enemy level, weather, drop rates
 
-  a new zone is one row per layer, not new code.
-- a zone-only control is hidden outside its zone and refused by the server outside it. hiding alone is not a rule, and a refusal alone is a dead button.
-- overlaps resolve by priority (an arena inside a biome). changes fade (music crossfade, a light tween over 1 to 2 s), and a new zone must hold for a moment before it counts, so walking a border never flickers.
-- the same watch pattern fits every context state: round phase, day or night, menu open, in a vehicle, carrying something. presentation reads the state and never keeps its own copy.
+  a new zone is one row per layer, with no new code.
+- a zone-only control is hidden outside its zone and refused by the server outside it. it needs both: hiding alone is not a rule, and a refusal alone is a dead button.
+- overlaps resolve by priority (an arena inside a biome). changes fade (music crossfade, a light tween over 1 to 2 s), and a new zone must hold for a moment before it counts, so walking a border stays steady.
+- the same watch pattern fits every context state: round phase, day or night, menu open, in a vehicle, carrying something. presentation reads the state and the state has one owner.
 - danger reads from the world before combat does: darker light, thicker fog, denser growth, tenser music and weather deeper in.
 - an environmental gate (dark, cold, toxic) opened by an upgrade (a lamp, a coat, a filter) makes progress felt. leave slack: an under-geared player can still push in at higher risk. hard locks are for story beats.
 
@@ -87,6 +105,12 @@ a zone is a named area that changes rules and presentation together: home base, 
 - earn from sources, spend at sinks, spending makes sources stronger. tycoons, simulators, idle and clicker games are this loop as the core. sources vary: passive generators, production chains, clicks, kills, territory, trade.
 - unlocks are config with effects per source, buy checks run at buy time, every earn goes through one server `Grant`, physical drops are presentation.
 - [currency-loop.md](currency-loop.md): read when designing any earn and spend system, unlock tree, prestige, owned plot, random rewards, collections, quests, daily quests, onboarding, a tutorial, or where passes attach to the loop.
+
+## balance and difficulty
+
+- every number a player feels has a written target (time to kill, hits to die, minutes per goal, minutes per stage, hours of content), and the number is derived from the target. pacing with no target comes out far too short.
+- one balance table holds every stage side by side, and a test keeps the felt values inside their bands for the starting and the maxed player.
+- [balance.md](balance.md): read when writing or tuning any number a player feels, planning pacing, hunting a dominant strategy, setting drop rates, or when a playtest says too easy, too hard or grindy.
 
 ## replayability
 
@@ -103,13 +127,23 @@ a zone is a named area that changes rules and presentation together: home base, 
 - the client ghost and the server call the same fit check, so green always means placeable. the client sends grid cells, never a CFrame.
 - [placement.md](placement.md): read when building build modes, base editors or purchase previews.
 
-## test arena
-
-build a test area into the place: dummies of each enemy type that never die, refill health, walk home and grant no rewards, plus one dummy that attacks so defence can be practised. debug commands spawn and reset them.
-
 ## done
 
-done = a playtest log showing the core loop works start to finish, plus the edge players tested (new, rejoining, maxed out, broke), the loop played gamepad-only and touch-only, and every reward source checked against the exploit tests in `roblox-scripting`.
+done = a playtest log with each check below that applies, each with its evidence (`roblox-verify`):
+- the core loop played start to finish, with the time to the first verb, first reward and first purchase measured against the first minute.
+- each edge player played: new, rejoining mid-progress, maxed out, with nothing, alone on a server.
+- the loop played gamepad-only and touch-only.
+- every number in config, with a target, and the measured values inside their bands ([balance.md](balance.md) done).
+- every reward source checked against the exploit tests in `roblox-scripting`: spam, replay, wrong place, wrong state, and it pays once.
+- every gated or zone-only control: hidden where it does not apply, refused by the server there, and says why when locked.
+- death and failure: the cause is shown, the player is back in play inside the target, and banked progress is intact.
+- per system, where the game has it:
+  - combat: [combat.md](combat.md) done.
+  - currency loop: the curve test and the unlock tree validation pass, a double buy charges once, a rejoin rebuilds the base before any buy.
+  - rounds: two clients show the same round and timer, a late joiner sees the live timer, and a score for any round but the live one is refused.
+  - placement: every green ghost is accepted by the server, and non-integer, NaN and out-of-range requests are refused.
+  - interaction: the test list in [interaction.md](interaction.md) passes.
+  - camera and movement: the same feel at 30 and 240 fps, and the active camera mode and input context come back after a respawn.
 
 ## artifacts
 

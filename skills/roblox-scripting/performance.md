@@ -6,7 +6,7 @@ hot paths (per frame, per projectile, per npc, per packet) are tuned and measure
 
 no optimisation without a number before and after, taken the same way.
 - MicroProfiler (Ctrl+F6, or the dev console on a device): where the frame goes. wrap each system's per-frame work in `debug.profilebegin("Combat.Step")` / `debug.profileend()` so it shows as a named bar. labels are fixed strings (a built string allocates every frame), and every `profilebegin` has a `profileend` on every path, including early returns.
-- Script Profiler (dev console): cpu time per function. native functions show `<native>`.
+- Script Profiler (dev console): cpu time per function, recorded for Client or Server. it samples at 1 kHz by default, so pick 10 kHz for short functions. native functions show `<native>`.
 - Luau heap (dev console): memory snapshots. take one, run a round (join, play, leave), take another, compare. `debug.setmemorycategory("Inventory")` at the start of a system's thread files its allocations under that name.
 - micro benchmarks: [artifacts/bench.luau](artifacts/bench.luau) runs two versions alternately with warmup and reports medians. pure code can run it in lune, engine code in a Studio playtest. final numbers come from a playtest, never the edit-mode command bar.
 
@@ -32,8 +32,9 @@ no optimisation without a number before and after, taken the same way.
 - build a table with all its fields in one constructor and keep the same fields for its whole life. do not mix array and dictionary use in one hot table.
 - `__index` points at the class table, not a function, so method lookups stay cached.
 - string building in a loop: collect pieces in an array and `table.concat` once, or write into a buffer. `..` in a loop copies the whole string every time.
-- do not localise builtins (`local floor = math.floor`) for speed. builtins are already fast. `getfenv`, `setfenv` and `loadstring` turn those fast paths off for the whole script.
-- do not write attributes or fire remotes every frame. send changes, at a fixed rate, batched (see `roblox-engine`).
+- call builtins by their full name (`math.floor(x)`). they are already fast paths, and a local alias gains nothing. `getfenv`, `setfenv` and `loadstring` turn those fast paths off for the whole script.
+- an `assert` with a built message (`` assert(ok, `bad cell {x},{y}`) ``) builds that string on every call, pass or fail. in a hot loop write `if not ok then error(...) end`, so it is only built on failure.
+- attributes and remotes carry changes only, at a fixed rate, batched (see `roblox-engine`). a per-frame write replicates every frame.
 
 ## numbers and packed data
 
@@ -44,12 +45,21 @@ no optimisation without a number before and after, taken the same way.
 
 ## native codegen
 
-- `--!native` on line 1 compiles every function in a script to machine code. `@native` before a function compiles only that function. per the docs it applies to server scripts.
+- `--!native` on line 1 compiles every function in a script to machine code. `@native` before a function compiles only that function, and not the functions defined inside it. it runs on the server, and on the client only on Android devices: everywhere else the same code is interpreted, so client hot paths cannot lean on it.
 - good fits: numeric loops, buffer work, vector math, procedural generation, grid pathfinding, custom physics or hit checks.
 - poor fits: code that mostly calls roblox apis, cold code, every script "just in case". native code costs compile time at server start, memory, and counts against a per-experience size limit.
 - annotate parameters, especially `Vector3` ones. without types the compiler guesses table and adds checks.
 - things that drop a function back to the interpreter: `getfenv`/`setfenv`, calling a typed function with the wrong type, a breakpoint inside it.
 - measure with and without in the Script Profiler. `debug.dumpcodesize()` in the command bar (server view) lists native code size per script against the limit.
+
+## parallel luau
+
+for heavy work that splits into independent pieces: many npc paths, chunk generation, batches of raycast checks. it costs a restructure, so reach for it after the algorithm and the hot path rules, with a profiler number that still misses budget.
+- scripts run in parallel only under an `Actor`, and only after `task.desynchronize()` or inside a `signal:ConnectParallel(...)` callback. `task.synchronize()` returns to the serial phase.
+- in the parallel phase, read and compute only. writing instance properties and calling most engine methods is blocked: each api member has a thread safety tag in the reference, and no tag means unsafe. collect results, `task.synchronize()`, then write.
+- `require` is not allowed while desynchronized. require everything at the top, in the serial phase.
+- actors share nothing. send work in with `Actor:SendMessage(topic, ...)`, received by `BindToMessage` or `BindToMessageParallel`, and share big data through a `SharedTable`.
+- cut actors by unit of work (one per npc, one per chunk worker). more small actors balance across cores better than a few big ones, and a long unyielding job still stalls the frame even in parallel.
 
 ## memory
 

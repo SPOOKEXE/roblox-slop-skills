@@ -1,6 +1,6 @@
 ---
 name: roblox-orchestrate
-description: Run a Roblox game build end to end across agents. Use when the user asks for a Roblox game, map, or system that spans more than one domain (scripting, building, modeling, ui, vfx, animation, audio, data), or asks to plan, dispatch, or track Roblox work across sessions.
+description: Orchestrate a Roblox game build across agents and sessions - plan it, split it into pieces, brief domain agents, check their evidence, link the results. Use when the user asks for a Roblox game, map or system that spans more than one domain (scripting, building, modeling, ui, vfx, animation, audio, data), or asks to plan, dispatch, resume or track Roblox work across agents or sessions.
 ---
 
 # roblox-orchestrate
@@ -9,25 +9,36 @@ you run the build: plan it, split it into **pieces**, hand pieces to domain agen
 
 attach [GLOSSARY.md](GLOSSARY.md) to every brief, so every agent reads the terms the same way.
 
-- [process.md](process.md): read when a person is steering the build, when asks start to sprawl, or when several sessions share one Studio. soft guidelines on slices, prompts, feedback, shared Studio and cost.
+- [process.md](process.md): read at the start of any session a person steers, when asks start to sprawl, or when several sessions share one Studio. what tends to go wrong and what works: slices, prompts, feedback, sessions, cost.
 
 ## flow
 
-1. read the **game notes** (`docs/game/` in the project). if they do not exist, create them (see below).
-2. plan with `roblox-plan`: grill the user, write the core loop and its numbers, the **style brief**, and the piece graph in `pieces.md`. done when the plan's **frontier** is empty.
-3. build the first slice: the smallest playable version of the core loop in one zone, greyboxed, played by the user. widen only after that.
-4. dispatch every piece on the build frontier (all blockers done), in parallel, each with a brief (see below).
+1. read the **game notes** (`docs/game/` in the project). none yet: create them from the templates (see game notes). resuming: read `pieces.md`, `feedback.md` and `decisions.md`, and say back in three lines where the build stands and what the frontier is. done when you can name the current **slice**, the frontier and every open feedback item.
+2. plan with `roblox-plan`: grill the user, write the core loop and its numbers, the **style brief**, and the piece graph in `pieces.md`. done when the plan's **frontier** is empty and the user has agreed to the plan.
+3. build the first slice: the smallest playable version of the core loop in one zone, greyboxed. done when the user has played it and said what to keep. widen only after that.
+4. dispatch every piece on the build frontier (all blockers done), in parallel across owned areas, each with a brief (see the brief). done when every frontier piece has an owner in `pieces.md` or a written reason it waits.
 5. each piece climbs the polish ladder in `roblox-polish`. at every **ladder step** it is checked by `roblox-verify` and scored by `roblox-critic`, until it meets the **done bar** for its **polish tier**.
 6. when two pieces that link are done alone, link them and run the linked tests (e.g. skills system + combat system: each tested alone first, then a set of tests for what only the pair can do).
-7. update the game notes after every piece and at the end of every session.
+7. update the game notes after every piece and at the end of every session. done when a fresh session could continue from the notes alone.
 8. show the user the hero tier shots and scores before calling a hero piece done.
 
-the build is done when every piece in `pieces.md` meets its done bar with evidence, and all linked tests pass.
+the build is done when every piece in `pieces.md` meets its done bar with evidence, all linked tests pass, and `feedback.md` has no open row.
+
+## when a piece comes back
+
+a subagent's "done" is a claim. before `pieces.md` changes:
+- read its evidence doc: the **status word**, the check table, the playtest block, the shots. open at least one shot and one log yourself; a report is the agent's summary, not the thing.
+- no evidence, or evidence older than its last change: the piece goes back with the missing check named. it is not marked done on the report alone.
+- check it stayed in scope: only its owned area changed, no new game nouns outside `words.md`, no new systems outside `systems.md`.
+- write the status that is true into `pieces.md` (a step number, never "done" before the done bar), and close the `feedback.md` rows it fixed with their evidence.
+- a piece that came back too big to finish is split into two solvable pieces, not sent back for a longer try.
+- a piece that fails the critic twice at one ladder step moves up a **model class** (picking models).
+- sending a piece back: the brief gains the critic findings, the shots, and what was already tried, so the next agent does not repeat it.
 
 ## keep asking
 
 - what goes where, and what needs redesign or more polish.
-- what says it is done but is not. treat every "done" from a subagent as a claim, and read its evidence (logs, test output, screenshots, scores) before marking the piece done in `pieces.md`.
+- what says it is done but is not.
 - what needs the user's decision. ask it with your recommended answer.
 - what future work can be prepared while current pieces build (research, references, kit standards).
 
@@ -38,14 +49,14 @@ one folder per game project, `docs/game/`. every agent reads it at the start of 
 - `shot-list.md`: the fixed camera positions per scene from `roblox-verify`.
 - `pieces.md`: every piece, its domain, what blocks it, its polish tier, its current ladder step and status.
 - `scores.md`: critic score tables per piece per round, so progress and stalls are visible.
-- `decisions.md`: user decisions and the reason behind each, one line each, plus the standing rules (hard rules the user states, such as "this zone is always dark").
+- `decisions.md`: decisions and the reason behind each, one line each, marked user or assumed, plus the standing rules (hard rules the user states, such as "this zone is always dark").
 - `backlog.md`: ideas parked during a slice, with who asked and why. read back at the end of each slice.
 - `feedback.md`: every playthrough or review note with an owner and a status, closed only with evidence.
 - `references/<piece>.md`: the reference sheet for each piece built from a reference.
 - `explore/<topic>.md`: content explorations from `roblox-new-content-explore`: the gap, research, ideas, fit table and idea cards.
 - `words.md`: the game's terms, one word per concept, so code, ui text and saves use the same names as the design.
 - `systems.md`: one row per system: what it does, the save keys it owns, its entry points (remotes, public functions), its folder. checked against the code at every piece review.
-- `evidence/<feature>.md`: a check | result table per feature, with honest caveats (simulator, not a device; lint not warning-free; baseline and final measured different things), plus the temporary test hooks that were removed.
+- `evidence/<piece>.md`: a check | result table per piece from `roblox-verify`, with the status word, honest caveats (simulator, not a device; lint not warning-free; baseline and final measured different things), and the temporary test hooks that were removed.
 
 ## repo agent guide
 
@@ -61,26 +72,29 @@ each game repo keeps an agent guide (AGENTS.md or CLAUDE.md) with the folder lay
 ## git
 
 - one change per commit. the subject says what and why (`trade: lock both inventories before the swap, stops a dupe`).
-- no checkpoint dumps ("before big change", "changes", "wip"). commit each finished piece of work as it lands.
-- never commit vendored packages, build output or generated files.
+- commit each finished piece of work as it lands, under a subject that names it. a checkpoint dump ("before big change", "changes", "wip") hides what changed.
+- each agent commits only the files it changed. other sessions' work in the tree is left alone.
+- vendored packages, build output and generated files stay out of commits.
 
 ## shared Studio
 
-- one Studio with several writing sessions collides. each session owns an area (a world region, a service like Lighting or Terrain, a script folder) and names it in `pieces.md`.
+one Studio with several writing sessions collides. three hard rules; the softer ones are in [process.md](process.md).
+- each session owns an area (a world region, a service like Lighting or Terrain, a script folder), named in the owner column of `pieces.md`. a session writes only inside its area.
 - the playtest is a lock: one session at a time, other writers pause. every writer holds before the user playtests.
 - work on the same region is serialized: structural changes (resize, move) first, dressing after.
 
 ## the brief
 
-every subagent brief carries:
+a brief is the only context a subagent has. gaps in it get filled with invented content. every brief carries ([artifacts/brief-template.md](artifacts/brief-template.md)):
 - the piece, its domain, its polish tier and its current ladder step.
-- what is in scope and what is not yet ("layout only, no props"). gaps in a brief get filled with invented content.
+- what is in scope and what is not yet ("layout only, no props").
 - the area it owns in Studio, and what it must not touch.
 - what blocks it and what it blocks.
 - the skills to load (see below) and the glossary.
-- the style brief, the reference images and their reference sheets (`roblox-plan` references.md). a reference without a sheet is expanded before dispatch.
+- the style brief, the standing rules, the reference images and their reference sheets (`roblox-plan` references.md). a reference without a sheet is expanded before dispatch.
 - its done criteria (the "done" section of its domain skill, see `roblox-verify`) and its done bar from `roblox-critic`.
-- where its evidence goes, and that it updates `pieces.md` and `scores.md` when finished.
+- on a second try: the critic findings, the shots, and what was already tried.
+- where its evidence goes, the status word it must report, and that it updates `pieces.md` and `scores.md` when finished.
 
 ## picking skills
 
@@ -94,6 +108,7 @@ before dispatching, look through the available skills and mcp tools, and name th
 - audio: `roblox-audio`, `roblox-engine`.
 - gameplay systems: `roblox-gameplay`, `roblox-scripting`, `roblox-engine`, plus `roblox-platform` when the system saves or sells.
 - vfx and abilities: `roblox-vfx`, `roblox-animation`, `roblox-audio`, `roblox-engine`.
+- combat and game feel: `roblox-gameplay` (combat.md), `roblox-polish` (feel.md), `roblox-vfx`, `roblox-animation`.
 - planning: `roblox-plan`, plus grilling, prototype and ticket/breakdown skills.
 - new content and ideas (what to add next, an update, a new mechanic): `roblox-new-content-explore`, then `roblox-plan` for the accepted cards.
 - critique: `roblox-critic`, plus code review and design qa / audit skills.
@@ -121,5 +136,5 @@ pick the cheapest **model class** that can do the piece at the quality it needs.
 ## artifacts
 
 example code and templates. copy and adapt them, they are starting points, not finished systems.
-- [artifacts/game-notes/](artifacts/game-notes/): templates for the nine game notes files. copy into `docs/game/` when a project starts
+- [artifacts/game-notes/](artifacts/game-notes/): templates for nine of the game notes files. copy into `docs/game/` when a project starts
 - [artifacts/brief-template.md](artifacts/brief-template.md): the subagent brief

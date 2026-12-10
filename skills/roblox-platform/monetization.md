@@ -48,12 +48,13 @@ games ship 5 to 9 passes; a full simulator sold about 21 products in all (observ
 ## prices
 
 - rungs: 25, 49, 99, 199, 399, 799, then 1,499 and 2,499 (weak, matches observed). entry 15 to 49, core 99 to 499, anchor ~2,499 (observed). 41% of observed prices end in 9.
-- Roblox keeps 30%: a 99 item nets ~69 Robux. DevEx pays $0.0038 per Robux (since Sep 2025, strong).
+- Roblox keeps 30%: a 99 item nets ~69 Robux. DevEx pays $0.0038 per Robux (since Sep 2025, strong), and $0.0054 on eligible purchases by age-verified U.S. players 18 and over (strong).
 - weak: keep at least one item under 100; conversion drops at 400 to 600; show the anchor first so the core rungs read cheap.
 - prices get tuned after launch. every price shown comes from `GetProductInfoAsync`, never hard-coded ([purchases.md](purchases.md)). hard-coded prices break Managed Pricing, Roblox Plus discounts and regional pricing at once.
-- Managed Pricing (price optimization, strong): Roblox runs price tests of ~3 weeks, at most every 90 days with 7 days notice, and adopts a price only if revenue rises; +4% average earnings. needs prices read from Roblox and prompts opened from the client.
+- Managed Pricing (strong): one opt-in that covers price optimization and regional pricing. new games and new items are enrolled by default, item by item opt-out. Roblox runs price tests of ~3 weeks, at least every 90 days, and adopts a price only if total revenue rises. the opt-in flow blocks on hard-coded prices: every price is read from Roblox first.
 - regional pricing (strong): +4 to 10% spend, +1 to 6% players and playtime, +43 to 52% pass purchases in discounted regions. nothing to build beyond reading prices.
-- Roblox Plus (Apr 30 2026, replaces Premium for new subscribers, strong): Roblox-funded 10% off in-game items, 20% from month 3. creators are paid the undiscounted price. Roblox-provided discounts (tested Sep 2026) also pay creators full price. never fake your own permanent "sale" on top ([compliance.md](compliance.md)).
+- Roblox Plus (Apr 30 2026, replaces Premium for new subscribers, strong): Roblox-funded 10% off in-game items, 20% from month 3. creators are paid the undiscounted price. Roblox-provided discounts (tested Sep 2026) also pay creators full price. your own sale on top is real and dated, or absent ([compliance.md](compliance.md)).
+- Plus also pays the game (strong): 250 Robux a month for the first three months of each player who subscribes through `PromptRobloxSubscriptionPurchase` in the game (held 60 days), and 10% when a Plus subscriber sends Robux through `PromptRobuxTransferAsync`. offer the prompt at a moment the discount is visible: next to a price.
 
 ## ladders
 
@@ -113,8 +114,9 @@ games ship 5 to 9 passes; a full simulator sold about 21 products in all (observ
 
 - Robux items are a tab of the normal shop, not a separate screen. owned state flips live when a purchase lands. claimed one-time products hide themselves. a pass id of 0 in config shows "soon".
 - personalize order with `RankProductsAsync` / `RecommendTopProductsAsync` ([purchases.md](purchases.md)).
-- Roblox Shop (Jul 2026, strong): personalized Top Picks need items set to Listed and a working ProcessReceipt. the global Shop button is off by default; turn it on. personalized Shop: +5% spend per user.
-- items are discoverable and buyable outside the game (Oct 2026). every product must grant correctly when bought from outside, which the receipt contract already covers.
+- Roblox Shop (Jul 2026, strong): personalized Top Picks need developer products set to Listed (passes always are) and a working ProcessReceipt. the global Shop button is off by default; turn it on. personalized Shop: +5% spend per user.
+- items are discoverable and buyable outside the game (Oct 2026): the home page, search, the page after a Robux purchase. every product must grant correctly when bought from outside, which the receipt contract already covers. Roblox keeps checking, and delists a product whose receipts fail until it is fixed ([purchases.md](purchases.md)).
+- give every developer product its own icon: outside the game a product with none shows a default image.
 - cross-game pass and product sales ended May 30 2026.
 
 ## where to offer
@@ -128,7 +130,8 @@ games ship 5 to 9 passes; a full simulator sold about 21 products in all (observ
 
 - Roblox rewarded video ads only. shown at natural pauses or friction points (after a loss, at a chest, x2 on offline earnings), with the reward visible before opting in, and consumable rewards.
 - targets (strong): opt-in 10 to 20%+, 2 to 4+ views per viewer, 0.5+ impressions per DAU, up to ~3% of earnings early on.
-- creator must be 13+, ID verified, with 2k+ monthly unique visitors. no ads for under 13 or where `AreAdsAllowed` is false ([compliance.md](compliance.md)).
+- creator must be 13+, ID verified with 2-step verification on, with 2k+ monthly unique visitors. no ads for under 13 or where `AreAdsAllowed` is false ([compliance.md](compliance.md)).
+- ask for an ad (`AdService:GetAdAvailabilityNowAsync`) only at the moment the offer is shown, so filled requests turn into impressions. roll a new placement out through an experiment first ([live-ops.md](live-ops.md)).
 
 ## purchase behaviour (observed)
 
@@ -150,9 +153,12 @@ games ship 5 to 9 passes; a full simulator sold about 21 products in all (observ
 
 ## done
 
-- catalogue covers entry (under 50), core (99 to 499), anchor (~2,499), at least one repeatable product, a bulk currency ladder and x5/x10 on every consumable.
+done = a catalogue table (product, kind, price, loop step it attaches to, where it is offered) in the game notes, and each line below checked against it:
+- the catalogue covers entry (under 50), core (99 to 499), anchor (~2,499), at least one repeatable product, a bulk currency ladder and x5/x10 on every consumable.
+- every product names the loop step it attaches to and the moment it is offered. the whole loop is playable with none of them.
 - every one-time grant is a developer product. every pass is a live effect read from Roblox where it applies.
-- no price in code or ui text. every shown price comes from `GetProductInfoAsync`.
+- no price in code or ui text: a search for the catalogue's prices in the source finds none, and every shown price comes from `GetProductInfoAsync`.
+- every description states its effect as a number.
 - starter pack, bundles and sales have real windows from config, real discounts and no restarting timers.
-- every product is Listed, has a handler, and works bought from outside the game.
+- every developer product is Listed, has an icon and a handler, and one was bought from the store page and granted on join.
 - paid random items, luck and odds pass [compliance.md](compliance.md).

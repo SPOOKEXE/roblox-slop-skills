@@ -27,7 +27,7 @@ JUDGEMENT
 
 ROBLOX FIT
 - recessed windows: the wall as parts around an opening, the glass set back 0.5 to 1 stud, a frame part proud of the wall. or a mesh window kit piece.
-- the grid and floor heights come from the building kit standards (`roblox-environment` building efficiently).
+- the grid and floor heights come from the building kit standards (`roblox-environment` buildings.md, the kit standard).
 - texture: two MaterialVariants or colors swapped on a few wall panels; decals for grime.
 - the mural: one texture on a strip part.
 - streets of these: kit pieces, so the whole street costs a few meshes reused.

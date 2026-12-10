@@ -2,7 +2,9 @@
 
 read whenever the user gives a reference: an image, a video, a game, a named asset in a game, a mockup, or a named style ("like X", "in the style of Y"). also read when you gather references yourself.
 
-a reference is a compressed request. "a cool sword like this" holds dozens of decisions the user made by picking that image: shape, proportions, materials, colors, glow, wear, style. left compressed, each builder unpacks it differently and every round drifts. expanded into a written **reference sheet**, every builder and critic works from the same list of details, so the result is consistent with the reference and repeatable across pieces. the expansion is the most important step of working from a reference. never skip it, never build straight from the image.
+a reference is a compressed request. "a cool sword like this" holds dozens of decisions the user made by picking that image: shape, proportions, materials, colors, glow, wear, style. left compressed, each builder unpacks it differently and every round drifts. expanded into a written **reference sheet**, every builder and critic works from the same list of details, so the result is consistent with the reference and repeatable across pieces. the expansion is the most important step of working from a reference: every build from a reference starts from its sheet.
+
+size the sheet to the **polish tier**. a hero piece gets every field. a background prop gets silhouette, palette, two signature details and the delta.
 
 ## 1. read the ask
 
@@ -14,11 +16,15 @@ split the user's words into what to keep from the reference and what to change.
 
 if it is unclear which parts the user likes, ask one question with your reading as the default ("I read this as: keep the shape and the glow, swap the gold for dark iron. right?").
 
+done when the reading (keep, change) is written at the top of the sheet, confirmed or marked as assumed.
+
 ## 2. research the reference
 
 - an image: look at it at full size, then crop into each region (blade, guard, grip; or header, cards, buttons). small details hide at thumbnail size.
 - a named game or asset: search for it. collect several images from different angles and in its real context (in a hand, in play, in its menu), and a video when motion, effects or feel matter. never describe it from memory.
 - note what the reference cannot show (the back side, the idle motion, the sound) and fill those from the style brief, marked as your choice.
+
+done when every region has been looked at cropped, and a named game or asset has at least three images in its real context.
 
 ## 3. expand into the reference sheet
 
@@ -33,12 +39,18 @@ write the sheet from [artifacts/reference-sheet.md](artifacts/reference-sheet.md
 - style rules: stylised or realistic, edge treatment (sharp, bevelled, outlined), flat color or textured, detail density, how much is modeled vs painted. these rules carry over to every later piece in the same style.
 - signature details: the 2 to 4 things that make it recognisable. if these are right the piece reads as "like the reference" even when everything else is simplified.
 
+then check the sheet back against the image, line by line. every line points at something visible; a detail you inferred or cannot find again is marked as your choice or removed. a sheet written from a glance invents details.
+
+done when a builder who never saw the image could build the piece from the sheet alone, and every field holds a concrete detail (a ratio, a hex value, a named part).
+
 ## 4. judge it: good and bad
 
 a reference is a starting point, not a target to copy. list what to keep and what to fix, each with a reason:
 - good: what makes it work. its focal point, a clear silhouette, strong value contrast, a striking accent color, a memorable signature detail.
 - bad: what fails. noise that blurs the silhouette, detail that vanishes at gameplay distance, colors that fight the focal point, effects that hide the shape, proportions that break in a character's hand.
 - roblox fit: what will not survive the platform: triangle and texture limits, phone performance, readability at 64 px (icons) or at camera distance (world), clashes with the style brief.
+
+done when every trait in the expansion has a row in the judgement table: good or bad, why, and the action.
 
 ## 5. apply the delta
 
@@ -48,6 +60,8 @@ combine the user's change with the judgement into one list:
 - fix: the bad traits.
 - add: what the reference could not show, from the style brief.
 - remove: what fails on Roblox or fights the game's style.
+
+done when the one-paragraph spec is written: the whole piece after the delta, in this game's style, complete enough to open a builder's brief.
 
 ## 6. use the sheet
 

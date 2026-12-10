@@ -12,7 +12,7 @@ an art style is a set of rules, not a mood: shape language, palette, light, surf
 | cel-shaded | clean shapes with strong silhouettes | flat bands of light and shadow, bold colors | outlines (inverted hull or highlight), little texture | action, comics, bright adventure | outlines need meshes or highlight effects; check the cost on phones |
 | hand-painted | soft, organic shapes | painted light and shadow baked into textures, rich palettes | brush texture on every surface, few hard edges | fantasy, cozy, storybook | texture memory and consistent painting across artists are the cost |
 | anime | slim, tall characters, large eyes, sharp hair shapes | clean, bright, high-key light | cel shading, thin outlines, flat skin | story-heavy, character-driven games | avatar proportions fight it; best for npcs and custom rigs |
-| stylised realism | real proportions, pushed shapes and colors | physically based light, graded color | pbr materials with art-directed wear | adventure, open worlds, older audiences | SurfaceAppearance and Future lighting; budgets matter |
+| stylised realism | real proportions, pushed shapes and colors | physically based light, graded color | pbr materials with art-directed wear | adventure, open worlds, older audiences | SurfaceAppearance and `LightingStyle` Realistic; budgets matter |
 | realism | true proportions and scale | physically based, neutral grading | high texture detail, pbr everything | horror, simulation, immersive | the most expensive; phones struggle; check device budgets first |
 | noir and monochrome | strong silhouettes, deep shadows | one or two hues, high contrast, hard light | grain, fog, strong value design | crime, stealth, horror | ColorCorrection and lighting do most of the work cheaply |
 

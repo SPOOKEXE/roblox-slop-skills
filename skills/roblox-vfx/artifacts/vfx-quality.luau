@@ -1,47 +1,31 @@
 --!strict
--- VfxQuality (client ModuleScript): one multiplier for effect counts, from the player's graphics level,
--- an in-game effects setting and reduced motion. VfxPlayer and UiParticles scale Emit counts and Rates by it.
+-- VfxQuality (client ModuleScript): one multiplier for effect counts, from the game's own effects
+-- setting (Low, Medium, High) and reduced motion. VfxPlayer and UiParticles scale Emit counts and Rates by it.
+-- the engine already thins particles by the player's graphics quality level, so this module never reads
+-- that level: the multiplier is the player's choice in the settings menu, on top of what the engine does.
 --
 -- usage:
---   emitter:Emit(VfxQuality.Scale(12)) -- 12 on high, at least 1 on low
---   VfxQuality.SetOverride("Low") -- from the settings menu, nil returns to automatic
+--   emitter:Emit(VfxQuality.Scale(12)) -- 12 on High, at least 1 on Low
+--   VfxQuality.Set("Low") -- from the settings menu, saved with the player's settings
 --   VfxQuality.OnChanged(function(multiplier) ... end)
 
 local GuiService = game:GetService("GuiService")
 
 export type Setting = "Low" | "Medium" | "High"
 
-local LOW, MEDIUM, HIGH = 0.4, 0.7, 1
-local AUTOMATIC_MULTIPLIER = MEDIUM -- the real level on Automatic is unknown
-
-local userGameSettings = UserSettings():GetService("UserGameSettings")
+local MULTIPLIERS: { [Setting]: number } = table.freeze({
+	Low = 0.4,
+	Medium = 0.7,
+	High = 1,
+})
 
 local VfxQuality = {}
 
-local override: Setting? = nil
+local setting: Setting = "High"
 local listeners: { (number) -> () } = {}
 
-local function fromGraphicsLevel(): number
-	local level = userGameSettings.SavedQualityLevel.Value -- 0 is Automatic, then 1 to 10
-	if level == 0 then
-		return AUTOMATIC_MULTIPLIER
-	elseif level <= 3 then
-		return LOW
-	elseif level <= 6 then
-		return MEDIUM
-	end
-	return HIGH
-end
-
 function VfxQuality.Get(): number
-	if override == "Low" then
-		return LOW
-	elseif override == "Medium" then
-		return MEDIUM
-	elseif override == "High" then
-		return HIGH
-	end
-	return fromGraphicsLevel()
+	return MULTIPLIERS[setting]
 end
 
 -- true when shakes, big bursts and slides should be dropped
@@ -54,18 +38,18 @@ function VfxQuality.Scale(count: number, minimum: number?): number
 	return math.max(minimum or 1, math.round(count * VfxQuality.Get()))
 end
 
-local function notify()
+function VfxQuality.Set(newSetting: Setting)
+	if newSetting == setting then
+		return
+	end
+	setting = newSetting
 	local multiplier = VfxQuality.Get()
 	for _, listener in listeners do
 		task.spawn(listener, multiplier)
 	end
 end
 
-function VfxQuality.SetOverride(setting: Setting?)
-	override = setting
-	notify()
-end
-
+-- returns a function that removes the listener
 function VfxQuality.OnChanged(listener: (number) -> ()): () -> ()
 	table.insert(listeners, listener)
 	return function()
@@ -75,7 +59,5 @@ function VfxQuality.OnChanged(listener: (number) -> ()): () -> ()
 		end
 	end
 end
-
-userGameSettings:GetPropertyChangedSignal("SavedQualityLevel"):Connect(notify)
 
 return VfxQuality

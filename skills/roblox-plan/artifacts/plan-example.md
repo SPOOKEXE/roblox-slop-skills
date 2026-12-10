@@ -1,11 +1,15 @@
 # plan example: door system for a city rp game
 
+sized as one system in a planned game: its own grilling, the existing style brief, its pieces, one tracer bullet.
+
 ## decisions (from grilling)
 
-- door kinds: single and double, more later as config rows.
-- state: server owns it, written as attributes on the door model.
-- features: IsLocked (owner only) and FriendsOnly, because the game is city rp.
-- interaction: ProximityPrompt, since it covers keyboard, gamepad and touch.
+- door kinds: single and double, more later as config rows. (user)
+- state: server owns it, written as attributes on the door model. (assumed: attributes stream in with the door)
+- features: IsLocked (owner only) and FriendsOnly, because the game is city rp. (user)
+- interaction: ProximityPrompt, since it covers keyboard, gamepad and touch. (assumed)
+- out of scope this pass: keys as items, breaking doors down. both slot in later as config fields on the door kind.
+- riskiest unknown: a door streaming out mid-swing and back in. the tracer bullet walks away and back during a tween.
 
 ## lenses
 
@@ -25,4 +29,6 @@
 | D05 | locked billboard ui | ui | common | D02 |
 | D06 | door models (wood, metal, glass) on the chassis | modeling | common | D01 |
 
-tracer bullet: one single door, prompt -> server flip -> attribute -> client tween, before D04 to D06.
+tracer bullet: one single door, prompt -> server flip -> attribute -> client tween, played with a stream out and in mid-swing, before D04 to D06.
+
+presented to the user as: the two door kinds, the lock rules, the six pieces, "you will open one grey door first", and the two assumed decisions to overrule.

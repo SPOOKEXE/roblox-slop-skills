@@ -13,21 +13,22 @@ the game icon and thumbnails decide whether anyone clicks. they are designed lik
 ## logo
 
 - chunky rounded letters, a thick dark outline and a white outer stroke, a slight tilt, and an icon motif from the game.
-- top left on thumbnails, never over the hero's face.
+- top left on thumbnails, clear of the hero's face.
 - the logo is art, not a font in a label: it must read at thumbnail size on a phone.
 
 ## the icon
 
 - compose the icon natively square. one face or one object, readable at about 150 px, no small text.
-- never make the icon by padding the wide art with blurred, stretched copies of itself. that crops the logo and shrinks the hero.
+- an icon made by padding the wide art with blurred, stretched copies of itself crops the logo and shrinks the hero. recompose it square.
 - check it at 150 px and at 50 px next to other games' icons. if the subject is not obvious at 50 px, crop tighter.
 
 ## variants and files
 
-- ship several thumbnails for click-rate testing: with logo, clean (no logo), and an emotional scene (a win, a rare pull, friends together).
-- file names state aspect, variant and version (`thumb_16x9_logo_v3.png`, `icon_1x1_face_v2.png`), so tested results map back to a file.
-- export at the size roblox asks for, from a source at least 2x that size.
-- the store art follows the **style brief**. a thumbnail promising something the game does not show loses players in the first minute.
+- keep 2 to 5 thumbnails active on the home page: thumbnail personalization shows each player the one that wins for players like them, and only runs with 2 or more. make them different bets (with logo, clean, an emotional scene such as a win, a rare pull or friends together), and leave them all active instead of crowning a winner.
+- file names state aspect, variant and version (`thumb_16x9_logo_v3.png`, `icon_1x1_face_v2.png`), so results map back to a file.
+- sizes: the icon is square, 512x512. thumbnails are 16:9, 1920x1080, under 3 MB, up to 10 on the detail page. work from a source at least 2x that size.
+- the store art follows the **style brief** and shows the real game. a thumbnail promising something the game does not show loses players in the first minute, and roblox requires icons and thumbnails to represent the gameplay.
+- icons and thumbnails must suit a broad audience whatever the game's rating. a shooter or horror game composes around that: no firearm aimed at the viewer or at a character, no crosshairs, no heavy blood, no disfigured or gory characters, no gambling shown in use.
 
 ## pass and product icons
 
@@ -37,11 +38,11 @@ the store page shows passes as a row of small circle-cropped icons. each one sel
 - a coloured ring on grey works as a category code (gold for currency, green for luck), but blurs at small size.
 - sparkles or glints mark premium items.
 - badges: a big white outlined "+1" or "+100" in a lower corner, green up arrows for luck or more. at most 1 to 2 drawn words ("VIP", "STARTER PACK").
-- never an in-world render of a dark, cluttered scene: a dark object on a dark room disappears.
+- an in-world render of a dark, cluttered scene fails: a dark object in a dark room disappears.
 - ranked at thumbnail size: illustrated object on a saturated burst, then ring on grey, then in-scene render. check every icon at ~64 px in a row with the others.
 - the icon matches what the item does in game. clickbait art sells once and then costs trust and players.
 
 names:
-- lead with the benefit and fit ~16 to 18 characters before truncation ("2x Coins", "Auto Collect"). never spend width on "Gamepass" or "Pass".
+- lead with the benefit and fit ~16 to 18 characters before truncation ("2x Coins", "Auto Collect"). "Gamepass" and "Pass" spend width and say nothing.
 - an emoji or "!" at the end adds personality, if the name still fits.
 - catalogue choice and pricing: `roblox-platform` monetization.md.

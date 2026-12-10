@@ -1,6 +1,6 @@
 # working with the user
 
-read when starting a build session with a person steering, when the user's asks start to sprawl, or when several sessions share one place.
+read at the start of any session a person steers, when the user's asks start to sprawl, or when several sessions share one place.
 
 these are soft guidelines from watching people build Roblox games with agents. they are defaults, not laws: when the user knowingly picks otherwise, say the cost once and follow them.
 
@@ -52,17 +52,16 @@ these are soft guidelines from watching people build Roblox games with agents. t
 
 ## sessions and the shared Studio
 
-- one Studio, many writers is the main source of collisions. give each session an owned area: a world region, a service (Lighting, Terrain), a folder of scripts. the same rule as one owner per save key.
-- the playtest is a lock. one session holds it at a time; others pause writes while it runs. before a person playtests, every writer holds.
+the three hard rules (owned areas, the playtest lock, structure before dressing) are in SKILL.md, shared Studio. around them:
+- one Studio, many writers is the main source of collisions. an owned area works like one owner per save key.
 - name each session by what it owns and keep the owner column in `pieces.md` current. "who was doing the trees?" has one answer.
-- serialize work on the same region or transform: resize first, dress after. a resize under a dressing pass redoes the dressing.
+- a resize under a dressing pass redoes the dressing, so ask "is the size final?" before any dressing starts.
 - build dependencies before the work that needs them (biome zones before per-biome trees).
 - idle sessions mean the backlog is empty or unclear. queue the next frontier pieces before a session finishes.
 - more agents are not faster on one place file. parallelize across owned areas, never inside one.
 
 ## cost and effort
 
-- light effort and cheap models for rough layout and greybox; heavy effort for the pieces that survive (`picking models` in SKILL.md).
-- change model, effort or speed settings between tasks, not during one.
-- surface spend at each slice boundary. a large spend on work that is then scrapped is the usual pattern of an unsettled plan, not of a weak model.
+which model and effort a piece gets is in SKILL.md, picking models. around it:
+- a large spend on work that is then scrapped is the usual pattern of an unsettled plan, not of a weak model. settle direction on cheap greybox first.
 - a first pass is a throwaway prototype. price it as one.

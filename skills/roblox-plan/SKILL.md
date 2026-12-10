@@ -1,24 +1,39 @@
 ---
 name: roblox-plan
-description: Plan a Roblox game or system before building. Use when starting any Roblox feature, system or map: grilling the user on decisions, gathering and expanding design references (images, games, named assets the user gives), writing the style brief, and breaking the work into a dependency graph of solvable pieces.
+description: Plan a Roblox game, system or map before it is built. Use when starting any Roblox feature, when the user gives a design reference (an image, a game, a named asset, a style) to expand into a reference sheet, when no art style is fixed yet, or when an idea must be grilled into decisions, a style brief and a dependency graph of solvable pieces.
 ---
 
 # roblox-plan
 
-planning ends with three things written into the **game notes**: the decisions (`decisions.md`), the **style brief** (`style-brief.md`) and the piece graph (`pieces.md`).
+planning ends with three things written into the **game notes**, and the user's yes: the decisions (`decisions.md`), the **style brief** (`style-brief.md`) and the piece graph (`pieces.md`).
+
+side files:
+- [references.md](references.md): read whenever a reference appears (an image, a video, a game, a named asset, a mockup, "like X"), from the user or gathered yourself. the steps that turn it into a **reference sheet**, and the index of worked examples.
+- [art-styles.md](art-styles.md): read when writing the style brief with no style fixed, or when the user names a style. the style families and their rules.
+
+## size the plan
+
+match the plan to the ask, then run the steps at that size.
+
+| the ask | grill | references and style | pieces | build order |
+|---|---|---|---|---|
+| a whole game | the core loop and its numbers first, then every system | full style brief | every system, the **slice** first | design order, then tracer bullets |
+| one system or feature in a planned game | that system and its landmark ring | read the existing brief, add only what is new | the system's pieces | tracer bullet |
+| one piece (a prop, a screen, an effect) | the open decisions on the piece, often one round | its reference sheet | one row, blockers checked | none: straight to the polish ladder |
+
+a game with no written core loop gets the whole-game plan first, however small the ask. content planned on an unclear loop is remade.
 
 ## 1. grill the plan
 
-repeat until the **frontier** is empty:
-- grill the plan
-- expand the plan
-- polish the plan
-
-grilling works as a design tree: every decision branches into the decisions that hang off it.
-- each round, grill the frontier: every open decision whose parent decisions are already settled.
+grilling works as a design tree: every decision branches into the decisions that hang off it. each round:
+- grill the **frontier**: every open decision whose parent decisions are already settled.
 - facts (what services exist, what the place already has, how an api behaves) you look up yourself, with `roblox-engine` and the docs.
-- decisions (gameplay, style, ui flow, scope) go to the user as numbered questions, each with your recommended answer.
-- the plan is ready when every branch is visited and nothing is silently assumed.
+- decisions (gameplay, style, ui flow, scope) go to the user as numbered questions, each with your recommended answer and one line of why. at most five per round, the ones that unblock the most first. the user can answer "1 yes, 3 no, rest fine".
+- a question a sketch answers better (layout, a floor plan, a hud) is asked as a request for the sketch.
+- expand each answer (below), which opens the next frontier.
+- write each settled decision into `decisions.md` with its reason, marked decided by the user or assumed (your default, not yet confirmed).
+
+done when the frontier is empty: every branch visited, every decision in `decisions.md`, and every assumed one listed for the user in step 5. nothing is decided silently.
 
 ### expanding a system
 
@@ -38,20 +53,24 @@ then expand again:
 
 ### plan essentials
 
+for any system:
 - before rewriting a system, measure why the old one fails and write the causes down with numbers (e.g. "1 of 5 chained inputs landed"). plan against those causes.
 - write an authority table: each piece of state or motion, and which side simulates it and which side has the final say (e.g. the client runs its own attack timeline and hit sweep, the server validates and owns npc physics and every consequence).
 - list what is out of scope for this pass and what is deliberately left out, and where each would slot in later.
 - a new content kind is an existing kind plus a field (a boss is an enemy with a boss id), not a parallel pipeline.
 - the first build is a stub that proves the data shape end to end (a boss that only uses the basic attack), before any features.
-- for a whole game, write the core loop before any world: what the player does each minute, each session and each week, the target playtime per stage, and the player count per server. map size, plot count, travel times and pacing are derived from these. agents left without a target guess pacing short.
-- lock scale once, early: a standard character, the largest vehicle and the movement speeds go into the first greybox, and travel time between key places is set in seconds. every later rescale throws away placed work.
-- the first slice is one zone with the loop playable in greybox. art, props, biomes and weather wait until the user has played it.
-- lock the game's nouns early in `words.md`: currencies, rarity tiers, zone names. an agent with no list invents its own ("suns" next to coins).
-- record hard rules the user states ("always dark here", "no hand-holding") as standing rules in `decisions.md`, not as chat.
+- name the riskiest unknown (is it fun, does it hold frame rate, can the engine do it) and what would prove it. the first build goes through it.
+- record hard rules the user states ("always dark here", "no hand-holding") as **standing rules** in `decisions.md`, not as chat.
 - new ideas during a slice go to `backlog.md`, not into the current plan (`roblox-orchestrate` process.md).
-- when the plan needs new content (what to add, an update, a gap in the loop), explore it with `roblox-new-content-explore` first; its accepted idea cards come back here as pieces.
-- for a whole game, pick the player motivations it serves and plan the retention systems (onboarding, dailies, quests, events, social) now, not after launch (`roblox-gameplay` replayability.md).
+
+for a whole game:
+- write the core loop before any world: what the player does each minute, each session and each week, the target playtime per stage, and the player count per server. map size, plot count, travel times and pacing are derived from these. agents left without a target guess pacing short.
+- lock scale once, early: a standard character, the largest vehicle and the movement speeds go into the first greybox, and travel time between key places is set in seconds. every later rescale throws away placed work.
+- the first slice is one **zone** with the loop playable in greybox. art, props, biomes and weather wait until the user has played it.
+- lock the game's nouns early in `words.md`: currencies, rarity tiers, zone names. an agent with no list invents its own ("suns" next to coins).
+- pick the player motivations it serves and plan the retention systems (onboarding, dailies, quests, events, social) now, not after launch (`roblox-gameplay` replayability.md).
 - plan the paid catalogue with the loop: which loop step each pass or product attaches to, the entry price, the anchor, and one repeatable product (`roblox-platform` monetization.md).
+- when the plan needs new content (what to add, an update, a gap in the loop), explore it with `roblox-new-content-explore` first; its accepted idea cards come back here as pieces.
 
 ### the design lenses
 
@@ -77,13 +96,13 @@ the **landmark ring** matters most when expanding: a core system arrives with it
 
 every reference the user gives (an image, a game, a named asset, a style) is expanded into a written **reference sheet** before anything is built: researched, broken into concrete details, judged good and bad, and changed by the user's ask. read [references.md](references.md) whenever a reference appears. the expansion is what makes the result consistent with the reference.
 
+getting references, in this order:
 - ask the user for pictures of the design or theme they want.
 - for layout, ask for a top-down sketch with a color legend (red is roads, orange is the shop). it beats any description.
 - for a hero building, ask for (or draw) a top-down floor plan with rooms named by function, or a labelled cutaway. reference-examples image21 to image26 show plans with L shapes, bays, diagonal and curved walls.
-- for structures and props, a real-world reference ("a normal road bridge with low fences", "a pickup like a full-size truck, unbranded") beats mood words, and metaphors get built literally. no brand names or trademarks in the result.
-- search for reference images.
-- look at other work in the session to see what style is wanted.
-- otherwise pick a design that fits the concept and theme the user describes. dark, horror, scary => gothic, zombie apocalypse, haunted house, or dirty and gritty. build around the idea.
+- for structures and props, a real-world reference ("a normal road bridge with low fences", "a pickup like a full-size truck, unbranded") beats mood words, and metaphors get built literally. the result carries no brand names or trademarks.
+- search for reference images, and look at other work in the session to see what style is wanted.
+- with none of those, pick a design that fits the concept and theme the user describes (dark, horror, scary: gothic, zombie apocalypse, haunted house, or dirty and gritty), say which you picked, and build around the idea.
 
 when looking at references, name what makes them work (depth layers, focal point, light sources, color accents, edge detail) with the `roblox-environment` terms, so the build copies the ideas, not the exact image. the style rules from each reference sheet join the style brief.
 
@@ -93,7 +112,8 @@ done = `style-brief.md` written before any visual building:
 - theme, era, palette, materials, lighting mood
 - detail level (stylised vs realistic)
 - ui style (fonts, shapes, textures, icon style, how much ui lives in the world vs on screen)
-- the references used, each with its reference sheet
+- one memorable thing: the detail a player would describe to a friend
+- the references used, each with its reference sheet in `references/`
 
 ## 3. break it into pieces
 
@@ -105,7 +125,7 @@ keep breaking down until every piece is a **solvable piece**:
 - one domain (scripting, building, modeling, ui, animation, audio, vfx, or gameplay)
 - fits in one agent session
 - can be checked alone, with its own done criteria and **shot list**
-- has a clear done
+- its done is one sentence a critic could check
 
 a piece that fails any of these gets broken down again.
 
@@ -114,18 +134,22 @@ examples:
 - ui: ui -> theme module + shared components -> screens (hud, inventory, shop, menus) -> each screen's states and transitions. a shared button with all its states is solvable. "the shop ui" is not.
 - car system for a city rp game: car chassis standard (blocked by nothing), car models that fit the chassis (blocked by the standard), multiplayer chassis code (blocked by the standard). the standard is the only frontier piece at the start. once it is done, models and code run in parallel.
 
+standards come first in the graph: a size grid, a chassis, a rig, a theme module, a save shape. everything built on a standard is blocked by it, so nothing is built twice.
+
 give each piece a **polish tier** (see `roblox-polish`).
 
-done = `pieces.md` lists every piece with its domain, blockers, polish tier and status, and every piece is solvable.
+done = `pieces.md` lists every piece with its domain, blockers, polish tier and status, every piece is solvable, and the graph has no cycle and at least one piece with no blockers.
 
 ## 4. build order
 
-build **tracer bullets** first: the thinnest path that works end to end (click -> remote -> server check -> state change -> client visual), verified in studio. then widen one feature at a time, verifying each before the next. a working thin system beats a wide one that has never run.
+build **tracer bullets** first: the thinnest path that works end to end (click -> remote -> server check -> state change -> client visual), verified in studio. the first one runs through the riskiest unknown from step 1, so a dead end costs a day, not the project. then widen one feature at a time, verifying each before the next. a working thin system beats a wide one that has never run.
 
 repeat until every piece meets its done bar:
 - build
 - verify
 - polish
+
+done = the plan names the tracer bullet (or the slice, for a whole game) and the pieces it runs through, in `pieces.md`.
 
 ### design order
 
@@ -133,10 +157,20 @@ a whole game moves through five stages in order. they overlap, but the emphasis 
 1. foundation: the core loop and its tension, "why is this fun?". ugly greybox is fine; the first slice.
 2. frame: structure, session length, content kinds, number ranges, exchange rates, in config. learn fast with radical changes (double or halve a value) in playtests, not small tweaks.
 3. rooms: each content kind and its identity, as rows in config with ratings (great, good, ok, bad). new kinds come from `roblox-new-content-explore`.
-4. wiring: balance and pacing (`roblox-gameplay`). find dominant strategies; keep the fun ones and give them answers, fix the degenerate ones.
+4. wiring: balance and pacing (`roblox-gameplay` balance.md). find dominant strategies; keep the fun ones and give them answers, fix the degenerate ones.
 5. paint: names from `words.md`, clear text, flavor, the polish ladder (`roblox-polish`).
 
 explore widely early and narrow before making content at volume: a hundred items made while the loop still changes are a hundred items to remake. when unsure which stage the game is in, ask "if I spent the next four hours on one question about this game, what would it be?". the question names the stage.
+
+## 5. present the plan
+
+show the user the plan before anything is dispatched, short enough to read in two minutes:
+- the core loop or the system in three lines, and what is out of scope.
+- the style brief's theme, palette and one memorable thing, with the references.
+- the pieces table, the tracer bullet or slice, and what the user will be asked to play first.
+- every assumed decision, as numbered lines the user can overrule.
+
+done when the user agrees, or changes it and the notes are updated to match. building starts from the notes, never from the chat.
 
 ## artifacts
 

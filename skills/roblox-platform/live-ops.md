@@ -1,6 +1,6 @@
 # live ops in depth
 
-read before adding analytics, a/b tests, live-tunable values, codes, daily or playtime rewards, daily quests, a season pass, VIP payouts, limited bundles, boosts or timed events.
+read before adding analytics, funnels, experiments, live-tunable values and kill switches, codes, daily or playtime rewards, daily quests, a season pass, VIP payouts, limited bundles, boosts or timed events.
 what to sell and at what price is in [monetization.md](monetization.md). retention targets and update cadence are in [growth.md](growth.md). why players come back is designed in `roblox-gameplay` replayability.md.
 
 ## AnalyticsService
@@ -16,9 +16,10 @@ events are sent from the server only, and only from published games (studio and 
 | `LogCustomEvent(player, eventName, value?, customFields?)` | everything else; value aggregates (time spent, kills) |
 | `GetPlayerSegmentsAsync(player)` | coarse payer and tenure buckets for offers and onboarding; `HasData = false` when unknown |
 
-limits (they group extra values into "Other" or drop events):
+limits (they group extra values into "Other" or drop events; counts reset daily, and an event name falls off the dashboard 90 days after its last data):
 - 120 + 20 per CCU events per minute, experience wide. batch noisy events into one with a value.
-- 10 currencies, 10 funnels, 100 steps per funnel, 100 custom event names, 3 custom fields, 8,000 combined custom field values, 20 transaction types, 100 item skus.
+- 10 funnels, 100 steps per funnel, 100 custom event names, 3 custom fields, 8,000 combined custom field values, 20 transaction types, 100 item skus.
+- currencies: the api reference and the economy dashboard say 5, the limits table says 10. design for 5.
 - put variety in custom fields (`Enum.AnalyticsCustomFieldKeys.CustomField01..03`): one `XP` currency with the class as a field, not `WarriorXP` and `MageXP`.
 
 rules:
@@ -33,28 +34,38 @@ rules:
 
 ### funnels
 
-- the funnel cap is per experience (check the current limit; it has been 10). keep the list in the constants module and assert its length at require time: an extra funnel logs nothing, silently.
-- steps are a monotonic ladder. a player who skips a step gets the skipped steps auto-completed, so step counts never rise down the funnel.
+- the funnel cap is 10 per experience. keep the list in the constants module and assert its length at require time: an extra funnel logs nothing, silently.
+- steps are a monotonic ladder from step 1. a player who skips a step gets the skipped steps counted as completed, so step counts never rise down the funnel.
+- a one-time funnel (onboarding) passes no session id, and a repeated step is ignored. a recurring funnel (shop, upgrade) passes a `funnelSessionId` made when the flow opens. ignored repeats still spend the event budget, so do not log a step every frame it is true.
 - dashboard filters read step 1, so put the cohort (a/b arm, platform, new or returning) on step 1.
 - `funnelSessionId` has a length limit (check the current one; it has been 50 chars) and an over-long id drops the step silently. build ids from short codes, not guids plus names.
 - never re-label a step number once it has shipped. a changed flow is a new funnel name.
 
-### a/b tests
+### experiments (a/b tests)
 
-- the arm is a pure function of UserId (hash of id and experiment name), so it is stable across servers and rejoins with nothing saved.
-- the arm is appended to the cohort in one choke point, at most one experiment per funnel (asserted), with an exposed event when the player first sees the difference and a session-end event.
-- an admin command forces or reads a player's arm for testing.
-- good subjects: economy values (prices, drop rates, free reward sizes) and tutorial length. ConfigService `GetConfigForPlayerAsync` can serve the values.
+- first choice: Roblox Experiments (Creator Hub) on a config key. Roblox assigns players, keeps them in their group, and reports playtime, payer conversion, ARPU and retention with significance. the code only reads the key with `GetConfigForPlayerAsync(player)` and uses the value.
+- an experiment has a control and up to two variants, and runs 14 to 60 days. pick the goal metric and up to three custom metrics (built from events, currencies or funnels already logging) before the start: metrics are fixed once it runs, and so is how the code logs those events.
+- one difference per experiment, read from one key at one choke point. a second change shipped to everyone mid-run muddies the result.
+- watch the first 24 hours: playtime, payer conversion and ARPU update every 5 minutes then, and the early harm webhook ([cloud.md](cloud.md)) can page you.
+- good subjects: economy values (prices of soft-currency items, drop rates, free reward sizes), tutorial length, a rewarded ad placement.
+- a hand-rolled arm is the fallback for what a config value cannot express. the arm is a pure function of UserId (hash of id and experiment name), stable across servers with nothing saved, appended to the funnel cohort in one choke point, with an exposed event when the player first sees the difference. an admin command forces or reads a player's arm.
 
 ## ConfigService (live configs)
 
 - `ConfigService:GetConfigAsync()` returns a snapshot; `snapshot:GetValue(key)` reads a value (nil if the key is missing). server only.
 - snapshots do not change on their own. connect `snapshot.UpdateAvailable` to `snapshot:Refresh()` where live change is safe, and `GetValueChangedSignal(key)` to react. in a running match, refresh between rounds.
-- `GetConfigForPlayerAsync(player)` for experiments: different players get different values.
+- `GetConfigForPlayerAsync(player)` returns this player's values: experiment groups and conditional configs (rules on country, language, new or returning, payer status, tenure, engagement; up to 100 conditions per game, 20 per key). `GetConfigAsync` applies neither.
 - every key has a code default. the first load can throw; pcall it and run on defaults rather than failing the server.
-- up to 1,000 configs; string and JSON values up to 100,000 chars. changes are staged, tested in studio (`SetTestingValue`), then published (5 or 15 minute rollout). history allows restore.
+- values are validated like any outside input: type, range, known ids. a typo in the dashboard must not crash every server at once; a bad value keeps the last good one and logs.
+- up to 1,000 configs; string and JSON values up to 100,000 chars. changes are staged (visible in Studio play sessions, or forced with `SetTestingValue`), then published at once (15 s to a minute) or over 15 minutes. history allows restore.
 - good uses: feature flags, prices of soft-currency items, drop rates, event start times, kill switches for a broken feature.
-- not for per-player state or anything a player owns.
+- config holds tuning, never per-player state or anything a player owns.
+
+kill switches:
+- every new system that grants, sells or writes shared state ships with a boolean key, off in the code default until tested live. flipping it off is the rollback, minutes faster than a publish and restart.
+- off means safe, not broken: the entry point hides, the server refuses with "unavailable", and items or currency already inside the system stay owned and are returned or usable once it is back on.
+- a published value reaches every running server, including ones on the last place version. a flag that needs new code also checks `game.PlaceVersion >= minVersion` from the same config.
+- flip each switch once in a test place before launch. an untested switch is a guess.
 
 ## codes
 
@@ -76,6 +87,7 @@ design:
 
 mechanics:
 - time comes from `os.time()` on the server. never the client clock.
+- the day rolls over while players are online. a timer at the next UTC midnight (not only the join path) re-deals quests, re-opens the claim and pays day-based rewards, and the ui shows the countdown to it.
 - store `lastClaimDay = os.time() // 86400` (UTC day number) and the claim count. claim allowed when today > lastClaimDay; a consecutive streak continues when today == lastClaimDay + 1.
 - a missed day does not wipe the streak to 1. give a grace day (or an earned streak freeze), or cycle the reward ladder without resetting.
 - claim, grant and record happen in one edit on the session-locked record, so two servers or two clicks cannot claim twice. check the reward can land first; if it cannot (bag full), it goes to the mailbox, the claim is never spent on nothing ([purchases.md](purchases.md), "grants that cannot fail halfway").

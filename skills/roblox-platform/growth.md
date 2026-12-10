@@ -1,6 +1,7 @@
 # growth in depth
 
 read before setting retention or revenue targets, reading the dashboard, choosing what to build next, publishing to all ages, planning an update cadence or sending notifications.
+use it to set a target and pick the next piece of work: find the game's weakest number against its genre benchmark, read "what moves which number", and build for that one.
 what to sell is in [monetization.md](monetization.md). analytics, funnels and a/b tests are in [live-ops.md](live-ops.md). reasons to come back are designed in `roblox-gameplay` replayability.md. what to build next for a weak number: `roblox-new-content-explore`.
 
 source strength: strong = Roblox docs and announcements, or the GameAnalytics 2025 Roblox benchmark. weak = blogs and benchmark sites without published method. dates matter: discovery and payout rules change every few months, so check the current docs before building on one.
@@ -32,7 +33,7 @@ GameAnalytics 2025 Roblox benchmark (strong). D1 median by average session lengt
 
 first session:
 - teach controls and the core loop, fun in 5 minutes or less, show short, mid and long goals, end the tutorial on a designed moment of joy, low early XP thresholds.
-- funnel every step ([live-ops.md](live-ops.md)). a/b test tutorial length and starting currency with experiments, tune live with configs.
+- funnel every step ([live-ops.md](live-ops.md)). a/b test tutorial length and starting currency with Roblox Experiments, tune live with configs.
 - before a wide launch, run a limited public test (a weekend or a week) to measure D1 and session length.
 - weak: load under 10 s, the player acts within 10 s, first reward in 30 to 60 s, minimal HUD, other players visible, icon matches the gameplay.
 
@@ -60,7 +61,7 @@ replaced engagement payouts in Jul 2025 (strong). payouts are held 60 days.
 | program | pays | condition |
 |---|---|---|
 | Daily Engagement | 5 Robux per Active Spender per day | spender has $9.99+ qualifying spend in 60 days, plays 10+ min, and the game is among the first three they launch that day |
-| Audience Expansion | 35% of the first $100 a new or reactivated user spends in 60 days | user came through a Share Link, played 10+ min that day, game has 100+ DAU |
+| Audience Expansion | 35% of the first $100 a new or reactivated user spends in 60 days | user joined or rejoined Roblox through the game's Share Link (or its direct link or a search for its exact name, as their first session that day), played 10+ min that day, and the game averages 100+ DAU for the next 60 days |
 
 - be an early-in-the-day habit: the daily reset, claimable rewards and daily quests are worth the most in the first minutes of a player's day.
 - make share links worth using: the link lands the friend in the sharer's server or at the thing being shown, and inviting is one tap from the moments players want to show off.
@@ -74,7 +75,7 @@ replaced engagement payouts in Jul 2025 (strong). payouts are held 60 days.
 ## notifications
 
 - opt-in: `ExperienceNotificationService:PromptOptIn` only for 13+, fixed Roblox text, at most once per 30 days per user. call `CanPromptOptInAsync` first. ask right after a moment that shows what notifications are for, never at join.
-- sending: at most 1 notification per user per day per experience. strings 99 chars, launchData 200 bytes. the game needs 100+ visits.
+- sending: at most 1 notification per user per day per experience, and the send result says when a user is over it. strings 99 chars, launchData 200 bytes. the game needs 100+ visits. with one a day, pick the most valuable thing ready for this player, never a broadcast.
 - each one is personalized and actionable: "your crops are ready", "the event you joined starts in 1 hour". launchData routes the join to that thing and is validated as untrusted (`roblox-engine`).
 - banned content: disguised ads, false time pressure, bait-and-switch ([compliance.md](compliance.md)).
 - notifications and rewarded ads never reach under 13. plan returns that work without them.

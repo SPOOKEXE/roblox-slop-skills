@@ -1,11 +1,11 @@
 # events
 
-round-based and timed competitive events: races, score attacks, team relays, king of the hill, any mode where players compete for a ranked result inside a window. read when adding a round, a timed event, a leaderboard mode, teams or bots. matchmaking across servers is in `roblox-platform`, the level swap between rounds in `roblox-environment`.
+round-based and timed competitive events: races, score attacks, team relays, king of the hill, any mode where players compete for a ranked result inside a window. read when adding a round, a timed event, a leaderboard mode, teams or bots. matchmaking across servers is in `roblox-platform`, the level swap between rounds in `roblox-environment` levels.md.
 
 ## the schedule comes from the clock
 
-- compute the round index and phase from the shared clock: `round = floor((now - epoch) / cycle)`, phase from the time into the cycle (artifact). `now` is `workspace:GetServerTimeNow()` on both sides.
-- never send a deadline. every server and client computes the same round, late joiners never see a stale timer, and nothing needs resyncing.
+- compute the round index and phase from the shared clock: `round = floor((now - epoch) / cycle)`, phase from the time into the cycle ([artifacts/round-schedule.luau](artifacts/round-schedule.luau)). `now` is `workspace:GetServerTimeNow()` on both sides.
+- no deadline is ever sent. every server and client computes the same round, late joiners see the live timer, and nothing needs resyncing.
 - seed everything random about a round (course, layout, bot picks) from the round index, so every machine builds the same round without sending it.
 - key scores and payouts by round index. a score for any round but the live one is refused.
 
@@ -20,13 +20,15 @@ round-based and timed competitive events: races, score attacks, team relays, kin
 
 - relay legs cut at designer-placed relay points (tagged parts, read in order), so linear and looping courses share one code path.
 - players who never picked a team are put on the least-populated team at the deadline. bots fill empty slots so every team can finish.
-- bots are labelled as bots everywhere, with made-up names and generic looks (`roblox-platform` compliance.md). never a real user's name or headshot.
+- bots are labelled as bots everywhere, with made-up names and generic looks, never a real user's name or headshot (`roblox-platform` compliance.md).
+- teams are balanced on what decides the mode: player count first, then a power or skill stat, re-evened between rounds. friends in a party stay together.
 - assert authored part counts at load (relay points, start pads, team zones). a missing part errors at boot, not mid-round.
 
 ## scoring
 
 - a competitive leaderboard needs a skill input that moves the score. a score that is a stat times time (speed x duration, power x clicks) is a stat display: put it on a stats board, not a podium.
 - every player choice has a visible consequence on score or outcome. steering that only picks which obstacle to hit is not a choice.
+- a round stays open until late: the leader can be caught through skill (a later, higher-value stage, a score multiplier that resets on a mistake). a round decided in its first 20 s empties the server for the other 100.
 - grade words (Fail, OK, Great, Perfect) judge what the player did this attempt, compared to what was possible for them. tiers that come from a stat get neutral names (Tier 1, Bronze), so a new player never sees "Fail" for being new.
 - timing windows in seconds and stat gains felt mid-attempt: `movement.md`. lane and target picking that reads intent: `input.md` target capture.
 
@@ -51,3 +53,4 @@ round-based and timed competitive events: races, score attacks, team relays, kin
 - a player joining mid-round plays the rest of it and scores only what they earn.
 - a player leaving mid-round keeps what was banked, loses the unbanked rest.
 - a server with one player still runs rounds, with bots on the other teams.
+- the payout is granted once per round index per player, on the server, at the podium. a rejoin during the podium sees the same result and gets nothing twice.

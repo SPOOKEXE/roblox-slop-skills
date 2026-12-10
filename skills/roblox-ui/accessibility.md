@@ -17,20 +17,18 @@ in-game settings add what roblox lacks: music, sfx and ui volume, camera shake, 
 
 ## contrast and color
 
-- 4.5:1 for body text, 3:1 for large text (24 px, or 19 px bold), icons, meaningful borders and selection highlights.
-- test over the brightest and darkest scenes in the game, not over a flat panel. ui over the world needs a backing panel or a stroke.
-- take a grayscale screenshot. every state (selected, disabled, rarity, low health) must still be told apart.
-- status and rarity pair color with an icon, shape or label.
+- meet the contrast ratios in [design.md](design.md) (color) over the brightest and darkest scenes in the game, not over a flat panel. ui over the world needs a backing panel or a stroke.
+- take a grayscale screenshot. every state (selected, disabled, rarity, low health) must still be told apart, which means each has an icon, shape or label beside its color.
 
 ## never one sense alone
 
 - every important sound has a visual cue: damage direction indicators, an icon for an offscreen alarm, a marker on footsteps where the game relies on them.
 - voiced lines get captions with the speaker's name.
-- haptics (HapticEffect, gamepad and phone) only ever add to a visual cue. use them sparingly, for impacts and "nope" moments like pressing a disabled button.
+- haptics (HapticEffect, gamepad and phone) only ever add to a visual cue. use them sparingly, for impacts and "nope" moments like pressing a disabled button. a button's own feedback needs no code: GuiButton.PressHapticEffect and HoverHapticEffect take a HapticEffect.
 
 ## time and pressure
 
-- toasts and hints stay 3 to 5s at least, longer for more text. important ones stay until dismissed.
+- toasts and hints stay for their reading time (the notification queue's rule, [screen-space.md](screen-space.md)). ones the player must act on stay until dismissed.
 - timed choices (quick-time events, trade confirms) get generous windows or a setting. no menu closes itself while the player reads.
 - hold-to-confirm as an alternative to rapid tapping.
 
@@ -50,28 +48,25 @@ in-game settings add what roblox lacks: music, sfx and ui volume, camera shake, 
 - a themed selection highlight: PlayerGui.SelectionImageObject for the whole game, or SelectionImageObject per element, sized in Scale so it fits any element.
 - selected state shows the hover visuals plus the highlight (SelectionGained and SelectionLost).
 - navigation sounds (move tick, confirm, back) matter on console.
+- PreferredInput MicroGamepad is a pad with no thumbstick (a TV remote): the same selection navigation with fewer buttons, so nothing may depend on a stick or on bumper shortcuts alone.
 - test with studio's Controller Emulator and a real pad. the virtual cursor is a fallback, not a design.
 - console: hide the chat window.
 
 ## input prompts
 
-- prompts follow UserInputService.PreferredInput: "E" on keyboard, the platform glyph on gamepad (UserInputService:GetImageForKeyCode returns Xbox or PlayStation art), a tappable button on touch.
-- UserInputService:GetStringForKeyCode maps a key to the player's keyboard layout, so an AZERTY player sees the right letter.
-- prompts swap the moment the input changes.
-- binding actions to inputs lives in `roblox-gameplay`.
+- prompts follow the active input: "E" on keyboard, the platform glyph on gamepad, a tappable button on touch, swapped the moment the input changes.
+- for actions built on the Input Action System, an InputActionLabel does this with no code: point its InputAction at the action and it shows the bound key or glyph, and follows device switches and rebinds. an InputBinding's DisplayImage or DisplayName overrides the platform art with the game's own.
+- custom prompt art reads UserInputService.PreferredInput, UserInputService:GetImageForKeyCode (Xbox or PlayStation art for the connected pad) and UserInputService:GetStringForKeyCode (the key on the player's keyboard layout, so an AZERTY player sees the right letter).
+- binding actions to inputs lives in `roblox-gameplay` (input.md).
 
 ## text and localization
 
 - leave 30 to 40% extra room for translated text. buttons use AutomaticSize X with a minimum width.
-- never bake words into images. text stays in labels so it can be translated and resized.
+- words live in labels, where they can be translated and resized. a word baked into an image can do neither.
 - AutoLocalize stays on, except on player names, chat and numbers that must not translate.
-- rich text typewriter effects animate MaxVisibleGraphemes, not string.sub, so tags never break mid-reveal. visible graphemes = rate x elapsed time. a `task.wait(0.01)` per glyph is really one glyph per frame, so it runs faster on high refresh displays. a tap shows the whole line.
+- typewriter text shows the whole line on a tap. reveal mechanics: [pitfalls.md](pitfalls.md) (text).
 - player-written text shown to other players is filtered on the server first (see `roblox-platform`).
 
 ## checks before done
 
-- every screen at PreferredTextSize Largest without clipping or overlap
-- reduced motion on: no slides, everything still readable
-- grayscale screenshot: every state distinguishable
-- a gamepad-only pass and a touch-only pass
-- a muted pass: nothing important missed
+the accessibility passes (largest text size, reduced motion, grayscale, gamepad only, touch only, muted) are listed in "done" in SKILL.md, each with the evidence it leaves.

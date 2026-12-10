@@ -1,6 +1,7 @@
 # compliance in depth
 
-read before adding paid random items, odds displays, sales and countdowns, bots, engagement rewards, trading, ads, notifications, subscriptions, user-made content, chat, admin tools, signs or any player text other players can see.
+read before adding paid random items, odds displays, sales and countdowns, bots, engagement rewards, trading, ads, notifications, subscriptions, user-made content, chat, admin tools, signs or any player text other players can see, or answering a data deletion request.
+these rules change a few times a year. before shipping a feature on one, re-read its page (`https://create.roblox.com/docs/reference/engine/classes/PolicyService.md`, and the search at `/docs/api/search?q=`).
 code: [artifacts/policy-gate.luau](artifacts/policy-gate.luau).
 
 ## PolicyService
@@ -27,6 +28,8 @@ code: [artifacts/policy-gate.luau](artifacts/policy-gate.luau).
 - hidden features emit no analytics events, or dashboards count people who never saw the feature.
 - `CanViewBrandProjectAsync(player, brandProjectId)` is server only, for brand deals with a Roblox-issued project id.
 - more than 100 concurrent policy calls in flight errors. warm the cache on join, not per click.
+- a join-time call that failed is retried with backoff in the background. until it answers, every gate reads closed, and a remote that arrives before the answer is refused, not queued.
+- test both answers: Studio's Player Emulator (Test menu) sets region and policy, so each gate is seen open and closed.
 
 ## paid random items
 
@@ -109,7 +112,7 @@ ads (rules from May 4 2026):
 
 ## data deletion and privacy
 
-- right-to-be-forgotten: user ids attached to data store keys (userIds argument or `profile:AddUserId`) let the deletion tooling find them. memory store data holding a user must be removed within 30 days of a request.
+- right-to-be-forgotten: per-player keys carry the user id in a fixed pattern (`User_{UserId}`) and a deletion template names it, so Roblox removes them on request ([data.md](data.md)). user data anywhere else (shared records, memory stores, your backend) is removed within 30 days from the erasure webhook ([cloud.md](cloud.md)).
 - do not store chat group ids, policy answers, or other per-session platform data after the player leaves.
 - logs and webhooks carry user ids, not names or message text.
 - log game actions (bought, rolled, traded, opened menu), never raw input: no key codes, click streams or mouse samples sent to the server. an activity tail is built from actions.

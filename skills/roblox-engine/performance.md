@@ -1,17 +1,29 @@
 # engine performance
 
-read when a scene, npc crowd or network path is slow, before a content pass that adds many parts, npcs or effects, or when picking settings for scenery. code-level tuning (hot loops, allocation, native, profiling labels) is in `roblox-scripting` performance.md, budgets and the audit in `roblox-verify`, mesh density and collision in `roblox-environment` modeling.md.
+read when a scene, npc crowd or network path is slow, before a content pass that adds many parts, npcs or effects, when picking settings for scenery, or when load time or memory is the problem. code-level tuning (hot loops, allocation, native, profiling labels) is in `roblox-scripting` performance.md, budgets and the audit in `roblox-verify`, mesh density and collision in `roblox-environment` modeling.md.
 
-measure first: MicroProfiler and the dev console before and after each change, one change at a time. [render-audit.luau](../roblox-verify/artifacts/render-audit.luau) lists the settings below that cost frame time for nothing.
+measure first: MicroProfiler and the dev console before and after each change, one change at a time. a fix is done when the before and after numbers are written down from the same spot and the same device. [render-audit.luau](../roblox-verify/artifacts/render-audit.luau) lists the settings below that cost frame time for nothing.
+
+where the time goes, by MicroProfiler scope:
+
+| scope | means |
+|---|---|
+| physicsStepped, worldStep | physics: too many simulated assemblies, constraints or precise collision |
+| stepHumanoid, stepAnimation | humanoid control and animation: too many Humanoids or animated rigs |
+| updateInvalidatedFastClusters (over about 4 ms) | rigs or avatars built or changed too often |
+| ProcessPackets | incoming network: remotes and property changes |
+| Allocate Bandwidth and Run Senders | outgoing replication on the server |
 
 ## scenery settings
 
 - Anchored on every static part, so the engine skips physics simulation on scenery.
 - CastShadow off on small parts, foliage, background props and every invisible part (carriers, hitboxes, zones). keep it on the pieces whose shadow reads (buildings, trees, characters, big props).
 - CanCollide, CanTouch and CanQuery off where unused, and Box collision on anything non-collide (rules in [spatial.md](spatial.md) and `roblox-environment` modeling.md).
-- semi-transparent parts sparingly. overlapping partial transparency draws the same pixels again for every layer (overdraw). delete layered transparencies: stacked glass, fog cards and leaf planes over each other.
+- Transparency is 0 or 1 wherever the look allows. overlapping partial transparency draws the same pixels again for every layer (overdraw). delete layered transparencies: stacked glass, fog cards and leaf planes over each other.
 - big lights stay still. a large shadow-casting light that moves or changes range every frame redraws its shadows each frame. few shadow-casting lights, spread out, never dense clusters.
 - RenderFidelity Precise only on hero meshes seen close; many Precise meshes is a known frame cost.
+- physics stepping stays adaptive (`Workspace.PhysicsSteppingMethod`). Fixed steps every assembly at 240 hz, four times a frame.
+- mechanisms keep few constraints, and ragdoll limbs get NoCollisionConstraints or limits so they do not collide with each other.
 
 ## draw calls and batching
 
@@ -24,15 +36,14 @@ measure first: MicroProfiler and the dev console before and after each change, o
 ## clusters and models
 
 the engine groups parts into clusters for drawing. some changes force a rebuild:
-- size and scale changes, and other property changes on parts in a cluster. avoid them during play, especially on many parts at once.
+- size and scale changes, and other property changes on parts in a cluster. keep them out of play, above all on many parts at once.
 - too many parts in one Model: any change can rebuild the whole thing. split big builds into several Models by area or by piece.
 - skinned MeshParts moving inside a Model with no Humanoid keep re-sorting into spatial clusters. putting a Humanoid in that Model forces one cluster for it, so moving stops causing rebuilds. only for skinned meshes that really move: it costs memory and loses the spatial gain. profile before and after.
-- MicroProfiler tags `updateInvalidatedFastClusters` over about 4 ms usually mean avatars or rigs are being built or changed too often.
 
 ## moving many parts
 
 - batch transforms: `workspace:BulkMoveTo(parts, cframes)` for many loose parts, or one rig moved by its joints, instead of setting CFrame part by part in a loop.
-- procedural animation (aim, lean, recoil, look-at) writes `Motor6D.Transform`, not `C0` and `C1`, per the roblox performance docs. Transform is the property meant to change every frame.
+- procedural animation (aim, lean, recoil, look-at) writes the joint's `Transform`, the property meant to change every frame, never `C0` and `C1`. R15 avatar joints are AnimationConstraints (C0 and C1 are read-only there), older and custom rigs use Motor6Ds: find the joint by class and multiply into `Transform` in PreSimulation on the client. IKControl does look-at and reach without joint math.
 - attach extra parts (held items, effects) outside the avatar Model, welded or attached, not inserted into the character hierarchy after it spawns.
 
 ## humanoids and npcs
@@ -43,7 +54,7 @@ a Humanoid is expensive. per npc:
 - animate npcs on the client in crowds: create the Animator on the client and play tracks there. the server skips the animation work and replication, and each client can animate only the npcs near it.
 - pool npcs that respawn often: deactivate and park them, then reset and reuse, instead of destroying and cloning. building rigs and layered clothing is heavy.
 - spawn npcs only when players are near, and remove or park them when players leave the range.
-- do not change an npc's hierarchy after it spawns (adding parts, resizing, swapping accessories) unless needed.
+- an npc's hierarchy is finished before it spawns. adding parts, resizing or swapping accessories afterwards rebuilds its cluster each time.
 
 ## replication
 
@@ -63,7 +74,21 @@ the server sends changes every frame; more data means more cpu on both ends.
 - expensive work on `RunService.PreAnimation`, `PreRender`, `PreSimulation`, `PostSimulation` or `Heartbeat` runs every frame. throttle it with an accumulator (5 to 20 hz for checks that do not need every frame, [runtime.md](runtime.md)) or move it to an event.
 - a connection keeps its callback and everything it references alive until it is cleaned up. every connection ends one of three ways: `:Disconnect()`, `:Destroy()` on the instance that owns the event, or destroying the script it traces back to.
 - tables keyed by player are cleared on `PlayerRemoving`. a table that only grows is a leak, and every loop over it gets slower.
-- enable `Workspace.PlayerCharacterDestroyBehavior` so player objects and character models are destroyed automatically after a player leaves. without it, destroy them yourself: `task.defer(character.Destroy, character)` on `CharacterRemoving` and `task.defer(player.Destroy, player)` on `PlayerRemoving`.
+- set `Workspace.PlayerCharacterDestroyBehavior` to Enabled, so the engine destroys the old character on every respawn and the Player object on leave. without it, destroy them yourself: `task.defer(character.Destroy, character)` on `CharacterRemoving` and `task.defer(player.Destroy, player)` on `PlayerRemoving`.
+- per-frame work that cannot be removed is split: a 100 ms job run once a second is a visible stutter, the same job at 5 ms a frame is not. event-driven beats per-frame wherever an event exists.
+
+## load time and memory
+
+before play starts, the client downloads everything in ReplicatedFirst and ReplicatedStorage, the first contents of workspace, and whatever scripts preload.
+- streaming on is the biggest lever for both join time and memory ([streaming.md](streaming.md)). few persistent models.
+- ReplicatedStorage holds only what clients need at join. big models, maps and audio the player has not reached wait in ServerStorage and are sent when needed.
+- ReplicatedFirst holds the loading screen and nothing else.
+- `ContentProvider:PreloadAsync` only for the loading screen's images, key menu art and the spawn area. preloading every asset in the game is the common mistake.
+- texture memory follows pixel count, not file size: 1024x1024 costs four times 512x512. 512x512 is enough unless the image fills much of the screen, 256x256 for minor ones. tint one texture with `SurfaceAppearance.Color` instead of uploading a copy per color. trim sheets and sprite sheets (`ImageRectOffset`, `ImageRectSize`) share one image across many surfaces.
+- one upload per asset. the same mesh or image uploaded twice is two ids, loaded twice and never batched. packages keep ids shared.
+- collision geometry is memory too: Default and Precise fidelity cost the most, Box the least ("PhysicsParts" in the memory view).
+- audio loaded all at once is a quiet memory cost. load the sounds an area needs when the player gets there.
+- Studio runs server and client in one process, so its memory readings run high and the device emulator does not model device memory. memory is judged on a real low-end device.
 
 ## workspace organisation
 
@@ -73,6 +98,7 @@ the server sends changes every frame; more data means more cpu on both ends.
 
 ## sources
 
-- https://create.roblox.com/docs/performance-optimization/improve
-- https://create.roblox.com/docs/performance-optimization/design
-- https://create.roblox.com/docs/reference/engine/classes/BasePart (CanTouch)
+- https://create.roblox.com/docs/performance-optimization/improve.md
+- https://create.roblox.com/docs/performance-optimization/design.md
+- https://create.roblox.com/docs/reference/engine/classes/AnimationConstraint.md
+- https://create.roblox.com/docs/reference/engine/classes/BasePart.md (CanTouch)

@@ -18,6 +18,7 @@ every element belongs to a zone, and every zone has an owner and a slot count. w
 | bottom center | the player's own state: health, stamina, ability bar, hotbar | fixed layout, same spot every time |
 | bottom left and right corners | Roblox's thumbstick and jump zones on touch | nothing interactive of ours |
 | top bar row | Roblox's buttons | only TopbarSafeInsets items |
+| top left and top right, under the top bar | Roblox's chat window and player list while they are open | ours only where theirs is turned off (`SetCoreGuiEnabled`), or checked with both open |
 | full screen | menus and modals, through the menu stack | gameplay hud hidden while open |
 
 - an element without a zone does not ship.
@@ -44,7 +45,7 @@ one spot, one queue ([artifacts/notification-queue.luau](artifacts/notification-
 - the spot is fixed (top center under the objective, or the upper right edge), out of the center and clear of the top banner.
 - priorities: critical (shows at once, pushes out the oldest info card), important, info. info that waited too long is dropped; it no longer matters.
 - the same key merges: "+50 coins" three times is one card "(x3)", and a repeated warning refreshes its timer instead of stacking.
-- at most 3 cards visible (6 for a reward feed, `flows.md`). time on screen follows reading time, about 0.3 s per word with a floor.
+- at most 3 cards visible (6 for a reward feed, `flows.md`). time on screen follows reading time: about 0.3 s per word, with a floor by priority (info 2.5 s, important 4 s, critical 5 s).
 - while a menu or cinematic is open, info and important wait; critical still shows.
 - one system owns each notice. two systems that both toast the same thing double it.
 
@@ -56,7 +57,7 @@ one spot, one queue ([artifacts/notification-queue.luau](artifacts/notification-
 
 ## picking a design from references
 
-study two or three games whose players look at ui the same way yours do. write a reference sheet for each (`roblox-plan` references.md) and take the patterns, not the look:
+the reference study itself (two or three games, a reference sheet each) is in [design.md](design.md), "choosing a design". the patterns it usually turns up:
 - action games: a thin frame at the edges, the center bare, status at bottom center, the minimap in a corner, the score and clock top center.
 - shop and inventory while playing: a docked side panel with a list (icon, name, price aligned right), the detail card beside the list, the world still visible.
 - strategy and management: dense docked windows with tabs, tables with icon columns and sortable headers, portraits as anchors, the map still showing on one side.
