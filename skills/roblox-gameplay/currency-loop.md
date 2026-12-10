@@ -42,6 +42,7 @@ a currency loop is any system where the player earns currency from sources, spen
 - free rewards (playtime, daily, codes, quest payouts) are sized in minutes of the player's current earn rate, never flat values. flat values get outrun by the core source and retuned forever. include them in the curve test.
 - multiple currencies only when each has a job: a soft currency earned everywhere, a prestige or event currency, and a premium one sold for Robux. more than three confuses.
 - a live game watches earned against spent per currency per day (`roblox-platform` live-ops.md economy events). earning that outruns spending for a week means the sinks stopped scaling.
+- denominations (copper, silver, gold) are one currency shown in parts: one integer in the smallest unit, a round step between parts (100), and prices written in the largest part that fits. they add flavor, never a second wallet.
 - one name per currency, the same in ui, quests, toasts and code. "Coins" in the hud and "Gold" in a quest reads as two currencies.
 - player levels: tune the XP curve and the level gates together in the curve test. a flat XP curve against gates at 2, 3 and 5 hits every gate in the first minutes and then nothing.
 

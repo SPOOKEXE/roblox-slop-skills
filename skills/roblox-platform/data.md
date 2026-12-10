@@ -84,6 +84,7 @@ until step 5, the player has no record. every remote handler and system gets it 
 - the transform may run many times (another server wrote between read and write). compute from the passed value only, no side effects, no yields.
 - return nil to cancel the write. return the existing userIds and metadata from `keyInfo` or they are cleared.
 - use UpdateAsync for any key more than one server writes: shared counters, guild records, mailboxes, global stock.
+- a shared record's key is an id minted when it is created (`HttpService:GenerateGUID(false)`), never the name players typed. the name is a field inside, so a rename, a filtered name or two groups wanting one name never touch the key.
 - `IncrementAsync` for plain integer counters. OnUpdate is deprecated; use MessagingService to announce changes.
 
 ## versions, backups, recovery
@@ -120,6 +121,7 @@ until step 5, the player has no record. every remote handler and system gets it 
 - `GetSortedAsync(false, 100)` max page 100. refresh every 60 seconds or more on one server and share it through attributes or MemoryStore.
 - for live, short-lived boards (this hour, this event) use a MemoryStore sorted map with a TTL, then copy the final result to an ordered store.
 - ordered stores have no versions. treat them as a rebuildable index, never the only copy of a value.
+- a public record (a board row, a first clear, a fastest run) holds the UserId, and the name is looked up when shown (`Players:GetNameFromUserIdAsync` in a pcall, results cached). a renamed account never shows a stale name. a setting lets a player appear as "Anonymous" on records other players read.
 
 ## right to be forgotten
 
@@ -133,6 +135,8 @@ until step 5, the player has no record. every remote handler and system gets it 
 the earn, spend and unlock flow is in `roblox-gameplay` (currency-loop.md). this is what reaches the record.
 - the record holds config ids and numbers (owned unlock ids, upgrade levels, wallet per currency, prestige count), never instances. the base is rebuilt from ids on load.
 - earnings tick in memory and reach the store through autosave, never one write per drop or click.
+- a currency with denominations (copper, silver, gold) is one integer in the smallest unit. the split is a display format, and nothing saves or spends the parts.
+- items: stackables as `definition id -> count`; rolled gear as rows of unique id, definition id and its rolled fields, each roll saved as a fraction of its range, never the computed stat (`roblox-gameplay` progression.md). final stats are recomputed on load.
 - offline earnings use `os.time()` saved at last save, capped, computed once on load on the server.
 - plot ownership is per-server runtime state, never saved. free the plot on leave.
 - placements are saved relative to the plot or area (grid cells and turns, or a local offset and yaw), never world positions. on load, run the shared fit check again and refund anything that no longer fits (`roblox-gameplay` placement.md).

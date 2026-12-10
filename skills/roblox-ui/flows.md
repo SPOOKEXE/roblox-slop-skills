@@ -45,6 +45,9 @@ discovery nudges, for systems the tutorial never shows:
 - a shop can be a proximity prompt at a counter in the world instead of a blocking modal. walking away is leaving, and the world stays live around it.
 - a bought cosmetic is worn at once. buying and then hunting for the equip button is a second purchase flow.
 - inventory conveniences, all in the first version: equip best, merge or fuse all, unequip all, favourite (protected from sell and merge), and a trash mode for selling many at once.
+- a gear card compares against the equipped item in the same slot: each stat as a signed difference with an arrow as well as a color, a missed requirement in the danger color with current and needed ("Strength 12 / 20"), and roll quality as a percent of the best roll.
+- an upgrade or skill card shows the current value beside the next level's ("120 to 135 damage"), read from the same config the server uses.
+- a hotbar slot is bound to an item id, not to one stack: it shows the bag's total and keeps working when a stack runs out.
 - "new" badges on collection and inventory entries, with a gradient sweep. viewing them clears them with one server call, not one per item.
 - prices, odds and wheel text come from config, never from strings typed into the ui. Robux prices come from Roblox (`roblox-platform` purchases.md), never from config or the ui.
 - one rarity color resolver (`Theme.RarityOf`) used by every surface: reel, card, billboard, podium, odds panel. two surfaces with their own color tables drift.
@@ -89,4 +92,5 @@ discovery nudges, for systems the tutorial never shows:
 - at most 6 cards on screen, 4 per row, each living 6s.
 - one place fires each notice ([screen-space.md](screen-space.md), the notification queue).
 - the card's icon falls back to the item definition's icon when the event carries none.
+- the same events fill a "recently received" list in the inventory (the last 50 grants, each with its reason), so a reward whose card the player missed can still be found.
 - countdowns (event timers, restocks) tick locally from a replicated server end time and are corrected on every sync, never by a remote per second.

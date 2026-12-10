@@ -36,6 +36,7 @@ write what the player should feel as a target, then derive the number from it. a
 - a sawtooth, not a ramp: each new zone starts a little easier than the end of the last, climbs, and ends on a spike (a boss, a gate). after the spike comes a rest and a reward that makes the player stronger.
 - one new thing at a time: a new enemy, hazard or mechanic first appears alone in a safe setup, then under pressure, then mixed with the old ones.
 - the player gets stronger in ways they can feel: a power gain under about 20% is not noticed. fewer, bigger steps beat many +2% steps.
+- late stages get harder by behaviour, never by health alone: a new role, a telegraph to learn, two roles that cover each other. player power compounds across every source while a health number only stretches the same fight ([progression.md](progression.md) power growth).
 - when players fail the same thing three times in a row, ease it in the open: a hint, a checkpoint, an offered easier variant. the player sees the help and can refuse it.
 
 ## tuning in a playtest
@@ -67,6 +68,7 @@ write what the player should feel as a target, then derive the number from it. a
 | everyone uses one weapon or route | a dominant strategy | the best pick per stage |
 | consumables pile up unused | too rare to risk, or no clear moment to use them | drop rate, and a use that is obviously right |
 | players stop at one stage | a wall: minutes to the next goal over target | the curve test at that stage |
+| late enemies die in one hit, or soak hits with nothing new to do | player power compounds across sources while enemies only gained health | the maxed-player column with every stat source on ([progression.md](progression.md)) |
 | the boss dies before its last phase | health below damage per second x the phases' length | boss health per phase |
 | new players die to the first enemy | the teaching step is missing | the first encounter alone, with one attack |
 | the wallet keeps growing with nothing to buy | sinks stopped scaling with sources | the late end of the curve test |

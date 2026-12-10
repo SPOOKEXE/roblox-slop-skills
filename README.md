@@ -15,7 +15,7 @@ Collection of tailored skills for different parts of the Roblox workflow with or
 | `roblox-vfx` | effects: beat sheets, telegraphs, particles, beams, ability choreography, crowded fights, ui effects, cleanup, cost |
 | `roblox-animation` | key poses first, timing, loops, layering, procedural rules, authoring and publishing clips |
 | `roblox-audio` | the sound list, meaning, mix table and ducking, variations, music by zone, playback and 3d falloff, checking a mix without ears |
-| `roblox-gameplay` | core loop, the first minute, failure and loss, balance, combat and enemies, input, camera, movement, interaction, zones, placement, currency loops, events, replayability |
+| `roblox-gameplay` | core loop, the first minute, failure and loss, balance, combat and enemies, progression (stats, gear, effects, abilities, loot), input, camera, movement, interaction, zones, placement, currency loops, events, replayability |
 | `roblox-polish` | polish tiers, polish ladder, blemishes and defaults, small details, game feel numbers, reuse |
 | `roblox-verify` | evidence: status words, what counts as evidence, order of work, studio playtests, checklists, world audit, render audit, shot list, comparison boards, performance budgets |
 | `roblox-critic` | scores out of 10 per metric, honest scoring rules, done bar and auto-fails, domain rubrics, research when fixes fail |

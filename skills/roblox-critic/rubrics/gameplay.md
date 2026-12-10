@@ -47,3 +47,10 @@
 - pacing with no target: stages that last minutes in a game planned for hours
 - currencies, rarities or systems the plan never named, invented while building content
 - hard gates that block an under-geared player outright where a risk gradient would do
+- a stat bonus written straight onto the final value instead of through the stat pipeline, so unequipping leaves drift
+- one class or code path per item type where one item kind with capability fields would do
+- late enemies that differ from early ones only in health and damage
+- an uncapped percent stat (cooldown reduction, resistance, dodge) that stacked sources push to 100%
+- an item with no source, a material with no use, or a buy price below the sell price somewhere in a craft chain
+- a paid boost left out of the balance table, so the maxed paying player falls outside every band
+- more systems than the loop can carry: a dozen half-built progression systems where three finished ones would play better

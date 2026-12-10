@@ -49,13 +49,13 @@ one folder per game project, `docs/game/`. every agent reads it at the start of 
 - `shot-list.md`: the fixed camera positions per scene from `roblox-verify`.
 - `pieces.md`: every piece, its domain, what blocks it, its polish tier, its current ladder step and status.
 - `scores.md`: critic score tables per piece per round, so progress and stalls are visible.
-- `decisions.md`: decisions and the reason behind each, one line each, marked user or assumed, plus the standing rules (hard rules the user states, such as "this zone is always dark").
+- `decisions.md`: decisions and the reason behind each, one line each, marked user or assumed, plus the constraints the plan is sized against, the three **pillars**, and the standing rules (hard rules the user states, such as "this zone is always dark").
 - `backlog.md`: ideas parked during a slice, with who asked and why. read back at the end of each slice.
 - `feedback.md`: every playthrough or review note with an owner and a status, closed only with evidence.
 - `references/<piece>.md`: the reference sheet for each piece built from a reference.
 - `explore/<topic>.md`: content explorations from `roblox-new-content-explore`: the gap, research, ideas, fit table and idea cards.
 - `words.md`: the game's terms, one word per concept, so code, ui text and saves use the same names as the design.
-- `systems.md`: one row per system: what it does, the save keys it owns, its entry points (remotes, public functions), its folder. checked against the code at every piece review.
+- `systems.md`: one row per system: what it does, when it opens for the player, the save keys it owns, its entry points (remotes, public functions), its folder. checked against the code at every piece review.
 - `evidence/<piece>.md`: a check | result table per piece from `roblox-verify`, with the status word, honest caveats (simulator, not a device; lint not warning-free; baseline and final measured different things), and the temporary test hooks that were removed.
 
 ## repo agent guide

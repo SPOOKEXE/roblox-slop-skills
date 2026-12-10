@@ -54,6 +54,9 @@ every defence has a cost and a counter, so no option is always right:
 - an unreachable target resets the fight: when pathing to the target fails for about 3 s, the enemy uses a ranged attack or returns home. an enemy the player can hit from a ledge it cannot reach is a free reward source.
 - attack tokens cap how many enemies attack one player at once (2 or 3 in melee). the rest circle and wait, and enemies in front of the camera get tokens first, so hits come from where the player is looking.
 - an off-screen attack carries a sound cue the player can turn toward.
+- disposition is a config field per enemy kind: passive (never attacks, flees when hit), defensive (fights back at whoever hit it), aggressive (attacks on notice). the player can read it before the first hit, from a name color, a stance or a sound.
+- who fights whom is a faction table (hostile, neutral, friendly per pair), read in resolver step 1. predators that hunt wildlife and two camps at war are rows in it. a kill made by an npc pays nobody, and a player's reward follows their damage share, so a fight between npcs is never a free farm.
+- an enemy that heals, eats or calls for help mid-fight does it as a telegraphed action of 1 to 2 s that a hit or a stagger interrupts. a heal the player cannot stop is only more health.
 - roles over stats: fodder, ranged, rusher, tank, support. a wave mixes roles and sizes ([artifacts/spawn-table.luau](artifacts/spawn-table.luau) mixes one big, a few medium and many small, and adds 25% count per extra player). a new enemy appears alone first, then mixed into waves.
 - spawns are out of sight and at least about 30 studs from any player, with a cap on living enemies per player.
 

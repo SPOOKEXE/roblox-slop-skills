@@ -1,6 +1,6 @@
 ---
 name: roblox-gameplay
-description: Gameplay design for Roblox, how a game or system plays. Covers the core loop, combat and enemy ai, controls, camera, movement, interaction, zones, placement, economy and currency loops (tycoon, simulator, idle, clicker), quests and onboarding, rounds and leaderboards, replayability, difficulty and balance. Use when designing, tuning or reviewing any gameplay system or its numbers, including a system not listed here.
+description: Gameplay design for Roblox, how a game or system plays. Covers the core loop, combat and enemy ai, controls, camera, movement, interaction, zones, placement, economy and currency loops (tycoon, simulator, idle, clicker), quests and onboarding, character progression (stats, gear, status effects, abilities, loot tables), rounds and leaderboards, replayability, difficulty and balance. Use when designing, tuning or reviewing any gameplay system or its numbers, including a system not listed here.
 ---
 
 # roblox-gameplay
@@ -112,6 +112,12 @@ a **zone** is a named area that changes rules and presentation together: home ba
 - one balance table holds every stage side by side, and a test keeps the felt values inside their bands for the starting and the maxed player.
 - [balance.md](balance.md): read when writing or tuning any number a player feels, planning pacing, hunting a dominant strategy, setting drop rates, or when a playtest says too easy, too hard or grindy.
 
+## progression
+
+- every bonus reaches a stat through one pipeline in one order (flat adds, percent adds, multipliers, cap). gear, effects, sets, pets and paid boosts are sources into it, and nothing writes a final value.
+- an item is a definition row plus a saved instance, one item kind with optional capability fields. a new stat, item, effect, ability or drop is a config row.
+- [progression.md](progression.md): read when a game has a stat sheet, levels or mastery, equipment, rolled or upgradeable items, buffs and debuffs, skills, classes, pets or loot tables.
+
 ## replayability
 
 - every game serves a few named player motivations, and its loop has a minute action, a repeated action set and a progression engine.
@@ -139,6 +145,7 @@ done = a playtest log with each check below that applies, each with its evidence
 - death and failure: the cause is shown, the player is back in play inside the target, and banked progress is intact.
 - per system, where the game has it:
   - combat: [combat.md](combat.md) done.
+  - stats, items, effects and loot: [progression.md](progression.md) done.
   - currency loop: the curve test and the unlock tree validation pass, a double buy charges once, a rejoin rebuilds the base before any buy.
   - rounds: two clients show the same round and timer, a late joiner sees the live timer, and a score for any round but the live one is refused.
   - placement: every green ghost is accepted by the server, and non-integer, NaN and out-of-range requests are refused.

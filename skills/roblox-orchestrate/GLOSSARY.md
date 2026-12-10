@@ -35,6 +35,10 @@ _Avoid_: demo, MVP
 A hard rule the user stated ("this zone is always dark"), written in the decisions note and checked against every **Piece**.
 _Avoid_: preference, note
 
+**Pillar**:
+One of a game's three design choices, written as one thing over another ("cosmetics over paid power") in the decisions note. Every system serves at least one and breaks none.
+_Avoid_: goal, value
+
 **Gap**:
 The one shortfall a content exploration serves (first session, progression, drought, a motivation, a loop step, social), named with its evidence.
 _Avoid_: opportunity, need
@@ -110,5 +114,5 @@ A group of AI models matched to work by difficulty: heavy, standard or light.
 _Avoid_: model tier
 
 **Game notes**:
-The per-project folder of lasting state (**Style brief**, **Shot list**, the **Piece** graph, scores, decisions and **Standing rules**, the game's words, the idea backlog, the feedback log) that every agent reads at the start and updates at the end.
+The per-project folder of lasting state (**Style brief**, **Shot list**, the **Piece** graph, scores, decisions with the **Pillars** and **Standing rules**, the game's words, the idea backlog, the feedback log) that every agent reads at the start and updates at the end.
 _Avoid_: memory, scratchpad

@@ -37,6 +37,7 @@ a whole game, or work spanning several domains: `roblox-orchestrate` is primary,
 | code, systems | `roblox-scripting` | `roblox-engine` |
 | gameplay systems, numbers | `roblox-gameplay` (balance.md for any number a player feels) | `roblox-scripting`, `roblox-engine` |
 | combat, enemies | `roblox-gameplay` (combat.md) | `roblox-polish` (feel.md), `roblox-vfx`, `roblox-animation` |
+| stats, levels, gear, status effects, abilities, loot tables | `roblox-gameplay` (progression.md, with balance.md) | `roblox-platform` (data.md), `roblox-ui` (flows.md) |
 | saving, selling, teleports, live-ops | `roblox-platform` | `roblox-engine` |
 | maps, terrain, lighting | `roblox-environment` (terrain.md, levels.md) | `roblox-engine` (streaming.md, performance.md) |
 | buildings, interiors | `roblox-environment` (buildings.md) | `roblox-plan` reference-examples |
@@ -67,14 +68,14 @@ the Roblox skills hold much that is not about Roblox. keep the rules about playe
 | the work | borrow | focus line |
 |---|---|---|
 | a Blender model for any engine | `roblox-environment`, `roblox-polish`, `roblox-critic`, `roblox-plan` references.md | the blender section, modeling.md, the polish ladder, the modeling rubric, reference sheets. skip Studio, terrain and Roblox import limits, unless the model goes to Roblox |
-| gameplay in another engine | `roblox-gameplay`, `roblox-new-content-explore` | principles, the first minute, combat.md, balance.md, zones and context, currency-loop.md, replayability.md. skip remotes, Luau and the Roblox server model |
+| gameplay in another engine | `roblox-gameplay`, `roblox-new-content-explore` | principles, the first minute, combat.md, progression.md, balance.md, zones and context, currency-loop.md, replayability.md. skip remotes, Luau and the Roblox server model |
 | effects in another engine | `roblox-vfx` | beat sheets, choreography.md, layering and budgets. skip ParticleEmitter properties |
 | animation in another engine | `roblox-animation` | order of work, poses, timing, loops, layering. skip Animator, priorities and authoring.md |
 | sound in another engine | `roblox-audio` | the sound list, meaning, the mix table, variations, music by zone. skip SoundGroup api and playback.md |
 | a web or engine ui | `roblox-ui` | design.md, accessibility.md, flows.md, screen-space.md, the states list. skip UDim2, layout objects, Roblox safe areas and CoreGui |
 | level art in another engine | `roblox-environment`, `roblox-verify` | order of work, composition, lighting, landmark rings, playable space, buildings.md, levels.md, the shot list and the world audit's checks. skip terrain voxels and the MCP |
 | a custom engine that mirrors Roblox's object model | `roblox-engine` | what a class, property or service means and how it behaves. skip the MCP, platform services and Studio steps |
-| game design with no code | `roblox-new-content-explore`, `roblox-gameplay`, `roblox-plan` | gaps, generators, fit check, loops, motivations, balance.md, the design lenses. `roblox-platform` monetization.md and growth.md for economics, skipping api sections |
+| game design with no code | `roblox-new-content-explore`, `roblox-gameplay`, `roblox-plan` | gaps, generators, fit check, loops, motivations, progression.md, balance.md, the design lenses. `roblox-platform` monetization.md and growth.md for economics, skipping api sections |
 | process on any project | `roblox-orchestrate` process.md, `roblox-verify`, `roblox-critic` | slices, backlog, feedback ledger, status words, what counts as evidence, scoring honestly. skip Studio-specific locks |
 
 ## when nothing fits

@@ -9,6 +9,7 @@ how to judge ideas. read before the fit check step. gates first: one failed gate
 | gap | it fills the gap named in step 2 |
 | theme | it fits the style brief so well a player could guess it belongs. its names fit `words.md` |
 | standing rules | it breaks none of the user's standing rules in `decisions.md` |
+| pillars | it serves at least one **pillar** in `decisions.md` and breaks none |
 | loop | it attaches to one named loop step and feeds one loop layer. a feature that supports nothing is cut |
 | free loop | a free player can use and finish it. paid items attach to it, never complete it |
 | compliance | no paid random item without the server policy check and shown odds, no fake scarcity or countdowns that restart, no real brands, people or other games' content, text players write is filtered, fit for the game's age rating (`roblox-platform` compliance.md) |

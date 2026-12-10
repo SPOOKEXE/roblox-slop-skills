@@ -35,6 +35,16 @@ grilling works as a design tree: every decision branches into the decisions that
 
 done when the frontier is empty: every branch visited, every decision in `decisions.md`, and every assumed one listed for the user in step 5. nothing is decided silently.
 
+### what counts as written
+
+a plan is its written decisions, not its headings.
+- a sentence with a blank, "...", "tbd" or "in various ways" is an open decision. it goes to the frontier as a question with a recommended answer.
+- the loop and unlock sentences carry numbers. "after 3 quests the shop opens, at level 5 the forge" is written. "after some quests they unlock menus" is a template still waiting for its answers.
+- a heading with nothing under it is a `backlog.md` row, not a planned system.
+- each system is listed once, in `pieces.md`. a second list (an ideas table beside the mechanics list) drifts from the first.
+- the same estimate on every row means nothing was sized. size comes from breaking down to solvable pieces and counting blockers (step 3), never from hours typed beside a title.
+- a link, a screenshot or "like game X" with no note is not yet a reference. each gets its keep and change lines ([references.md](references.md)) or leaves the plan.
+
 ### expanding a system
 
 for every system, answer what, how, where, who and why, then expand each answer. example, "make a gun system":
@@ -57,6 +67,7 @@ for any system:
 - before rewriting a system, measure why the old one fails and write the causes down with numbers (e.g. "1 of 5 chained inputs landed"). plan against those causes.
 - write an authority table: each piece of state or motion, and which side simulates it and which side has the final say (e.g. the client runs its own attack timeline and hit sweep, the server validates and owns npc physics and every consequence).
 - list what is out of scope for this pass and what is deliberately left out, and where each would slot in later.
+- say when the player first meets the system, and which shared owners it reads or writes (the wallet, the inventory, the stat pipeline, the save). a system that touches five owners is planned after them.
 - a new content kind is an existing kind plus a field (a boss is an enemy with a boss id), not a parallel pipeline.
 - the first build is a stub that proves the data shape end to end (a boss that only uses the basic attack), before any features.
 - name the riskiest unknown (is it fun, does it hold frame rate, can the engine do it) and what would prove it. the first build goes through it.
@@ -64,6 +75,11 @@ for any system:
 - new ideas during a slice go to `backlog.md`, not into the current plan (`roblox-orchestrate` process.md).
 
 for a whole game:
+- write the constraints first, in `decisions.md`: who builds and how many hours a week, the budget, the target devices, the audience, a date if there is one. the plan is sized against them, and a plan larger than its constraints is cut before it is grilled.
+- write three **pillars**, each as a choice of one thing over another ("cosmetics over paid power", "short sessions over long grinds"). every system serves at least one. a system that breaks one (a paid attack-speed boost under the first) is changed, or the pillar is rewritten with the user; either way the result is a line in `decisions.md`.
+- count the systems. the slice holds the core loop and at most three supporting systems, and everything else waits in `backlog.md` with the loop step it would feed. a list of sixty systems is a backlog.
+- write the unlock schedule: for every system and menu, what opens it (a level, a quest, a zone) and the minute of play that falls at, in the `opens at` column of `systems.md`. the first session opens about three, one at a time, each when the player has a use for it.
+- draw the place map: which content shares the open world and which is its own place or reserved server (a dungeon, a raid, a match), and how a party arrives together (`roblox-platform` cross-server.md). the save shape and the travel flow hang off it.
 - write the core loop before any world: what the player does each minute, each session and each week, the target playtime per stage, and the player count per server. map size, plot count, travel times and pacing are derived from these. agents left without a target guess pacing short.
 - lock scale once, early: a standard character, the largest vehicle and the movement speeds go into the first greybox, and travel time between key places is set in seconds. every later rescale throws away placed work.
 - the first slice is one **zone** with the loop playable in greybox. art, props, biomes and weather wait until the user has played it.
@@ -165,7 +181,7 @@ explore widely early and narrow before making content at volume: a hundred items
 ## 5. present the plan
 
 show the user the plan before anything is dispatched, short enough to read in two minutes:
-- the core loop or the system in three lines, and what is out of scope.
+- the core loop or the system in three lines, the pillars and constraints for a whole game, and what is out of scope.
 - the style brief's theme, palette and one memorable thing, with the references.
 - the pieces table, the tracer bullet or slice, and what the user will be asked to play first.
 - every assumed decision, as numbered lines the user can overrule.
