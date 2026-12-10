@@ -7,6 +7,7 @@ Collection of tailored skills for different parts of the Roblox workflow with or
 |---|---|
 | `roblox-orchestrate` | runs the build: game notes, briefs, skill and model picking, evidence checks, working with the user and shared Studio |
 | `roblox-plan` | grilling, design references, style brief, piece graph |
+| `roblox-new-content-explore` | new content ideas: the gap, research, idea generators, fit check, idea cards, cheap kill tests |
 | `roblox-scripting` | Luau code bar, types, performance, code design, tooling, tests |
 | `roblox-environment` | composition, lighting, landmark rings, nature rules, terrain, blender models |
 | `roblox-ui` | game UI and UX: design principles, layout, accessibility, mockup handoff, menus |

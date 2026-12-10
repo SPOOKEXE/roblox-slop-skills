@@ -49,6 +49,7 @@ then expand again:
 - lock the game's nouns early in `words.md`: currencies, rarity tiers, zone names. an agent with no list invents its own ("suns" next to coins).
 - record hard rules the user states ("always dark here", "no hand-holding") as standing rules in `decisions.md`, not as chat.
 - new ideas during a slice go to `backlog.md`, not into the current plan (`roblox-orchestrate` process.md).
+- when the plan needs new content (what to add, an update, a gap in the loop), explore it with `roblox-new-content-explore` first; its accepted idea cards come back here as pieces.
 - for a whole game, pick the player motivations it serves and plan the retention systems (onboarding, dailies, quests, events, social) now, not after launch (`roblox-gameplay` replayability.md).
 - plan the paid catalogue with the loop: which loop step each pass or product attaches to, the entry price, the anchor, and one repeatable product (`roblox-platform` monetization.md).
 

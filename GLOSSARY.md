@@ -27,6 +27,14 @@ _Avoid_: demo, MVP
 A hard rule the user stated ("this zone is always dark"), written in the decisions note and checked against every **Piece**.
 _Avoid_: preference, note
 
+**Gap**:
+The one shortfall a content exploration serves (first session, progression, drought, a motivation, a loop step, social), named with its evidence.
+_Avoid_: opportunity, need
+
+**Idea card**:
+One proposed piece of new content written as the player meets it and as the team builds it, with its gap, loop step and kill test.
+_Avoid_: pitch, feature request
+
 **Evidence**:
 Logs, test output, screenshots or profiler numbers that prove a **Piece** works. A claim without it is not done.
 _Avoid_: proof, confirmation

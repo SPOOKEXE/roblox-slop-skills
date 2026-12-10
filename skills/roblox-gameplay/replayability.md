@@ -62,6 +62,7 @@ pick 3 to 5 the game serves, write them in the game notes, and give each a featu
 
 ## avoiding content drought
 
+new content ideas, from the gap to tested idea cards: `roblox-new-content-explore`.
 - build reusable systems first (a zone kind, an enemy kind, an event kind), then make content as data on them.
 - cheap variants: recolours, new item sets on an existing system, remixed layouts. most of a drop should be these.
 - never build a new system inside a cadence release. ship the system early behind a flag, then fill it with content drops.

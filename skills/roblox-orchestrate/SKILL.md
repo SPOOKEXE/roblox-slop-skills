@@ -41,6 +41,7 @@ one folder per game project, `docs/game/`. every agent reads it at the start of 
 - `decisions.md`: user decisions and the reason behind each, one line each, plus the standing rules (hard rules the user states, such as "this zone is always dark").
 - `backlog.md`: ideas parked during a slice, with who asked and why. read back at the end of each slice.
 - `feedback.md`: every playthrough or review note with an owner and a status, closed only with evidence.
+- `explore/<topic>.md`: content explorations from `roblox-new-content-explore`: the gap, research, ideas, fit table and idea cards.
 - `words.md`: the game's terms, one word per concept, so code, ui text and saves use the same names as the design.
 - `systems.md`: one row per system: what it does, the save keys it owns, its entry points (remotes, public functions), its folder. checked against the code at every piece review.
 - `evidence/<feature>.md`: a check | result table per feature, with honest caveats (simulator, not a device; lint not warning-free; baseline and final measured different things), plus the temporary test hooks that were removed.
@@ -93,6 +94,7 @@ before dispatching, look through the available skills and mcp tools, and name th
 - gameplay systems: `roblox-gameplay`, `roblox-scripting`, `roblox-engine`, plus `roblox-platform` when the system saves or sells.
 - vfx and abilities: `roblox-vfx`, `roblox-animation`, `roblox-audio`, `roblox-engine`.
 - planning: `roblox-plan`, plus grilling, prototype and ticket/breakdown skills.
+- new content and ideas (what to add next, an update, a new mechanic): `roblox-new-content-explore`, then `roblox-plan` for the accepted cards.
 - critique: `roblox-critic`, plus code review and design qa / audit skills.
 - polish: `roblox-polish`, plus the domain skill.
 

@@ -1,7 +1,7 @@
 # growth in depth
 
 read before setting retention or revenue targets, reading the dashboard, choosing what to build next, publishing to all ages, planning an update cadence or sending notifications.
-what to sell is in [monetization.md](monetization.md). analytics, funnels and a/b tests are in [live-ops.md](live-ops.md). reasons to come back are designed in `roblox-gameplay` replayability.md.
+what to sell is in [monetization.md](monetization.md). analytics, funnels and a/b tests are in [live-ops.md](live-ops.md). reasons to come back are designed in `roblox-gameplay` replayability.md. what to build next for a weak number: `roblox-new-content-explore`.
 
 source strength: strong = Roblox docs and announcements, or the GameAnalytics 2025 Roblox benchmark. weak = blogs and benchmark sites without published method. dates matter: discovery and payout rules change every few months, so check the current docs before building on one.
 
