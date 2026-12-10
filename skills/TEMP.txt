@@ -12,7 +12,7 @@ if its user interface, check it fits the game theme, reads at a glance, feels go
 
 ## screenshot-verification
 
-for buildings, models and animations the screenshot is the test. every visual piece goes through this loop until the critic finds nothing above minor.
+for buildings, models and animations the screenshot is the test. every visual piece goes through this loop until it meets the quality-critic done bar.
 
 ### shot list
 
@@ -43,8 +43,8 @@ judge every shot against a checklist, never a general "looks good". build the ch
 
 ### fresh critic
 
-the builder grades its own work too softly. a fresh subagent does the critique: it gets only the screenshots, the style brief and the checklist, and returns a list of findings ranked major/minor.
-builder fixes the findings, retakes the same shots, critic looks again. the loop ends when the critic finds nothing above minor.
+the builder grades its own work too softly. a fresh subagent does the critique: it gets only the screenshots, the style brief and the checklist, and returns scores and findings as set out in quality-critic.
+builder fixes the findings, retakes the same shots, critic looks again. the loop ends at the quality-critic done bar.
 
 ### reference side by side
 
@@ -459,6 +459,152 @@ rank pieces by how much the player sees them, and spend polish there:
 - hero: spawn area, main streets, weapons in hand, main character animations, hud, main menu, shop. full ladder plus extra critic rounds.
 - common: props and kit pieces used everywhere. full ladder once, then reused everywhere. polish pays most here, every copy in the game gets better.
 - background: far buildings, skyline, out-of-reach areas. ladder up to step 2 (detail and vary), judged only from player distance.
+
+# quality-critic
+
+the critic judges finished work inside its own domain, scores it, and says exactly how to make it better. "make it better" repeated with no plan improves fast, then stalls into turning the same knobs back and forth. a bar set before building, scores per part, and research when a fix fails beat many blind rounds.
+
+### set the bar before building
+
+- for every part of the piece (shell, light, haze, water; or hud, shop, inventory), write down what good actually looks like. real-world reference for realism, the style brief and references for stylised work.
+- score each part out of 10 against that description before the first fix.
+- give the reference a score too (i.e. the reference = 8.5). this calibrates the critic, so scores mean the same thing every round.
+- fix the lowest scoring part first. the weakest part drags the whole piece down most.
+
+### who critiques
+
+- two fresh critic subagents, acting as art directors (or lead engineers for code). they get the evidence (screenshots, frame strips, test output, profiler numbers), the style brief, the reference and the domain rubric below. they never get the builder's notes or excuses.
+- each critic scores every metric out of 10, with evidence for the score and the single most valuable fix.
+- where the two critics disagree by 2+ points on a metric, the lower score stands until the next round shows otherwise.
+- a gut check runs with the scores: "would a player call this cheap / unfinished / asset-flip?" for realistic work: "would a stranger call this CG?"
+
+### score anchors
+
+- 1-3: placeholder, broken, or clearly wrong.
+- 4-5: works, but generic. looks like a default or a free model.
+- 6-7: solid. fits in a released, decent roblox game.
+- 8-9: front-page quality. players notice and screenshot it.
+- 10: genre-defining. people copy it.
+
+### done bar
+
+- hero tier: every metric 8+.
+- common tier: every metric 7+.
+- background tier: every metric 6+, judged from player distance.
+- and no finding marked major from either critic.
+
+### when a fix fails: research, then change method
+
+- if a problem survives one fix, stop guessing. research how professionals build that thing (WebSearch, devforum, roblox docs, blender/artist tutorials, gdc talks, games known for it), then rebuild it their way.
+- change the method, not the knob. fake light rays made from glowing cards stay fake at every brightness. real light through real fog with shadows on is a different method.
+- get the physically real or structurally correct version first (real light, real materials, real data flow), then design on top of it.
+- stall detection:
+  - the last 3 rounds each changed only a small part of the result
+  - a value went up, then down, then up again
+  - a shot or piece barely changed across 3+ rounds
+  any of these means: rebuild that piece from scratch with a new approach (new camera, new layout, new structure), not another tweak.
+- performance problems: change one setting per test until the cause is found. measure before and after (render time, frame time, ms per frame in the MicroProfiler).
+
+### metrics for every domain
+
+| metric | what it checks |
+|---|---|
+| theme fit | matches the style brief and the game's theme |
+| design | clear idea, strong shapes/structure, reads well at a glance |
+| layout | arrangement, spacing, flow, hierarchy |
+| taste | restraint, nothing ugly or try-hard, feels made by someone who cares |
+| detail | the small-details layers from hyper-polish are present where they help |
+| consistency | same style, scale and quality across the piece and with neighbouring pieces |
+| variety | no visible repetition, variants used, nothing feels copy-pasted |
+| technical quality | the domain-specific mistakes list from grill-to-max-quality is clear |
+| performance | frame time, part/tri count, memory and network within budget |
+| fun / feel | satisfying to look at, use, or play. juice where it belongs |
+
+### domain rubrics
+
+each domain adds its own metrics on top of the shared ones.
+
+scripting:
+| metric | what it checks |
+|---|---|
+| correctness | does what was asked, verified by tests and a playtest |
+| security | server authoritative, remotes validated and rate limited |
+| robustness | race conditions, respawns, streaming, datastore failures handled |
+| readability | a dev can follow it in one read, naming is clear |
+| structure | deep modules, clean cut points, reuse, config where useful |
+| tests | public-function tests with known literals, compound tests, race tests |
+| observability | logs on major branches, profiling hooks on expensive paths |
+
+building / architecture / city layout:
+| metric | what it checks |
+|---|---|
+| composition | strong silhouettes, skyline, focal points, sightlines to landmarks |
+| layout and flow | paths make sense, walkable, players find their way without a map |
+| architecture | buildings look built for a purpose (doors, structure, windows at real heights) |
+| storytelling | every area answers "what happened here" |
+| density | rich where the player looks, no dead empty patches |
+| diversity | district identity, variety between blocks, mixed props |
+| consistency | one scale standard, one material language per area |
+| lighting and atmosphere | mood matches the brief, readable in every play condition |
+
+modeling:
+| metric | what it checks |
+|---|---|
+| silhouette | recognisable from its outline alone |
+| proportion and scale | right size next to a standard character and other props |
+| topology and cleanliness | normals, no loose verts or holes, sensible tri count |
+| materials and textures | pbr reads right in roblox lighting, wear where it belongs |
+| edge detail | bevels catch light, no razor-sharp cg edges where real ones are rounded |
+| pivot and rig readiness | origin/pivot placed for use, rigs and attachments ready |
+
+animation:
+| metric | what it checks |
+|---|---|
+| key poses | each key pose reads clearly on its own |
+| timing and spacing | weight, anticipation, follow-through, easing |
+| secondary motion | overlap, head, cloth, breathing, weight shift |
+| layering | priorities and weights right, free joints left free, blends with other tracks |
+| looping and transitions | seamless loops, clean blends in and out |
+| gameplay fit | readable at gameplay distance, timing matches the mechanic (hit frames, reload time) |
+| motion check | freeze the camera and compare first and last frames: things that should move do move |
+
+user interface / user experience:
+| metric | what it checks |
+|---|---|
+| hierarchy | the most important thing is obvious on every screen |
+| readability | text legible at phone size, contrast over gameplay |
+| usability | tasks take few taps, no dead ends, clear back/close everywhere |
+| feedback and juice | every action answers, rewards feel rewarding |
+| cross-platform | phone, tablet, desktop, console and gamepad all work |
+| onboarding | a new player understands what to do without reading a wall of text |
+| ui code | state apart from view, shared components, theme module used |
+
+vfx / lighting / audio:
+| metric | what it checks |
+|---|---|
+| readability | the effect tells the player what happened (hit, crit, heal, danger) |
+| physical truth | light, smoke, fire and fog behave like the real thing or a deliberate style |
+| exposure | nothing blown out to pure white or crushed to pure black unless intended |
+| timing | effects and sounds line up with the animation and the action |
+| mix | sounds balanced by SoundGroup, nothing too loud or missing |
+| cost | particle counts, light counts and shadow casters within budget |
+
+game feel / gameplay:
+| metric | what it checks |
+|---|---|
+| core loop | the main thing the player does is fun on its own, repeated |
+| responsiveness | input to visible reaction is instant |
+| clarity | the player knows their goal, their state and why they failed |
+| progression | rewards and pacing keep the player coming back |
+| fairness | deaths and losses feel earned, not random or laggy |
+
+### critic report format
+
+the critic returns:
+1. a score table: metric | score | evidence (which shot, frame, test or number) | top fix.
+2. findings ranked major / minor, each with the concrete fix (not "make it better", but "darken the window frames to match the brick and add grime decals at the base").
+3. the lowest scoring part, which the builder fixes first.
+4. any finding that already survived one fix, flagged for research.
 
 # orchestrate
 
