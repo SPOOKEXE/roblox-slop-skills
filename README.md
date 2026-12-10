@@ -5,7 +5,7 @@ Collection of tailored skills for different parts of the Roblox workflow with or
 
 | skill | job |
 |---|---|
-| `roblox-orchestrate` | runs the build: game notes, briefs, skill and model picking, evidence checks |
+| `roblox-orchestrate` | runs the build: game notes, briefs, skill and model picking, evidence checks, working with the user and shared Studio |
 | `roblox-plan` | grilling, design references, style brief, piece graph |
 | `roblox-scripting` | Luau code bar, types, performance, code design, tooling, tests |
 | `roblox-environment` | composition, lighting, landmark rings, nature rules, terrain, blender models |
@@ -13,9 +13,9 @@ Collection of tailored skills for different parts of the Roblox workflow with or
 | `roblox-vfx` | effects: beat sheets, particles, beams, ability choreography, ui effects, cleanup, cost |
 | `roblox-animation` | key poses first, layering, procedural rules |
 | `roblox-audio` | sound layers, mix, variations |
-| `roblox-gameplay` | core loop, replayability, combat, input, camera, movement, interaction, placement, currency loops |
+| `roblox-gameplay` | core loop, replayability, combat, input, camera, movement, interaction, zones, placement, currency loops |
 | `roblox-polish` | polish ladder, small details, polish tiers, reuse |
-| `roblox-verify` | evidence: studio playtests, shot list, performance budgets |
+| `roblox-verify` | evidence: status words, studio playtests, world audit, shot list, performance budgets |
 | `roblox-critic` | scores out of 10, done bar, research when fixes fail |
 | `roblox-engine` | engine reference: docs, studio mcp, client-server, streaming, spatial queries, runtime, quirks |
 | `roblox-platform` | backend services and live game: player data, purchases, monetization, growth metrics, live-ops, teleports, cross-server, compliance |

@@ -7,6 +7,20 @@ description: Collect evidence that Roblox work actually works and looks right, w
 
 a thing is done only with **evidence**: output logs, test results, profiler numbers, or screenshots you actually looked at. "it should work" is not evidence. this skill collects the evidence. `roblox-critic` scores it.
 
+## status words
+
+report every change with the strongest word that is true, and never round up:
+- written: the code or build exists, not run.
+- compiles: loads with no errors, passes type check and lint, not played.
+- played: exercised in a playtest, with the evidence.
+- seen: the user played or reviewed it.
+
+"every fix is in and compiles, none has been played" is a good report. a fix report names the `feedback.md` items it closes and says which status each reached.
+
+- facts about the world (what lies past the end of a road, whether a spawn is clear, how far apart two places are) come from a query, a measurement or a shot taken now, never from memory of what was built.
+- feel the agent judges poorly (driving, movement, camera, difficulty, scariness) goes to the user as a short list of what to try, in the report.
+- before a human playtest, every writing session holds. a playtest during edits tests a half-built world.
+
 ## done criteria
 
 each domain skill has a "done" section: `roblox-scripting`, `roblox-environment` (building and models), `roblox-ui`, `roblox-animation`, `roblox-audio`, `roblox-gameplay`, `roblox-vfx`. meet it and attach its evidence.
@@ -59,6 +73,8 @@ every round records part count, triangle count where relevant, and frame rate in
 - under about 5 ms of server frame time per system (MicroProfiler)
 - remote traffic kept small (network stats in the developer console)
 
+fill the map to its worst case early (every plot built, every spawn active) and measure. re-measure after every dense content pass (a forest, a scatter, a new biome): mass placement is where frame rate goes.
+
 detail that breaks a budget is swapped for cheaper detail (decals over parts, meshes over unions, fewer shadow-casting lights, streaming-friendly grouping). to find a cause, change one setting per test and measure before and after.
 
 ## checklists
@@ -109,6 +125,17 @@ run in the Device Emulator, and say it is the emulator, not a physical device.
 
 - the `roblox-scripting` check script: format check, lint with the real warning count, type check, lune tests, rojo build, `git diff --check`. paste its last lines into the evidence.
 
+### generated builds
+
+after any procedural, scatter or swarm-built pass, run [artifacts/world-audit.luau](artifacts/world-audit.luau) in edit mode and paste its summary line:
+- nothing floating: props, roots, posts and rocks meet the ground.
+- paths clear: no props, roots, lamps or low canopy in the clearance box over roads and trails.
+- no terrain poking through road parts.
+- spawns clear, including vehicle spawns sized for the vehicle.
+- no coplanar overlaps (z-fighting).
+
+then walk and drive the main routes at player eye height in the shot list.
+
 ### cleanup
 
 - remove fault-injection hooks, gate bypasses and test buttons, and turn the emulator off.
@@ -125,4 +152,5 @@ example code and templates. copy and adapt them, they are starting points, not f
 - [playtest.md](playtest.md): playtest modes, the mcp loop, multi-client tests with StudioTestService, the evidence block
 - [artifacts/capture-steps.md](artifacts/capture-steps.md): the capture run with the studio mcp tools
 - [artifacts/playtest-check.luau](artifacts/playtest-check.luau): execute_luau snippet: waits for systems, runs checks, counts output errors and warnings, returns one summary line
+- [artifacts/world-audit.luau](artifacts/world-audit.luau): execute_luau snippet for edit mode: floating models, blocked paths and spawns, terrain through roads, z-fighting blocks, as one summary line
 - [artifacts/perf-snapshot.luau](artifacts/perf-snapshot.luau): prints frame rate, frame times, counts and network for the budget check

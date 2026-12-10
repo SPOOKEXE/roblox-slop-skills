@@ -1,6 +1,6 @@
 ---
 name: roblox-gameplay
-description: Design Roblox gameplay systems such as combat, controls, camera, movement, interaction, building placement, currency loops (tycoons, simulators, idle, clicker), round-based events and leaderboards, npcs, economy, quests, progression, replayability, spawning and weather. Use when designing or reviewing how a Roblox game plays, or planning any gameplay system, including ones not listed here.
+description: Design Roblox gameplay systems such as combat, controls, camera, movement, interaction, building placement, currency loops (tycoons, simulators, idle, clicker), round-based events and leaderboards, npcs, economy, quests, progression, replayability, spawning, weather and zones. Use when designing or reviewing how a Roblox game plays, or planning any gameplay system, including ones not listed here.
 ---
 
 # roblox-gameplay
@@ -20,6 +20,8 @@ how a system plays. the code for it follows `roblox-scripting`, security and dat
 - clusters of mixed size: enemy waves, loot drops and rewards mixed in size and rarity, never uniform.
 - nature rules: spawns, weather, prices and difficulty follow rules tied to the world state (time, location, player count, progress), stored as config.
 - level of development locks facts: the core loop is locked and fun with placeholder art before content is made for it.
+- pacing has numbers: target minutes per stage and hours to the end of the content, set in the plan. without them pacing comes out far too short.
+- balance is its own pass: enemy damage and health, prices and income in one table, scaled against the player's stage. numbers typed in while building content are placeholders.
 
 ## combat systems
 
@@ -59,6 +61,24 @@ combat comes in many shapes: action melee, shooters, tower defense, turn-based, 
 - every interaction registers its cleanup before it yields, and the cleanup runs on every exit path.
 - the server decides the current objective, the client shows it. guides hide near the target and can be turned off.
 - [interaction.md](interaction.md): read when adding prompts, pickups, doors, npc talk, machines or objective markers.
+
+## zones and context
+
+a zone is a named area that changes rules and presentation together: home base, shop, safe zone, a danger ring, a boss arena, a biome. read from one module ([artifacts/zones.luau](artifacts/zones.luau)).
+- the server asks the zone before any zone-only action. the client tracks the player's zone, and every layer watches it.
+- each layer keys its own config by zone name:
+  - hud panels and prompts (`roblox-ui`)
+  - music and ambience (`roblox-audio`)
+  - Atmosphere, fog, ColorCorrection and light presets (`roblox-environment`)
+  - camera mode, input actions, footstep sounds
+  - spawn tables, enemy level, weather, drop rates
+
+  a new zone is one row per layer, not new code.
+- a zone-only control is hidden outside its zone and refused by the server outside it. hiding alone is not a rule, and a refusal alone is a dead button.
+- overlaps resolve by priority (an arena inside a biome). changes fade (music crossfade, a light tween over 1 to 2 s), and a new zone must hold for a moment before it counts, so walking a border never flickers.
+- the same watch pattern fits every context state: round phase, day or night, menu open, in a vehicle, carrying something. presentation reads the state and never keeps its own copy.
+- danger reads from the world before combat does: darker light, thicker fog, denser growth, tenser music and weather deeper in.
+- an environmental gate (dark, cold, toxic) opened by an upgrade (a lamp, a coat, a filter) makes progress felt. leave slack: an under-geared player can still push in at higher risk. hard locks are for story beats.
 
 ## currency loops
 
@@ -101,4 +121,5 @@ example code and templates. copy and adapt them, they are starting points, not f
 - [artifacts/placement-preview.client.luau](artifacts/placement-preview.client.luau): the placement ghost, snapped, gliding and tinted from the shared fit check
 - [artifacts/unlock-tree.luau](artifacts/unlock-tree.luau): unlocks for any currency loop as pure functions: buy checks per currency, available unlocks, next goal, yield per source, tree validation
 - [artifacts/objective-beam.client.luau](artifacts/objective-beam.client.luau): world-space guidance beam to the current objective, re-resolved twice a second
+- [artifacts/zones.luau](artifacts/zones.luau): named zones from tagged parts: priority on overlap, a server check for zone-only actions, and a client tracker that tells ui, audio and lighting when the zone changes
 - [artifacts/round-schedule.luau](artifacts/round-schedule.luau): round index, phase and seconds left from the shared clock (active window, podium window), with a seed per round

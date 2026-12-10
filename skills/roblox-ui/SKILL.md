@@ -49,6 +49,10 @@ if the ui could be dropped into any other game unchanged, it is too generic. pic
 
 a main screen arrives with all its states designed: default, hover, selected (gamepad), pressed, disabled with its reason, empty, loading, error, first-time, success and "not enough currency". plus its toasts, confirmations and tooltips. blank states are unfinished work.
 
+### context-scoped ui
+
+controls and panels that belong to a place or a moment (start wave at home, sell at the shop, vote during intermission) show only there. they watch the zone or phase (`roblox-gameplay` zones and context), and the server refuses the action anywhere else. a button that shows everywhere and fails outside its place reads as a bug.
+
 ## typography and copy
 
 - one font family for the theme, at most a second for display text and numbers. set through FontFace so weight and style are controlled.

@@ -5,21 +5,24 @@
 - ladder step: 1 blockout | 2 detail and vary | 3 combine and layer
 - model class: heavy | standard | light
 - blocked by / blocks:
+- owns in Studio: <region, service or folder>. does not touch: <the rest>
 
 ## load
 
 - skills: <domain skill>, roblox-engine, roblox-polish, roblox-verify, plus <other skills found for this domain>
 - glossary: roblox-orchestrate/GLOSSARY.md
-- game notes: docs/game/ (read style-brief.md, words.md and shot-list.md first)
+- game notes: docs/game/ (read style-brief.md, words.md, shot-list.md and the standing rules in decisions.md first)
 - references:
 
 ## the work
 
 <what to build at this step, in a few lines>
 
+not yet: <what is out of scope at this step, e.g. no props, no new currencies, no systems beyond this piece>
+
 ## done
 
 - done criteria: the "done" section of <domain skill>
 - done bar: <score> on every metric (roblox-critic), no major findings
 - evidence goes to: <path>
-- when finished: update pieces.md status and evidence, update systems.md and any doc the change touched, commit one change per commit, then report back with the evidence paths
+- when finished: update pieces.md status and evidence, close the feedback.md items it fixed, update systems.md and any doc the change touched, commit one change per commit, then report back with the evidence paths

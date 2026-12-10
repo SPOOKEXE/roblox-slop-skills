@@ -17,6 +17,17 @@ how to make a place look designed, believable and worth screenshotting. the poli
 - use height. stack spaces vertically where the theme allows (cliff villages, balconies, bridges between levels).
 - a repeated accent color across the scene (red banners, pink blossoms) carries the eye from area to area.
 
+## playable space
+
+roads, bridges and caves built only to connect two points come out too thin to play in. build spaces for the things that move through them.
+- size every path for the biggest thing that uses it: a road fits two vehicles passing plus a margin, bridges and gates fit the widest vehicle, doors and ceilings fit a character with the camera behind them. a roof right above the head traps the camera.
+- judge from player eye height while walking and driving, never only from a top-down fly-over. canopies, leaf lines and ceilings sit above camera height.
+- every building is enterable, a landmark, or cut. filler that no loop uses (a lone garage, a court, one boat in a yard) is clutter, and a swarm of builders multiplies it.
+- density and spacing come first, in greybox: how many buildings, how big, how far apart, how long the walk or drive. each building's quality matters less than the layout.
+- generated scatter stays off play paths: no props, roots or spawns on roads, trails and spawn pads. collision-heavy decor (roots, boulders) sits off the walking line or has collision off.
+- variety is per zone: each biome has its own small set of plants, rocks and trail material. every kind mixed everywhere reads as noise.
+- a zone's look (light, fog, color, ambience) is one row in the zone config (`roblox-gameplay` zones), so a new biome gets its mood without new code.
+
 ## lighting
 
 - every light has a visible source: lantern, lamp, window, fire, chandelier, screen, sun or moon.
@@ -26,6 +37,9 @@ how to make a place look designed, believable and worth screenshotting. the poli
 - distance fades into haze and takes on the sky color (Atmosphere density and haze). the cheapest depth there is.
 - god rays and mist only where light has something to pass through (trees, windows, waterfall spray).
 - value contrast: the focal point is the brightest or the most contrasting thing in view.
+- lighting and post-processing (Atmosphere, ColorCorrection, Bloom, shadows) get their own pass against a reference, owned by one session. effects added on the side of asset work fight each other.
+- mood rules from the user ("this area is always dark") go in the style brief per zone and hold at every time of day.
+- darkness, fog and density can rise with danger: the deeper area reads as threatening before any enemy appears (`roblox-gameplay` zones).
 
 ## the landmark ring
 
@@ -87,7 +101,7 @@ buildings fit their terrain: perched on cliffs, stilts in water, steps cut into 
 
 ## done
 
-done = the full shot list from `roblox-verify`, every path walkable, and the result matches the style brief. models: shots from front, side, top and close-up, alone and in context, checked for normals, holes, z-fighting and scale.
+done = the full shot list from `roblox-verify`, every path walkable and drivable at its intended width, the world audit clean (nothing floating, paths and spawns clear, no terrain through roads, no z-fighting), and the result matches the style brief. models: shots from front, side, top and close-up, alone and in context, checked for normals, holes, z-fighting and scale.
 
 ## artifacts
 

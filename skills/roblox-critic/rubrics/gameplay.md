@@ -43,3 +43,7 @@
 - one currency named two ways across ui, quests and code
 - a free loop that is incomplete without a pass
 - solo instances that split friends into separate copies of the world
+- a zone-only control that shows everywhere, or a zone rule enforced only by hiding the button
+- pacing with no target: stages that last minutes in a game planned for hours
+- currencies, rarities or systems the plan never named, invented while building content
+- hard gates that block an under-geared player outright where a risk gradient would do

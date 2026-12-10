@@ -59,3 +59,4 @@ judge strategy (does the screen solve the right problem), then structure (flow, 
 - pass names truncated before the benefit, or wasting width on "Gamepass"
 - purchase modals stacked on each other, or on a loading screen
 - Robux prices typed into the ui instead of read from Roblox
+- a cluttered hud: many panels, fonts and colors fighting, where one small cue (a few stars for difficulty) would do

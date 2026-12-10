@@ -35,7 +35,7 @@ read this when code asks "what is here", "is something in the way" or "how do i 
 - bound the candidate set first (tag, team, folder), then query space. a radius query over the whole map every frame is the classic server lag.
 - fast projectiles: step a ray each frame from the last position to the next one (`artifacts/projectile-step.luau`), so nothing tunnels through thin walls.
 - placement: snap, then `GetPartsInPart` with the candidate's hitbox against an Include list of the plot's placed items, then check the footprint stays inside the plot's bounds. the server repeats the same check before placing. the full placement flow is in `roblox-gameplay`.
-- zones (player entered area): either a downward raycast with an Include list of zone floor parts, or a bounds query per zone at 5 to 10 hz. diff the set each tick and fire entered / left. clear a player's zones on death and leave.
+- zones (player entered area): either a downward raycast with an Include list of zone floor parts, or a bounds query per zone at 5 to 10 hz. diff the set each tick and fire entered / left. clear a player's zones on death and leave. named zones that drive rules and presentation: `roblox-gameplay` artifacts/zones.luau.
 - custom indexes (grid, quadtree, octree) only for many mostly-static things queried often (pickups, foliage, map markers). hide them behind Insert / Remove / Update / Query. a coarse grid of cells keyed by `math.floor(pos / cellSize)` beats a tree for most games.
 - debug draws (ray beams, ghost boxes) sit behind a flag and clean themselves up.
 

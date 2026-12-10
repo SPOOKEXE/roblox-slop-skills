@@ -19,9 +19,23 @@ Every **Piece** or open decision whose blockers are all done, so it can start no
 The thinnest end-to-end version of a system that works, built before anything is widened.
 _Avoid_: MVP, prototype
 
+**Slice**:
+The smallest playable version of the core loop in one **Zone**, greyboxed and played by the user before the game widens.
+_Avoid_: demo, MVP
+
+**Standing rule**:
+A hard rule the user stated ("this zone is always dark"), written in the decisions note and checked against every **Piece**.
+_Avoid_: preference, note
+
 **Evidence**:
 Logs, test output, screenshots or profiler numbers that prove a **Piece** works. A claim without it is not done.
 _Avoid_: proof, confirmation
+
+## Play
+
+**Zone**:
+A named area that changes rules and presentation together (ui, music, lighting, spawns), read from one module.
+_Avoid_: region, area
 
 ## Polish
 
@@ -53,6 +67,10 @@ The fixed camera positions reused every round, so before and after screenshots s
 A fresh subagent that scores a **Piece** from its **Evidence**, the **Style brief** and a rubric, without the builder's notes.
 _Avoid_: reviewer, judge
 
+**Status word**:
+The strongest true word for a change: written, compiles, played, or seen by the user. Never rounded up.
+_Avoid_: done, working
+
 **Done bar**:
 The minimum **Critic** score per metric for a **Polish tier**, with no major findings left.
 _Avoid_: acceptance criteria, quality gate
@@ -64,5 +82,5 @@ A group of AI models matched to work by difficulty: heavy, standard or light.
 _Avoid_: model tier
 
 **Game notes**:
-The per-project folder of lasting state (**Style brief**, **Shot list**, the **Piece** graph, scores, decisions, the game's words) that every agent reads at the start and updates at the end.
+The per-project folder of lasting state (**Style brief**, **Shot list**, the **Piece** graph, scores, decisions and **Standing rules**, the game's words, the idea backlog, the feedback log) that every agent reads at the start and updates at the end.
 _Avoid_: memory, scratchpad

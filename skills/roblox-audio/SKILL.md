@@ -13,6 +13,7 @@ sound is half of polish and the cheapest kind of juice. engine rules (SoundGroup
 - one focal point: one lead sound per event. other layers support it and duck under it.
 - leading lines: sound cues lead the player: footsteps behind them, a distant alarm toward the objective, a rising sound before danger.
 - rhythm: music tempo and intensity follow pacing (calm while exploring, driving in combat).
+- music and ambience per zone and per context (home calm, deep forest dread, boss arena, intermission), keyed by zone name and switched by the zone watcher (`roblox-gameplay` zones). crossfade 1 to 2 s; never restart the same track on re-entry.
 - every light has a source: every sound comes from something in the world or an action. positional sounds sit on the part that makes them (buzzing lights, dripping water).
 - warm against cool: loud against quiet. silence before a big moment makes it hit harder.
 - landmark ring: a main event brings its layers (impact, body, tail, debris) and variations so it never repeats exactly.

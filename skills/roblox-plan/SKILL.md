@@ -43,6 +43,12 @@ then expand again:
 - list what is out of scope for this pass and what is deliberately left out, and where each would slot in later.
 - a new content kind is an existing kind plus a field (a boss is an enemy with a boss id), not a parallel pipeline.
 - the first build is a stub that proves the data shape end to end (a boss that only uses the basic attack), before any features.
+- for a whole game, write the core loop before any world: what the player does each minute, each session and each week, the target playtime per stage, and the player count per server. map size, plot count, travel times and pacing are derived from these. agents left without a target guess pacing short.
+- lock scale once, early: a standard character, the largest vehicle and the movement speeds go into the first greybox, and travel time between key places is set in seconds. every later rescale throws away placed work.
+- the first slice is one zone with the loop playable in greybox. art, props, biomes and weather wait until the user has played it.
+- lock the game's nouns early in `words.md`: currencies, rarity tiers, zone names. an agent with no list invents its own ("suns" next to coins).
+- record hard rules the user states ("always dark here", "no hand-holding") as standing rules in `decisions.md`, not as chat.
+- new ideas during a slice go to `backlog.md`, not into the current plan (`roblox-orchestrate` process.md).
 - for a whole game, pick the player motivations it serves and plan the retention systems (onboarding, dailies, quests, events, social) now, not after launch (`roblox-gameplay` replayability.md).
 - plan the paid catalogue with the loop: which loop step each pass or product attaches to, the entry price, the anchor, and one repeatable product (`roblox-platform` monetization.md).
 
@@ -69,6 +75,8 @@ the **landmark ring** matters most when expanding: a core system arrives with it
 ## 2. design references
 
 - ask the user for pictures of the design or theme they want.
+- for layout, ask for a top-down sketch with a color legend (red is roads, orange is the shop). it beats any description.
+- for structures and props, a real-world reference ("a normal road bridge with low fences", "a pickup like a full-size truck, unbranded") beats mood words, and metaphors get built literally. no brand names or trademarks in the result.
 - search for reference images.
 - look at other work in the session to see what style is wanted.
 - otherwise pick a design that fits the concept and theme the user describes. dark, horror, scary => gothic, zombie apocalypse, haunted house, or dirty and gritty. build around the idea.

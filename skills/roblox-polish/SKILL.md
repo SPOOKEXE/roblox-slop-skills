@@ -60,6 +60,9 @@ tune from these, then adjust by feel in a playtest:
 - chance-based procs and drops show an effect only on a hit. a miss is never advertised.
 - stats show on the character: speed lines, aura and trail strength scale with the stat, so growth is visible without opening a menu.
 - one feedback language across mechanics: every tap and hit uses the same pulse shape, and color tells mechanics apart.
+- every tier step (rarity, level, evolution, a vehicle or tool upgrade) changes at least two channels: color, silhouette or size, idle motion, sound, vfx. a static rare item reads as broken, and tiers that differ only in tint read as the same thing.
+- characters and creatures start minimal: simple eyes, no mouth, a small idle wobble. detailed faces built from parts fail first, so add detail only after the minimal version is approved.
+- judge each item in a set on its own before rejecting the set. keep the ones that work, redo the rest.
 
 ## polish alone, then in place
 

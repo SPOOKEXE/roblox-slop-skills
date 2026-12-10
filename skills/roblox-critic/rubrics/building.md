@@ -28,3 +28,8 @@ covers environments, architecture and city layout.
 - a round's level rebuilt in view of players instead of behind a wall or countdown
 - gates that toggle collision, trapping anyone standing in them
 - world-space text that scales with its wall instead of a fixed pixels per stud
+- paths built to connect points, not to play in: roads too thin for two vehicles, bridges narrower than the widest vehicle, ceilings that trap the camera
+- filler structures no loop uses (a lone garage, a court, one boat), often added by builders working in parallel
+- props, roots, lamps or spawns on roads and trails; terrain poking through road parts
+- every plant and rock kind mixed everywhere instead of a set per zone
+- a landmark with no reference that reads as a different building type
