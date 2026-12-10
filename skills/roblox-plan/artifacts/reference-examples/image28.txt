@@ -1,0 +1,40 @@
+reference sheet: one tree, four collision fidelities (example)
+
+the user's ask (practice, assumed): "set collision on imported props so the map does not lag, without players walking through things"
+references: image28.png (517x238, a studio screenshot: the same low-poly tree four times, each showing its collision geometry, labelled Box, Hull, Default and PreciseConvexDecomposition, with "least laggy" under the first and "most laggy" under the last)
+reading of the ask: a technique reference about physics cost. the visible mesh is the same in all four; only the invisible collision changes. confirmed with the user: assumed, default stated.
+
+EXPANSION
+- subject and purpose: collision shapes for imported meshes. the tree stands in for any prop with an awkward shape: rocks, statues, ruins, furniture, vehicles parked as scenery.
+- the four versions, left to right:
+  - Box: one box around the whole tree. the canopy box blocks a big empty space beside the trunk. cheapest.
+  - Hull: one convex wrap. it follows the outline but fills every gap (between branches, under the canopy). cheap.
+  - Default: the shape split into several small convex pieces by a voxel method. closer to the mesh, but holes, gaps and doorways can close up.
+  - PreciseConvexDecomposition: many pieces hugging the trunk and canopy. the closest fit and the most costly to build, store and simulate.
+- what stays the same: the visible tree, its size and its place. what changes: only the invisible second model physics uses.
+- the lesson behind the labels: collision is a model of its own and costs memory even when nothing touches it. the fit only matters where players touch the shape.
+
+JUDGEMENT
+| trait | good or bad | why | action |
+| Box on small or out-of-reach props | good | cheapest; nobody feels the difference | default for small anchored props |
+| Hull on props players bump into | good | cheap and close enough | default for medium props |
+| Precise on a tree nobody climbs | bad | the highest cost for no gameplay | Hull on the trunk, nothing on the canopy |
+| Box on a tree players walk under | bad | an invisible wall under the canopy | trunk-only collision |
+| Default on a mesh with a doorway or arch | bad | the voxel split can close the gap | invisible simple parts, or Precise only on that piece |
+| showing the collision geometry in a shot | good | the only way to see the real shape | keep as a check |
+
+ROBLOX FIT
+- set on the MeshPart (CollisionFidelity). Tunable adds a 0 to 1 precision slider, writable from a plugin only.
+- decoration turns off CanCollide, CanTouch and CanQuery, and still uses Box or Hull, because the collision geometry stays in memory either way.
+- big walkable pieces (bridges, stairs, ruins) get invisible simple parts as collision and the mesh's collision off: cheaper and smoother to walk on.
+- see it with studio settings, physics, show decomposition geometry.
+
+THE DELTA
+- keep: the side by side of fidelities as a check for hero imports.
+- change: the tree to trunk-only Hull collision.
+- fix: Precise on decoration, Box walls under canopies, Default on doorways.
+- add: a decomposition shot for every hero import in the model evidence.
+- remove: collision on anything players cannot reach.
+
+ONE-PARAGRAPH SPEC
+every imported mesh gets a collision fidelity chosen for what players touch: Box for small and out-of-reach props, Hull for props players bump into, invisible simple parts for big walkable pieces, and PreciseConvexDecomposition only where the real shape is walked on or through. decoration has CanCollide, CanTouch and CanQuery off and still uses Box or Hull. trees collide on the trunk only. every hero import ships with a shot of its decomposition geometry beside the mesh.

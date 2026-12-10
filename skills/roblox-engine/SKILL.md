@@ -184,7 +184,8 @@ everything that saves, sells, teleports or talks across servers is in `roblox-pl
 - 1 stud is roughly 0.28 m. a standard character is about 5 studs tall. check scale against a character.
 - simulate in one unit (studs) and scale only at display. two unit scales converted in many places drift apart (`roblox-scripting`).
 - MeshParts for detailed models, parts for blockouts and simple kit pieces.
-- CollisionFidelity: Box or Hull for most props, PreciseConvexDecomposition only where precise collision is needed. RenderFidelity Automatic for lod. Model.LevelOfDetail StreamingMesh keeps far landmarks visible when streamed out.
+- CollisionFidelity: Box or Hull for most props, PreciseConvexDecomposition only where precise collision is needed, Default loses doorways and holes. decoration keeps Box or Hull even with collision off, since the geometry stays in memory. RenderFidelity Automatic for lod (lower detail past 250 and 500 studs). Model.LevelOfDetail SLIM (or the legacy StreamingMesh) keeps far static models visible as composite meshes. full rules: `roblox-environment` modeling.md (collision, triangle size) and [streaming.md](streaming.md).
+- draw calls cost more than triangles. same MeshId plus same SurfaceAppearance, texture or material batches into one draw call; the importer does not de-duplicate, so import once and duplicate in studio.
 - turn CanCollide, CanTouch and CanQuery off on decorative parts that do not need them. this saves physics and query cost.
 - Anchored on everything static.
 - materials: built-in materials plus MaterialVariants for custom looks. SurfaceAppearance for pbr textures on meshes.

@@ -1,6 +1,6 @@
-# modeling: topology, edge flow and shading
+# modeling: topology, edge flow, shading, triangle cost and collision
 
-read when modeling anything curved, round, swept or deforming in blender, when cleaning a sculpt, boolean or generated mesh, or when a model's shading looks dented, wavy or faceted. worked examples: `roblox-plan` reference-examples image10 (boss on a curved panel), image11 (face loops), image12 (swept spiral).
+read when modeling anything curved, round, swept or deforming in blender, when cleaning a sculpt, boolean or generated mesh, when a model's shading looks dented, wavy or faceted, or when setting triangle density and collision for props. worked examples: `roblox-plan` reference-examples image10 (boss on a curved panel), image11 (face loops), image12 (swept spiral).
 
 ## loops follow the form
 
@@ -38,8 +38,48 @@ faces, joints and anything rigged:
 - try the smoothing angle as a set of variants (flat, smooth 60, smooth 80) on the real model, in studio lighting, on one comparison board (`roblox-verify` comparison boards), and pick per asset. trees, rocks and animals each want a different angle.
 - hard edges where the form really turns (a blade edge, a box corner), with a bevel or a split normal, so the highlight catches it.
 
+## triangle size and render cost
+
+read when a scene is slow with "not that many" triangles, when setting density for props seen at range, or when triangulating caps and n-gons. worked example: `roblox-plan` reference-examples image29 (one circle, three triangulations).
+
+the triangle count is half the story. how big each triangle is on screen is the other half:
+- gpus shade pixels in 2x2 blocks. every block a triangle's edge crosses does the work for all four pixels and throws the rest away. thin and tiny triangles are nearly all edge, so most of their work is waste.
+- triangles are also set up at a fixed rate (a few per clock), so a flood of tiny ones starves the rest of the gpu however fast it is.
+- measured on desktop gpus: above about 16x16 pixels per triangle, size stops mattering. around 8x8 it starts to cost. below that it falls off a cliff (10 to 20 times slower than optimal), and sub-pixel triangles are worse still.
+- triangle shape alone, same circle and same count: at about 49k vertices a fan or strip ran near 55 to 62 fps where max area held about 205; with 4x anti-aliasing, about 15 against 185.
+- roblox's own docs rank draw calls above triangles: meshes with the same MeshId and the same SurfaceAppearance (or texture, or material) batch into one draw call. import each asset once and duplicate it in studio, since the importer does not de-duplicate.
+
+rules that follow:
+- aim for every triangle to cover about 8x8 pixels or more at the distance it is normally seen. on a phone, far things shrink to a few pixels fast, so detail that only reads up close is wasted from the second ring out.
+- density by view distance, not by care taken: hero props seen close get the loops, background and skyline pieces get a few big triangles.
+- fat triangles, not slivers. keep triangles near equilateral; long thin ones cost like many tiny ones.
+- triangulate visible caps and n-gons yourself before export, with blender's triangulate modifier set to beauty (close to max area: fat in the middle, small at the rim). no fans from a center vertex (poke, ear clipping) and no strips on round faces. roblox triangulates whatever it is given, its way.
+- delete faces nobody sees: bottoms sunk into the ground, backs against walls, insides of merged pieces.
+- max area is not "as big as possible": one giant mesh spanning the map is drawn whenever any part of it is on screen, and it streams as one piece. split big environment meshes into chunks of roughly a room or a street, so culling and streaming can drop the parts out of view.
+- deforming meshes still need even, small quads at joints (above); this section is about rigid props and scenery.
+- far stuff: `RenderFidelity = Automatic` (the default) swaps to generated lower detail past 250 and 500 studs, each about half the triangles. it works best on meshes without textures, so a textured prop seen far still wants its own low version. distant mass (forests, skylines, crowds of props) becomes SLIM models or impostor cards: `roblox-engine` streaming.md "lod and render cost".
+- a mesh is capped at 20,000 triangles. that is a ceiling, not a target.
+
+## collision
+
+read when importing any mesh, or when a scene lags in physics with few moving parts. worked example: `roblox-plan` reference-examples image28 (one tree, four fidelities).
+
+collision is a second, invisible model, and it costs memory even when nothing touches it. match it to what players touch, not to what they see:
+- Box: the bounding box. cheapest. small props, anything out of reach, anything anchored and small.
+- Hull: one convex wrap. medium props a player bumps into (crates, barrels, rocks, trunks).
+- Default: a voxel-based split into several hulls. fast to build, but loses holes, doorways and hollows, so an arch or doorway mesh on Default can block the gap.
+- PreciseConvexDecomposition: the closest fit and the most costly. only where players walk on or through the real shape and simple parts cannot stand in.
+- Tunable: a precision slider from 0 to 1, set from a plugin only.
+- decoration: `CanCollide`, `CanTouch` and `CanQuery` off, and still Box or Hull, because the collision geometry stays in memory either way.
+- big walkable pieces (bridges, stairs, arches, ruins): invisible simple parts as the collision, with the mesh's own collision off. cheaper than Precise and walks better: flat floors, no snag edges.
+- a tree: the trunk collides (Hull or a hidden cylinder), the canopy does not.
+- check it: studio settings, physics, show decomposition geometry. look at it on every imported hero piece.
+- composite meshes from SLIM and streaming meshes have no collision or raycasts at all; the real parts handle that while streamed in.
+
 ## checks
 
 - every curved or deforming model ships with a wireframe shot and a glossy shaded shot from the same angle. a shiny material shows the dents, pinches and wobble a wireframe hides.
 - triangle count against the per-mesh limit and the piece's budget, noted beside the shots.
+- a wireframe shot from the normal play distance: if the wireframe reads as solid color, the triangles are too small for that distance.
+- collision fidelity set on purpose (collision, above), not left on the import default.
 - rigged meshes: a frame strip of the extreme poses (full smile, full bend), checked for creasing and collapsing volume.

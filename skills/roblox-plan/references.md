@@ -90,6 +90,8 @@ worked expansions in [artifacts/reference-examples/](artifacts/reference-example
 | image25 | one-room plan | work zones on walls, the brightest source deepest in |
 | image26 | cutaway concept | labelled rooms plus an exterior view: layout and silhouette in one sheet |
 | image27 | process reference | the design order: foundation, frame, rooms, wiring, paint; narrowing variance |
+| image28 | good/bad, collision | one tree with four collision fidelities, least to most costly; collision matched to what players touch |
+| image29 | good/bad, render cost | one circle triangulated three ways; fat max-area triangles beat fans and strips at the same count |
 
 ## domains
 
@@ -101,6 +103,7 @@ the same steps, with the parts that matter per domain:
 | buildings and places | layout, landmark, depth layers, light sources, palette, density | the landmark, the light color, one repeated accent |
 | interiors and floor plans | footprint shape, rooms by function, walking spine, wall angles and curves, light per room | the odd-shaped room, the brightest source, the centerpiece |
 | topology and shading | loop direction, density, rings around features, smoothing | the edge flow around the hardest feature, the highlight |
+| render cost and collision | on-screen triangle size, slivers, cap triangulation, collision fidelity, distance swaps | the triangle size at play distance, the collision shape |
 | lighting before and after | sun angle, sky, haze, grade, ground cover, what stayed the same | the light direction, the haze color, the brightest point |
 | ui | layout grid, type, color tokens, shapes, states, motion | the frame shape, the accent color, the button style |
 | vfx | beat sheet, shapes, colors over time, timing, sound | the color pair, the shape language, the impact timing |

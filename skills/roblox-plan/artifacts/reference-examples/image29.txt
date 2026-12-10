@@ -1,0 +1,37 @@
+reference sheet: triangulating a circle, fan vs strip vs max area (example)
+
+the user's ask (practice, assumed): "triangulate round caps and discs the cheap way, like the good one"
+references: image29.png (596x342, a cropped screenshot of an article on triangulation: three triangulations of the same 16-sided circle, two marked BAD and one marked GOOD, with the start of a frames-per-second chart below)
+reading of the ask: a technique reference about render cost, not a look. the same circle, the same vertex count, the same area; only the triangulation changes. confirmed with the user: assumed, default stated.
+
+EXPANSION
+- subject and purpose: the flat cap of any round shape. cylinder ends, coins, wheel faces, round windows, discs, plates, column tops, a tree trunk's cut end. also any flat n-gon face that has to become triangles.
+- the three versions:
+  - left, bad, fan: every triangle starts at the center vertex. all of them are long and thin, and they all meet at one point. the most common default and the slowest.
+  - middle, bad, strip: triangles zig-zag from one side to the other. almost all of them are long slivers.
+  - right, good, max area: one big triangle in the middle, then each step adds the triangle that covers the most of what is left. the triangles near the middle are fat, the small ones sit at the rim.
+- what stays the same across all three: the outline, the vertex count and the area covered. what changes: only how thin the triangles are.
+- the reason, from the article and from how gpus draw: pixels are shaded in 2x2 blocks. every block that a triangle's edge passes through does the work for all four pixels and throws some away. thin triangles are nearly all edge, so most of their work is thrown away, and a fan also piles every triangle's edge onto the center pixels. fat triangles have the least edge for their area.
+- the chart below the image (cut off) plots frames per second against the vertex count around the circle. all three start near the same frame rate at low counts. at about 49k vertices the fan and strip drop to roughly 55 and 62 fps while max area holds about 205; with 4x anti-aliasing it is about 15 and 17 against 185. read by eye from the article's charts.
+
+JUDGEMENT
+| trait | good or bad | why | action |
+| max area triangulation | good | least edge per area, fewest wasted pixels | keep as the default for caps and n-gons |
+| fan from the center | bad | slivers, and every edge piles onto one point | never on a visible cap |
+| strip across the circle | bad | almost all slivers | never on a visible cap |
+| same vertex count in all three | good (as a test) | shows the cost is triangle shape, not count | judge triangle shape, not only the count |
+
+ROBLOX FIT
+- roblox triangulates every mesh on import, and the triangulation it picks for an n-gon is not under the artist's control. triangulate in blender before export so the result is known: the triangulate modifier with the n-gon method set to beauty gives even, fat triangles close to max area. clip (ear clipping) and poke (a center vertex) give fans.
+- a cap that nobody sees (the bottom of a post sunk into the floor, the back of a sign against a wall) is deleted, not triangulated.
+- low vertex counts barely care: an 8-sided cap is cheap any way. the rule matters on hero caps with 16 or more sides and on caps repeated hundreds of times (coins, logs, pillars, wheels).
+
+THE DELTA
+- keep: max area on every visible flat cap and n-gon.
+- change: export pipeline gets a triangulate (beauty) step before fbx export.
+- fix: fans and strips on round faces.
+- add: a quick wireframe look at caps in the model evidence.
+- remove: hidden caps.
+
+ONE-PARAGRAPH SPEC
+every visible flat cap and n-gon is triangulated in blender before export, with the beauty method, so the triangles are fat near the middle and small only at the rim, close to max area. no fans from a center vertex and no strips of slivers on round faces. hidden caps are deleted. the wireframe of each round cap is part of the model evidence, and the triangle count stays the same; only the shape of the triangles improves.

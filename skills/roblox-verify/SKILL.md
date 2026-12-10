@@ -85,7 +85,7 @@ every round records part count, triangle count where relevant, and frame rate in
 
 fill the map to its worst case early (every plot built, every spawn active) and measure. re-measure after every dense content pass (a forest, a scatter, a new biome): mass placement is where frame rate goes.
 
-detail that breaks a budget is swapped for cheaper detail (decals over parts, meshes over unions, fewer shadow-casting lights, streaming-friendly grouping). to find a cause, change one setting per test and measure before and after.
+detail that breaks a budget is swapped for cheaper detail (decals over parts, meshes over unions, fewer shadow-casting lights, streaming-friendly grouping, simpler collision fidelity, impostors for distant mass). triangle count is not the whole cost: many tiny or thin triangles on screen cost far more than the same count of big ones (`roblox-environment` modeling.md, triangle size). to find a cause, change one setting per test and measure before and after.
 
 ## checklists
 

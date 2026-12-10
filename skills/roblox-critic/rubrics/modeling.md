@@ -5,6 +5,7 @@
 | silhouette | recognisable from its outline alone |
 | proportion and scale | right size next to a standard character and other props |
 | topology and cleanliness | normals, no loose verts or holes, sensible triangle count |
+| render cost | triangles big enough on screen at play distance, no slivers, caps triangulated max area, hidden faces deleted, collision fidelity chosen on purpose |
 | edge flow | loops follow the form, enough to read round and no more, quads where it deforms, clean rings around round features |
 | shading | smoothing suits the style, highlights run unbroken on a glossy shot, hard edges only where the form turns |
 | materials and textures | pbr reads right in roblox lighting, wear where it belongs |
@@ -24,3 +25,8 @@
 - a sculpt, boolean or remesh shipped as a dense directionless mesh
 - one smoothing angle for every asset, never compared as variants
 - no wireframe or glossy shot, so shading errors are never seen
+- detail far finer than the view distance needs: the wireframe at play distance reads as solid color
+- round caps fanned from a center vertex or stripped into slivers instead of triangulated max area
+- one giant mesh spanning the map, so it never culls or streams out
+- PreciseConvexDecomposition on decoration nobody touches; collision left on for props players never reach
+- distant forests and skylines drawn as full meshes instead of impostors or streaming meshes

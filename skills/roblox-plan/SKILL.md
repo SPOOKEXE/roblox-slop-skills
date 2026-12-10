@@ -142,5 +142,5 @@ explore widely early and narrow before making content at volume: a hundred items
 
 example code and templates. copy and adapt them, they are starting points, not finished systems.
 - [artifacts/reference-sheet.md](artifacts/reference-sheet.md): the reference sheet template, with a worked ice sword: expansion, good and bad, the delta, the one-paragraph spec
-- [artifacts/reference-examples/](artifacts/reference-examples/): twenty-seven worked expansions, `imageN.png` with its sheet in `imageN.txt`, listed in [references.md](references.md): renders and diagrams, game and tool ui, scenes and biomes, mesh topology, lighting before and after, building detail, floor plans with diagonal and curved walls, a cutaway concept, the design order
+- [artifacts/reference-examples/](artifacts/reference-examples/): twenty-nine worked expansions, `imageN.png` with its sheet in `imageN.txt`, listed in [references.md](references.md): renders and diagrams, game and tool ui, scenes and biomes, mesh topology, triangulation and collision cost, lighting before and after, building detail, floor plans with diagonal and curved walls, a cutaway concept, the design order
 - [artifacts/plan-example.md](artifacts/plan-example.md): a finished plan for a door system: decisions, lenses, pieces, tracer bullet

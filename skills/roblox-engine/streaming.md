@@ -51,8 +51,19 @@ read this when the place uses StreamingEnabled, the map is bigger than a few hun
 
 ## lod and render cost
 
-- `Model.LevelOfDetail = StreamingMesh` lets the engine draw a low-poly imposter of a streamed-out model at range, so distant landmarks stay visible. use it on big landmarks and skyline buildings, not on every prop.
-- `MeshPart.RenderFidelity = Automatic` drops mesh detail by distance. Precise only for hero meshes seen up close.
+- `Model.LevelOfDetail = SLIM` builds a cloud-made composite of the whole model at several detail levels, cutting draw calls, triangles and memory at range. it needs StreamingEnabled, a place saved to roblox and team create, and only fits static models (no Humanoid inside). use it on landmarks, skyline buildings and dense static clusters.
+- `StreamingMesh` is the legacy version: one coarse colored wrap with no textures, drawn outside the streaming radius. `Automatic` currently means disabled.
+- composite meshes (SLIM and StreamingMesh) have no physics, collision or raycasts. gameplay never depends on what only the composite shows.
+- `MeshPart.RenderFidelity = Automatic` (default) drops to generated lower detail past 250 studs and again past 500, each about half the triangles; best on untextured meshes. Precise only for hero meshes seen up close.
+- per-mesh limit: 20,000 triangles.
+
+impostor cards, for distant mass that SLIM does not cover (a forest ring, crowds of the same tree, a backdrop beyond the play space):
+- a card is a flat mesh with a baked picture of the object on it. roblox has no custom shaders, so the multi-view and ray-marched impostors of other engines are out; crossed cards (two or three planes through the center) are the practical form and hold up from most side angles.
+- bake the picture from the real model in the scene's light, with a normal map, and put both on a SurfaceAppearance (AlphaMode Transparency) so the card still takes the sun.
+- trim the card to the silhouette with a few extra vertices instead of a square of mostly clear pixels. clear pixels still cost (overdraw); this is the one place more triangles makes it cheaper.
+- every card shares one mesh and one atlas SurfaceAppearance, so a whole forest ring batches into few draw calls.
+- cards live where the camera never gets close: past the playable edge, or swapped in by the client cull below at a range where the swap does not read. BillboardGui is not a card: it is unlit ui and costs like ui.
+- judge the swap on a comparison board from the play camera: full model, card, and the two side by side at the swap distance.
 - engine streaming plus imposters cover most worlds. build a custom client cull only when the profiler shows draw cost from tagged props that streaming keeps loaded (dense foliage inside the target radius).
 
 custom client cull rules, when one is needed:

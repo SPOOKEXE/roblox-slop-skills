@@ -1,6 +1,6 @@
 ---
 name: roblox-environment
-description: Design and build Roblox environments and 3d models. Use when building maps, cities, terrain, interiors and floor plans (diagonal and curved walls), buildings, props or scene lighting, or modeling meshes in blender for Roblox (topology, edge flow, shading).
+description: Design and build Roblox environments and 3d models. Use when building maps, cities, terrain, interiors and floor plans (diagonal and curved walls), buildings, props or scene lighting, or modeling meshes in blender for Roblox (topology, edge flow, shading, triangle size, collision fidelity).
 ---
 
 # roblox-environment
@@ -136,10 +136,12 @@ building it in studio:
 - a reference image, game or named asset from the user is expanded into a **reference sheet** before any work (`roblox-plan` references.md). the builder works from the sheet's parts list, palette and signature details, with the image beside it.
 - anything past simple part builds (organic shapes, weapons, vehicles, characters, detailed props) is modeled in blender through the blender mcp.
 - modeling checks happen in blender: face orientation overlay for flipped normals, merge by distance for loose verts, applied transforms, clean uvs, bevels and modifiers applied before export.
-- topology: loops follow the form, enough to read round and no more, quads on anything that deforms, a quad ring around round features on curved surfaces, swept shapes built as sweeps. [modeling.md](modeling.md): read when modeling curved, swept or deforming shapes, cleaning a sculpt or boolean, or when shading looks dented or faceted.
+- topology: loops follow the form, enough to read round and no more, quads on anything that deforms, a quad ring around round features on curved surfaces, swept shapes built as sweeps. [modeling.md](modeling.md): read when modeling curved, swept or deforming shapes, cleaning a sculpt or boolean, when shading looks dented or faceted, or when setting triangle density and collision.
 - set the origin where roblox needs the pivot (a door's origin on its hinge, a gun's at the grip), so `:GetPivot()` and `:PivotTo()` work without fixes.
 - take model shots from blender renders while iterating, then again in studio after import, since materials and lighting change.
-- export fbx (or obj / gltf), import with the 3d importer, check scale next to a standard character, and stay under roblox's per-mesh triangle limit.
+- render cost: triangles sized for the distance they are seen at (about 8x8 pixels or more on screen), no slivers, visible caps triangulated with beauty before export, hidden faces deleted, big meshes split into chunks. triangle shape can matter as much as count (modeling.md, triangle size).
+- collision chosen per piece for what players touch: Box for small or unreachable, Hull for bumped props, invisible parts for big walkable pieces, Precise rarely (modeling.md, collision).
+- export fbx (or obj / gltf), import with the 3d importer, check scale next to a standard character, and stay under roblox's per-mesh triangle limit (20,000).
 - reuse in blender too: shared rigs and armatures, kit pieces in one .blend library, geometry nodes for variants, shared parts across models (one magazine for similar guns, one scope set for many guns, one human rig for all clothing).
 
 ## done

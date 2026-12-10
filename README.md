@@ -10,7 +10,7 @@ Collection of tailored skills for different parts of the Roblox workflow with or
 | `roblox-plan` | grilling, design references, style brief, piece graph |
 | `roblox-new-content-explore` | new content ideas: the gap, research, idea generators, fit check, idea cards, cheap kill tests |
 | `roblox-scripting` | Luau code bar, types, performance, code design, tooling, tests |
-| `roblox-environment` | composition, lighting, landmark rings, building detail ladder, floor plans with diagonal and curved walls, nature rules, terrain, blender models and topology |
+| `roblox-environment` | composition, lighting, landmark rings, building detail ladder, floor plans with diagonal and curved walls, nature rules, terrain, blender models, topology, triangle cost and collision |
 | `roblox-ui` | game UI and UX: design principles, layout, accessibility, mockup handoff, menus |
 | `roblox-vfx` | effects: beat sheets, particles, beams, ability choreography, ui effects, cleanup, cost |
 | `roblox-animation` | key poses first, layering, procedural rules |
@@ -19,7 +19,7 @@ Collection of tailored skills for different parts of the Roblox workflow with or
 | `roblox-polish` | polish ladder, small details, polish tiers, reuse |
 | `roblox-verify` | evidence: status words, studio playtests, world audit, shot list, comparison boards, performance budgets |
 | `roblox-critic` | scores out of 10, done bar, research when fixes fail |
-| `roblox-engine` | engine reference: docs, studio mcp, client-server, streaming, spatial queries, runtime, quirks |
+| `roblox-engine` | engine reference: docs, studio mcp, client-server, streaming and lod (SLIM, impostor cards), spatial queries, runtime, quirks |
 | `roblox-platform` | backend services and live game: player data, purchases, monetization, growth metrics, live-ops, teleports, cross-server, compliance |
 
 Terms used across the skills are defined in [GLOSSARY.md](GLOSSARY.md). A copy ships inside `roblox-orchestrate`; keep the two in sync.
