@@ -1,6 +1,6 @@
 # compliance in depth
 
-read before adding paid random items, odds displays, bots, engagement rewards, trading, ads, subscriptions, user-made content, chat, admin tools, signs or any player text other players can see.
+read before adding paid random items, odds displays, sales and countdowns, bots, engagement rewards, trading, ads, notifications, subscriptions, user-made content, chat, admin tools, signs or any player text other players can see.
 code: [artifacts/policy-gate.luau](artifacts/policy-gate.luau).
 
 ## PolicyService
@@ -9,9 +9,9 @@ code: [artifacts/policy-gate.luau](artifacts/policy-gate.luau).
 
 | field | gate it on |
 |---|---|
-| `ArePaidRandomItemsRestricted` | true blocks paid random items (see [purchases.md](purchases.md)) |
-| `IsPaidItemTradingAllowed` | trading items bought with Robux or Robux-bought currency |
-| `AreAdsAllowed` | immersive ads |
+| `ArePaidRandomItemsRestricted` | true blocks paid random items (see "paid random items" below) |
+| `IsPaidItemTradingAllowed` | false: no trading of items bought with Robux or Robux-bought currency |
+| `AreAdsAllowed` | immersive ads and rewarded video ads |
 | `IsEligibleToPurchaseSubscription` | showing subscription prompts |
 | `IsEligibleToPurchaseCommerceProduct` | real-world commerce products |
 | `IsContentSharingAllowed` | user-made text, images, video or audio others can see, and sharing content |
@@ -28,12 +28,38 @@ code: [artifacts/policy-gate.luau](artifacts/policy-gate.luau).
 - `CanViewBrandProjectAsync(player, brandProjectId)` is server only, for brand deals with a Roblox-issued project id.
 - more than 100 concurrent policy calls in flight errors. warm the cache on join, not per click.
 
-## honest odds
+## paid random items
 
+- a paid random item is any random outcome paid for with Robux or with currency bought with Robux: eggs, chests, crates, wheels, spins, random-duration items, enhancement (chance to upgrade), combination (fuse for a better roll), and probability modifiers (luck, pity, rate-up).
+- randomness earned free (a found key opens a chest, a quest reward roll) is exempt. once the same currency can be bought with Robux, it is paid.
+- before the spend, list every final outcome with numerical odds that sum to 100%.
+- the odds pop-up opens from a control labelled with a word ("Odds", "Info", "Details"), never a lone (i) icon.
+- outcomes that can only be won once update the shown odds for this player once won.
+- a luck item states its numerical effect ("+25% chance of Rare and above") and, while active, the shown odds update to the boosted numbers.
+- when `ArePaidRandomItemsRestricted` is true, the paid roll is blocked on the server and the player gets one of:
+  - a free earnable path to the same item
+  - a fixed outcome order, disclosed before purchase
+  - direct sale of the item at its expected value
+  - the item hidden
+  - the purchase blocked with a "not available" message
+  - the whole area or feature removed for that player
+- `IsPaidItemTradingAllowed` false: items bought with Robux or Robux-bought currency cannot be traded, gifted through trade, or listed. the check runs in the server trade function.
+
+honest odds:
 - the odds panel is served by the server from the same function and table the roll uses, for this player's current modifiers (luck, pity, boosts). shown odds and rolled odds can then never drift.
 - any luck, pity, new-player boost or rate-up that changes odds shows in the odds panel as numbers. no hidden luck, and no pity system switched off "for a test" while the panel still promises it.
 - reveal reels and spin fillers (the items sliding past the result) are drawn from the real distribution. weighting fillers toward rares makes rares "just miss" more than their odds. never near-miss on paid rolls.
 - a secret top rarity may show a silhouette instead of its look, but always prints its percentage.
+
+## fair presentation
+
+- discounts are real: compared against a price the item actually sold at. no permanent "sale", no short sales that exist only to pressure.
+- no fake low stock. a stock count is a real count.
+- countdowns show a real end time from config. no inaccurate timers, and no timer that restarts when it hits zero or on rejoin.
+- wording toward minors is not pushy: "View Item", not "GET IT NOW" or "LAST CHANCE".
+- promotions, offers and their art are suitable for all ages.
+- keep your own purchase log from receipts (product, price paid, time), so a disputed purchase can be checked.
+- pass ownership, including Pass Free Trials, is asked of Roblox where it matters and never saved ([purchases.md](purchases.md)). a trial that keeps its perk or hands out permanent loot misrepresents what was bought.
 
 ## bots and fake players
 
@@ -67,8 +93,19 @@ code: [artifacts/policy-gate.luau](artifacts/policy-gate.luau).
 ## subscriptions, ads and commerce
 
 - subscription benefits match the description on every platform for the full paid term, with no extra tasks to unlock them and no prompts to pay elsewhere.
-- immersive ads and rewarded video ads only for players with `AreAdsAllowed`.
 - commerce products only for `IsEligibleToPurchaseCommerceProduct`.
+
+ads (rules from May 4 2026):
+- register every ad integration in Ads Manager, and label ads as ads.
+- no independent rewarded ads: rewarded video goes through Roblox's own ad product only. no third-party ad SDKs.
+- rewarded ads are banned for players under 13. immersive and rewarded ads only where `AreAdsAllowed` is true.
+- no food, cosmetics, pharma or finance ads shown to under 13.
+
+## notifications
+
+- experience notifications and opt-in prompts are 13+ only ([growth.md](growth.md) has the limits).
+- banned content: disguised ads, false time pressure ("last chance!" when nothing ends), bait-and-switch (the notification promises what the join does not deliver).
+- text is personalized and true: what is ready, what starts, for this player.
 
 ## data deletion and privacy
 

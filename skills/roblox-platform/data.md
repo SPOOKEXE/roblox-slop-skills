@@ -38,6 +38,7 @@ a session lock writes "owned by server X" into the record. any other server that
 - renames and type changes are migrations. adding a field with a default is only a template change.
 - one shape per field. when a table can hold two nestings, or readers write `item.level or item.Level`, the fix is a migration to one shape, never more tolerant readers.
 - write the invariants next to the template: currency never negative, item ids exist in config, unique items appear once, derived fields recomputed on load rather than trusted.
+- split the record into an account section (receipt ids, one-time claims, purchase log, redeemed codes) and progression sections. resets replace a progression section whole and never touch the account section ([purchases.md](purchases.md)).
 - keep record keys stable and short. ids from config, not display names. dictionaries keyed by id, not arrays searched by name.
 - validate on load: clamp numbers, drop unknown item ids into a quarantine list (not silently), and log once per player.
 - test every migration with fixture records of every old version, including a corrupted one, in lune or a studio test.

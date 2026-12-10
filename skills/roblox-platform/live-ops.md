@@ -1,6 +1,7 @@
 # live ops in depth
 
-read before adding analytics, a/b tests, live-tunable values, codes, daily or playtime rewards, boosts or timed events.
+read before adding analytics, a/b tests, live-tunable values, codes, daily or playtime rewards, daily quests, a season pass, VIP payouts, limited bundles, boosts or timed events.
+what to sell and at what price is in [monetization.md](monetization.md). retention targets and update cadence are in [growth.md](growth.md). why players come back is designed in `roblox-gameplay` replayability.md.
 
 ## AnalyticsService
 
@@ -65,12 +66,58 @@ rules:
 
 ## daily rewards and streaks
 
+design:
+- evidence is mixed: one Roblox a/b test found no playtime lift. daily rewards only help a game that is already fun. they are a nudge, not a retention plan.
+- noticeable but never the main income. tie rewards to gameplay items (a spin, a crate key, a boost, a cosmetic) over raw coins; stacking many coin drips dilutes each one.
+- test a 5 to 7 day cycle before a 30 day one.
+- prefer cumulative (claim number n, whenever it happens) over consecutive. consecutive streaks read as punishment when broken. if a streak exists, give grace days and never hard-reset a 30 day streak.
+- never sell a streak restore on a loss the game created ([monetization.md](monetization.md)).
+- the rewards screen opens on join only when something is claimable. otherwise it stays a button with a badge.
+
+mechanics:
 - time comes from `os.time()` on the server. never the client clock.
-- store `lastClaimDay = os.time() // 86400` (UTC day number) and the streak count. claim allowed when today > lastClaimDay; streak continues when today == lastClaimDay + 1.
-- a missed day does not wipe the streak to 1. give a grace day (or a paid or earned streak freeze), or cycle the reward ladder without resetting.
+- store `lastClaimDay = os.time() // 86400` (UTC day number) and the claim count. claim allowed when today > lastClaimDay; a consecutive streak continues when today == lastClaimDay + 1.
+- a missed day does not wipe the streak to 1. give a grace day (or an earned streak freeze), or cycle the reward ladder without resetting.
 - claim, grant and record happen in one edit on the session-locked record, so two servers or two clicks cannot claim twice. check the reward can land first; if it cannot (bag full), it goes to the mailbox, the claim is never spent on nothing ([purchases.md](purchases.md), "grants that cannot fail halfway").
 - timed boosters store an end time (`os.time()` + duration), not a countdown, so they survive leaving and server hops. replicate the end time as `workspace:GetServerTimeNow()`-based attributes for the ui.
 - free rewards are sized in minutes of the player's current earn rate, not flat amounts. a flat drip either stops mattering or outgrows the core source and needs retuning every update (`roblox-gameplay` currency-loop.md).
+
+## VIP daily payout
+
+- VIP (pass or subscription) pays a fixed amount once per UTC day played. store `lastVipPayoutDay` in the record; pay on join or on the day rolling over mid-session, when today > lastVipPayoutDay and `GetPassOwnershipAsync(...).Owned` is true. a payout is a permanent grant, so a free trial does not pay it.
+- ownership is asked of Roblox at payout time, never saved ([purchases.md](purchases.md)), so a refund or lapse stops the payout with no extra code.
+- the payout is sized from the earn rate like any free reward, and shown in the rewards screen as claimed or claimable.
+
+## quests
+
+cadence:
+- dailies: finished in one session, small reliable rewards. weak: 3 to 5 a day, mixing ~5 minute and 15 to 20 minute tasks.
+- mid-term chains run days to weeks. achievements run months. hard challenge achievements re-engage veterans.
+- quest goals are things the game already wants played. never "spend Robux" or "buy X".
+
+dealing dailies:
+- today's set is a seeded pick from (UserId, UTC day): `seed = hash(userId, os.time() // 86400)`, drawn from the config pool with no repeats in a day. every server and every rejoin deals the same set, and only progress is saved.
+- progress is saved against the day number. a new day number means new quests and zeroed progress, without a reset job.
+- rerolling one quest (free once a day, or paid) saves the replacement id for that day only.
+- the same seed pattern deals the daily rotating shop offer ([monetization.md](monetization.md)).
+
+## season pass
+
+the Roblox design guidance (strong) plus data rules:
+- start with ~1 month and ~10 tiers. at least 1 week between seasons.
+- the free track auto-enrolls everyone. the premium track is a superset of free. a mid-season upgrade grants premium rewards for every tier already done.
+- premium is a developer product keyed by season id, or unlocked by a subscription ([monetization.md](monetization.md)). never a pass.
+- daily missions reset daily, rarely repeat, and mix easy, medium and hard across 3+ categories. optional hard weeklies. missions never require spending premium currency.
+- double XP in the final week.
+- a claim button plus a badge on the menu entry. unclaimed rewards are auto-granted at season end through the mailbox.
+- the final reward is a new asset retired after the season. rewards are shown as 3D models, not icons.
+- record: `season = { id, xp, claimedFree, claimedPremium, premium }`. when the config season id differs from the saved one, the old season's unclaimed rewards go to the mailbox, then the section resets for the new id.
+
+## limited bundles
+
+- the recurring limited bundle is what brings payers back over months ([monetization.md](monetization.md)). contents, price product id, start and end time live in config; a new bundle is a config change, not a deploy.
+- one purchase per player per bundle id, recorded from the receipt in the account section of the record ([purchases.md](purchases.md)).
+- the countdown shows the real config end time. it never restarts, and an expired bundle disappears ([compliance.md](compliance.md), "fair presentation").
 
 ## playtime rewards
 
@@ -91,8 +138,16 @@ rules:
 
 ## timed events
 
+design:
+- an event has its own currency, separate from the main economy. it is spent in the event shop and expires or converts at a fixed rate when the event ends.
+- model the event's expected value against a normal day: currency, XP and items per hour of event play vs normal play. an unmodelled event that out-earned normal play inflated the main currency and revenue fell.
+- size limited content so most players need weeks to finish it, not one weekend.
+- weekly fixed-time drops spike concurrent players but go stale without depth behind them ([growth.md](growth.md)).
+- list the event in Experience Events (up to 10 listed).
+
+mechanics:
 - deploy early, hide behind a config flag, flip it on: no server restart needed.
 - event start and end are absolute times in config. every server computes the state from the clock, so late-starting servers agree.
-- per-event rewards are keyed by event id in the player record.
+- per-event rewards and the event currency are keyed by event id in the player record.
 - a global rotating stock (shop items that change every window) is derived from the clock: window id = `os.time() // windowLength`, items = a seeded pick from that id. every server shows the same rotation with no shared store. a paid restock re-rolls for that player only, saved against the window id.
 - event data that should vanish (event leaderboard) goes to MemoryStore with a TTL a little longer than the event, then the final standings are copied to a data store.

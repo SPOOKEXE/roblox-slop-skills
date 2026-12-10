@@ -55,3 +55,7 @@ judge strategy (does the screen solve the right problem), then structure (flow, 
 - reveals, wheel spins and toast queues that cannot be skipped or cancelled, or announce a result twice
 - each surface with its own rarity colors instead of one resolver
 - a store icon made by padding wide art with blurred copies: cropped logo, tiny hero, small text
+- pass icons as dark in-world renders that vanish at 64 px, or objects outside the circle crop
+- pass names truncated before the benefit, or wasting width on "Gamepass"
+- purchase modals stacked on each other, or on a loading screen
+- Robux prices typed into the ui instead of read from Roblox

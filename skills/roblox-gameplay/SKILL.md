@@ -1,6 +1,6 @@
 ---
 name: roblox-gameplay
-description: Design Roblox gameplay systems such as combat, controls, camera, movement, interaction, building placement, currency loops (tycoons, simulators, idle, clicker), round-based events and leaderboards, npcs, economy, quests, progression, spawning and weather. Use when designing or reviewing how a Roblox game plays, or planning any gameplay system, including ones not listed here.
+description: Design Roblox gameplay systems such as combat, controls, camera, movement, interaction, building placement, currency loops (tycoons, simulators, idle, clicker), round-based events and leaderboards, npcs, economy, quests, progression, replayability, spawning and weather. Use when designing or reviewing how a Roblox game plays, or planning any gameplay system, including ones not listed here.
 ---
 
 # roblox-gameplay
@@ -64,7 +64,12 @@ combat comes in many shapes: action melee, shooters, tower defense, turn-based, 
 
 - earn from sources, spend at sinks, spending makes sources stronger. tycoons, simulators, idle and clicker games are this loop as the core. sources vary: passive generators, production chains, clicks, kills, territory, trade.
 - unlocks are config with effects per source, buy checks run at buy time, every earn goes through one server `Grant`, physical drops are presentation.
-- [currency-loop.md](currency-loop.md): read when designing any earn and spend system, unlock tree, prestige, owned plot, random rewards, collections, quests or a tutorial.
+- [currency-loop.md](currency-loop.md): read when designing any earn and spend system, unlock tree, prestige, owned plot, random rewards, collections, quests, daily quests, onboarding, a tutorial, or where passes attach to the loop.
+
+## replayability
+
+- every game serves a few named player motivations, and its loop has a minute action, a repeated action set and a progression engine.
+- [replayability.md](replayability.md): read when picking motivations and modes, or adding prestige, offline progress, rotation, seasons, endgame or social hooks.
 
 ## events and competition
 

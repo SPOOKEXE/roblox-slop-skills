@@ -13,11 +13,11 @@ Collection of tailored skills for different parts of the Roblox workflow with or
 | `roblox-vfx` | effects: beat sheets, particles, beams, ability choreography, ui effects, cleanup, cost |
 | `roblox-animation` | key poses first, layering, procedural rules |
 | `roblox-audio` | sound layers, mix, variations |
-| `roblox-gameplay` | core loop, pacing, combat, input, camera, movement, interaction, placement, currency loops |
+| `roblox-gameplay` | core loop, replayability, combat, input, camera, movement, interaction, placement, currency loops |
 | `roblox-polish` | polish ladder, small details, polish tiers, reuse |
 | `roblox-verify` | evidence: studio playtests, shot list, performance budgets |
 | `roblox-critic` | scores out of 10, done bar, research when fixes fail |
 | `roblox-engine` | engine reference: docs, studio mcp, client-server, streaming, spatial queries, runtime, quirks |
-| `roblox-platform` | backend services: player data, purchases, teleports, cross-server, analytics, web, compliance |
+| `roblox-platform` | backend services and live game: player data, purchases, monetization, growth metrics, live-ops, teleports, cross-server, compliance |
 
 Terms used across the skills are defined in [GLOSSARY.md](GLOSSARY.md). A copy ships inside `roblox-orchestrate`; keep the two in sync.

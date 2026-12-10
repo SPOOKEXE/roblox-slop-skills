@@ -1,12 +1,12 @@
 ---
 name: roblox-platform
-description: Roblox platform services that outlive one server frame - player data (DataStores, ProfileStore session locking, migrations, budgets), MemoryStore queues and maps, MessagingService, TeleportService and reserved servers, MarketplaceService (ProcessReceipt, passes, subscriptions), badges, analytics, configs, HttpService, Open Cloud, OAuth, PolicyService and TextChatService compliance. Use when saving or loading anything, selling anything, moving players between servers, sending data across servers or to the web, or gating features by region or age.
+description: Roblox platform services that outlive one server frame - player data (DataStores, ProfileStore session locking, migrations, budgets), MemoryStore queues and maps, MessagingService, TeleportService and reserved servers, MarketplaceService (ProcessReceipt, passes, subscriptions), the paid catalogue and pricing, retention metrics and discovery, notifications, badges, analytics, configs, HttpService, Open Cloud, OAuth, PolicyService and TextChatService compliance. Use when saving or loading anything, selling anything, moving players between servers, sending data across servers or to the web, or gating features by region or age.
 ---
 
 # roblox-platform
 
 the services that talk to roblox's backend. every call here yields, can fail, has a budget, and is where data loss, duplication and double grants come from.
-client-server, remotes and attributes are in `roblox-engine`. module structure and tests are in `roblox-scripting`. economy design (prices, sinks, pacing) is in `roblox-gameplay`.
+client-server, remotes and attributes are in `roblox-engine`. module structure and tests are in `roblox-scripting`. economy loop design (sources, sinks, pacing) is in `roblox-gameplay`; what to sell and for how much is here, in [monetization.md](monetization.md).
 
 ## pick the service
 
@@ -62,10 +62,12 @@ client-server, remotes and attributes are in `roblox-engine`. module structure a
 - the same receipt can run on two servers at once, and again on every join until granted. the receipt id check plus the session lock make both harmless.
 - NotProcessedYet has no timer: it retries on the next purchase or the next join. receipts never expire.
 - every reward (paid or free): check every part can land, then spend and grant in one block. what cannot land goes to a saved mailbox, never to nothing.
-- game passes: UserOwnsGamePassAsync on the server at join, plus PromptGamePassPurchaseFinished on the server for in-session buys. passes are not consumable and need no receipt.
+- game passes: ask Roblox where the perk applies, never a session-long flag. live access: `UserOwnsGamePassAsync` (true during a Pass Free Trial). permanent grants: `GetPassOwnershipAsync(...).Owned` (false during a trial). never save ownership. a one-time grant is a developer product, never a pass.
 - subscriptions: check GetUserSubscriptionStatusAsync at join and on Players.UserSubscriptionStatusChanged. benefits stop when it lapses, so never bake them into saved data permanently.
-- show prices from GetProductInfoAsync called on the client, never hardcoded: regional pricing and price tests change them per user.
+- show prices from GetProductInfoAsync called on the client, never hardcoded: regional pricing, price tests and Plus discounts change them per user. spend is logged from receipts only.
+- receipt ids and one-time claims live in an account section of the record that progression resets never touch.
 - deep: [purchases.md](purchases.md): products, passes, subscriptions, Robux transfers, badges, store-page purchases, refunds of mistakes.
+- deep: [monetization.md](monetization.md): read before choosing what to sell, prices, ladders, bundles, starter packs, subscriptions, season pass, VIP or rewarded ads.
 
 ## cross-server
 
@@ -92,7 +94,8 @@ client-server, remotes and attributes are in `roblox-engine`. module structure a
 - analytics are logged on the server after the state change commits, from a few choke points (wallet, receipt handler, domain events): LogEconomyEvent for every source and sink, LogFunnelStepEvent for onboarding and shop flows, LogCustomEvent for the rest.
 - analytics cardinality is small (10 currencies, 10 funnels, 100 custom event names, 3 custom fields). put variety in custom fields, not names.
 - ConfigService snapshots replace hardcoded tuning for anything you may change live. values are staged, tested in studio, then published.
-- deep: [live-ops.md](live-ops.md): analytics and funnels, a/b tests, configs, codes, daily and playtime rewards, boosts, timed events.
+- deep: [live-ops.md](live-ops.md): analytics and funnels, a/b tests, configs, codes, daily rewards, quests, season pass, VIP payouts, limited bundles, timed events.
+- deep: [growth.md](growth.md): read before setting retention targets, planning updates, publishing, or sending notifications. benchmarks, discovery signals, Creator Rewards.
 
 ## web and Open Cloud
 
@@ -119,7 +122,7 @@ the earn, spend and unlock flow is in `roblox-gameplay` (currency-loop.md). this
 - plot ownership is per-server runtime state, never saved. free the plot on leave.
 - placements are saved relative to the plot or area (grid cells and turns, or a local offset and yaw), never world positions. on load, run the shared fit check again and refund anything that no longer fits (`roblox-gameplay` placement.md).
 - key rebinds are saved as KeyCode names, never enum numbers.
-- rebirth, trade and craft are single in-memory edits on session-locked records, then a save. see [data.md](data.md) for trades and gifts across servers.
+- rebirth, trade and craft are single in-memory edits on session-locked records, then a save. rebirth replaces the progression section, never the account section ([purchases.md](purchases.md)). see [data.md](data.md) for trades and gifts across servers.
 
 ## what runs in studio
 
@@ -142,6 +145,8 @@ the earn, spend and unlock flow is in `roblox-gameplay` (currency-loop.md). this
 - teleports: tested in a published place for success, failure, retry and reserved servers. destination trusts nothing in teleport data.
 - policy gates checked on the server, defaults closed. all shared player text filtered.
 - request budgets estimated for the worst server (full server joining at once) and logged under load.
+- selling: no saved or session-cached pass ownership, nothing permanent granted from a trial, no hard-coded price, a progression reset leaves receipts and one-time claims alone, catalogue checked against [monetization.md](monetization.md) "done".
+- live ops: daily quests and offers dealt from UTC day plus UserId, events modelled against a normal day, every countdown a real config end time.
 
 ## artifacts
 

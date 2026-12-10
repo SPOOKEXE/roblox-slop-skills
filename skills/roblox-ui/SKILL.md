@@ -17,8 +17,8 @@ read the one that matches the job:
 - [accessibility.md](accessibility.md): player text size, transparency and reduced motion settings, contrast, touch, gamepad navigation, input prompts, localization. read before calling any screen done.
 - [handoff.md](handoff.md): what a mockup must specify, figma structure, the design-to-roblox property map, asset export. read when porting a mockup.
 - [pitfalls.md](pitfalls.md): known roblox ui bugs with fixes, plus StarterGui, PlayerGui and SetCore. read when ui breaks on one device, or when reviewing ui code.
-- [flows.md](flows.md): loading and join, the instruction look, prompt arbitration, shop and inventory, reveals, wheel spins and reward feeds. read before building any of those flows.
-- [store-page.md](store-page.md): game icon, thumbnails and logo. read before making or reviewing store art.
+- [flows.md](flows.md): loading and join, the instruction look, prompt arbitration, shop and inventory, paid items and season pass, reveals, wheel spins and reward feeds. read before building any of those flows.
+- [store-page.md](store-page.md): game icon, thumbnails, logo, and pass and product icons and names. read before making or reviewing store art.
 
 ## theme first
 

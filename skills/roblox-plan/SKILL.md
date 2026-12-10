@@ -43,6 +43,8 @@ then expand again:
 - list what is out of scope for this pass and what is deliberately left out, and where each would slot in later.
 - a new content kind is an existing kind plus a field (a boss is an enemy with a boss id), not a parallel pipeline.
 - the first build is a stub that proves the data shape end to end (a boss that only uses the basic attack), before any features.
+- for a whole game, pick the player motivations it serves and plan the retention systems (onboarding, dailies, quests, events, social) now, not after launch (`roblox-gameplay` replayability.md).
+- plan the paid catalogue with the loop: which loop step each pass or product attaches to, the entry price, the anchor, and one repeatable product (`roblox-platform` monetization.md).
 
 ### the design lenses
 

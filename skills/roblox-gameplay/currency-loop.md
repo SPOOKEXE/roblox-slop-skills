@@ -1,6 +1,6 @@
 # currency loop
 
-a currency loop is any system where the player earns currency from sources, spends it at sinks, and the spending makes their sources stronger (or buys status). tycoons, simulators, idle and clicker games are this loop as the core, and most other genres have one inside (loot and shops in a shooter, gold in an rpg). read when designing any earn and spend system, random rewards, collections, milestone tracks, quest chains or a tutorial. saving progress and paid items go through `roblox-platform`.
+a currency loop is any system where the player earns currency from sources, spends it at sinks, and the spending makes their sources stronger (or buys status). tycoons, simulators, idle and clicker games are this loop as the core, and most other genres have one inside (loot and shops in a shooter, gold in an rpg). read when designing any earn and spend system, random rewards, collections, milestone tracks, quest chains, daily quests, onboarding or where paid items attach. saving progress and paid items go through `roblox-platform`. modes, prestige, rotation and social reasons to return: [replayability.md](replayability.md).
 
 ## the loop
 
@@ -41,6 +41,8 @@ a currency loop is any system where the player earns currency from sources, spen
 - show large numbers abbreviated (1.2K, 3.4M, 5.6B) with a rate (+120/s). doubles stay exact only up to 2^53, so very late economies store a mantissa and exponent, or cap values.
 - free rewards (playtime, daily, codes, quest payouts) are sized in minutes of the player's current earn rate, never flat values. flat values get outrun by the core source and retuned forever. include them in the curve test.
 - multiple currencies only when each has a job: a soft currency earned everywhere, a prestige or event currency, and a premium one sold for Robux. more than three confuses.
+- one name per currency, the same in ui, quests, toasts and code. "Coins" in the hud and "Gold" in a quest reads as two currencies.
+- player levels: tune the XP curve and the level gates together in the curve test. a flat XP curve against gates at 2, 3 and 5 hits every gate in the first minutes and then nothing.
 
 ## unlocks as data
 
@@ -48,6 +50,7 @@ a currency loop is any system where the player earns currency from sources, spen
 - an effect adds to or multiplies one source (`Passive`, `Click`, `Kill`, `Territory`), so one tree drives every kind of loop.
 - validate the tree in a test: no unknown requirements, no cycles, every item reachable.
 - an unlock shows when its requirements are owned. the server checks them again at buy time.
+- level gates live in the item config, are shown in the shop ("Level 5") and are enforced on the server at buy time.
 - buying is idempotent: buying something already owned does nothing, so a double tap or replayed remote never charges twice.
 - owned unlocks are saved as ids. on join, rebuild from the ids, a few per frame, so a full base does not hitch.
 
@@ -58,6 +61,7 @@ a currency loop is any system where the player earns currency from sources, spen
 - passive income ticks on the server (about 1 s). the client shows a predicted counter between ticks.
 - touch and click sources debounce per player and check ownership. costly buys use a ProximityPrompt with a hold or a confirm.
 - auto-play, auto-collect and auto-prestige (often sold as passes) call the same gated server function as the button. a pass skips the press, never the checks.
+- the manual version of anything sold as automation is fun on its own. a chore timer that nags until the player buys auto is a ransom note.
 
 ## random rewards and duplicates
 
@@ -69,14 +73,31 @@ a currency loop is any system where the player earns currency from sources, spen
 ## milestone tracks and quests
 
 - milestone tracks over lifetime stats: each track watches a stat that already exists (distance, items hatched, rounds played). rung n needs `base * growth^(n-1)`. each rung is claimed by hand for a permanent boost, and stays banked if the stat drops. bounded stats (level, collection size) are paced against their ceiling. nothing new is stored but the claimed rung, and the claim is the reward moment.
+- one stat-recording choke point (`RecordStat(player, stat, amount)`) feeds milestone tracks, daily tasks, quests and onboarding. a new quest names only stats that choke point records.
+- count meaningful actions (a crop harvested, an enemy killed, an item sold), never clicks. a quest for 500 clicks rewards autoclickers.
+- daily quests: 3 from a pool, picked by a seeded shuffle of the UTC day (`os.time() // 86400`) and the UserId. every server deals the same 3, nothing to save but progress and claims.
 - one main quest chain with exactly one link active. the first finishes in one sitting, counts ramp gently (2, 4, 6, 8). progress counts only from when the quest appears, so the player always has a visible next action.
 - affordability nudge: after onboarding, the server pushes "the best thing your wallet reaches" as replicated state, re-sent only when it changes. guidance points at it (`interaction.md`). it closes the gap right after the tutorial lets go.
+
+## the first 5 minutes
+
+- the game is fun within 5 minutes, ideally the first minute. short, mid and long goals are visible from the start (next buy, next area, the prestige or big unlock).
+- early XP thresholds are low, so the first levels land in the first minutes.
+- the onboarding chain follows the loop in order, one step per loop action, each with the item's icon and a payout that ramps (e.g. place, install, plant 5, add 3, harvest 10, sell 10, paying 50 rising to 150).
+- the starting bag holds everything the first producer needs, so the first loop never stalls on space.
+- the tutorial ends on a designed moment of joy (a big first sale, a rare drop, a level-up burst), not a fade out.
 
 ## tutorial
 
 - tutorial steps are server state. the client shows them, never advances them.
 - tutorial steps never grant rewards. rewards come from the real action the step teaches, through `Grant`.
 - every gated system says why it is locked and when it unlocks. a silent dead button is a bug.
+
+## where paid items attach
+
+- each paid item attaches to one loop step: automation to the manual action, multipliers to the earn, capacity to the bag or plot, luck to the roll, timed boosts to a session. name the step for every pass and product in the plan.
+- the free loop is complete without any of them. a pass makes the loop faster or bigger, never possible.
+- catalogue, pricing and anchors: `roblox-platform` monetization.md. receipts and grants: `roblox-platform` purchases.md.
 
 ## presentation
 

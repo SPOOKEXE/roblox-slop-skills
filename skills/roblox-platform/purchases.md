@@ -1,6 +1,6 @@
 # purchases and badges in depth
 
-read before selling anything, granting anything bought, or awarding badges.
+read before selling anything, granting anything bought, or awarding badges. what to sell and at what price is in [monetization.md](monetization.md).
 code: [artifacts/process-receipt.server.luau](artifacts/process-receipt.server.luau), [artifacts/player-data.luau](artifacts/player-data.luau), [artifacts/policy-gate.luau](artifacts/policy-gate.luau).
 
 ## what to sell with what
@@ -8,11 +8,13 @@ code: [artifacts/process-receipt.server.luau](artifacts/process-receipt.server.l
 | item | api | ownership lives in |
 |---|---|---|
 | repeatable (currency, potions, revives) | developer product, ProcessReceipt | your save, via receipt ids |
-| permanent perk | game pass, UserOwnsGamePassAsync | roblox. never copy it into saves as truth |
+| one-time grant (starter pack, bundle, ladder tier, season premium) | developer product, ProcessReceipt | the account section of your save, via receipt ids |
+| permanent live perk (x2, auto sell, +slots, VIP) | game pass, UserOwnsGamePassAsync for access, GetPassOwnershipAsync `.Owned` for permanent grants | roblox, asked when access matters. never saved, never cached for the session |
 | recurring perk | subscription, GetUserSubscriptionStatusAsync | roblox, can lapse any month |
 | player to player Robux | PromptRobuxTransferAsync + BindReceiptHandler | roblox receipts on both sides |
 | real-world goods | commerce products (CommerceService) | roblox, policy gated |
 
+- a pass is a live effect while owned. anything granted once and kept forever is a developer product: a pass that hands out items gives them permanently to free-trial users and to refunded buyers.
 - sell time and convenience on a few systems (a timer skip, a boost, an extra slot). a paid skip on every system turns the game into a price list.
 - never sell proof-of-play rewards: achievements, badges, titles that say "did this". a paid achievement skip makes the achievement mean nothing.
 - server-wide boosts sold as time work well: everyone in the server benefits, so buying is social. tiers extend one end time instead of stacking strength, and the end time is replicated so every client counts down.
@@ -69,10 +71,18 @@ grants that are not saved data (heal now, spawn a vehicle) still record the rece
 
 ## game passes
 
-- at join: `UserOwnsGamePassAsync(userId, passId)` on the server, in pcall with retry. cache in the session (attribute or server table). on failure, assume not owned and check again later; never cache a failure as permanent.
-- in session: `PromptGamePassPurchaseFinished` on the server with `wasPurchased = true` grants the perk for this session.
-- perks are applied from ownership on every join, never saved as "has pass" in the record (a refunded or deleted pass would keep its perk forever).
-- cross-experience game pass sales stop on May 30, 2026. games that sold passes for another experience move to Robux transfers.
+- Pass Free Trials (live since Dec 2 2026, creator opt-in per pass): a player gets a pass's full benefits for one game session, one trial per pass per player. owners are never offered a trial.
+- two checks, two jobs:
+  - access to a live perk (x2, doors, auto sell, tools): `UserOwnsGamePassAsync`, or `GetPassOwnershipAsync(player, passId).Active`. both are true during a trial.
+  - anything permanent (items, currency, saved data, VIP payout, a one-time claim): `GetPassOwnershipAsync(player, passId).Owned`. false during a trial. `StartTime` and `EndTime` are present while a trial runs.
+- a trial ends with no event; the checks just turn false. so re-check ownership where the perk applies, never hold a session-long `hasPass` flag. Roblox caches the answer internally, so repeated calls are cheap. a hot path that cannot yield reads a server flag refreshed on a short interval and on purchase.
+- every check in pcall. on failure, deny access and try again at the next check; never cache a failure.
+- never save pass ownership (no "has pass" field, no ownership list, no copy in a second store). a saved copy lets trial users and refunded buyers keep the perk forever.
+- `PromptGamePassPurchaseFinished` also fires with `wasPurchased = true` when a trial starts. turn the live perk on from it, but grant nothing permanent until `.Owned` confirms a purchase.
+- currency earned under a perk while it was active is kept; the perk itself is not. that is the point of a trial.
+- the client can call `GetPassOwnershipAsync` for the local player only, for ui; the server decides.
+- check the current [passes page](https://create.roblox.com/docs/production/monetization/passes) before relying on gifting or trading of passes: trial behaviour there was still being confirmed.
+- cross-experience game pass sales stopped on May 30, 2026. games that sold passes for another experience move to Robux transfers.
 
 ## subscriptions
 
@@ -80,7 +90,7 @@ grants that are not saved data (heal now, spawn a vehicle) still record the rece
 - grant while subscribed, revoke when not. anything persisted because of a subscription (monthly currency drip) is keyed by period so a resubscribe does not grant twice.
 - same benefits on every platform, for the full paid term. no extra tasks to unlock paid benefits. no pointing players to buy elsewhere.
 - check `IsEligibleToPurchaseSubscription` from PolicyService before showing the purchase prompt.
-- prices in Robux can change once every 60 days, local currency prices never. at most 50 subscriptions per experience.
+- prices in Robux can change once every 60 days, with 30 days notice for an increase; local currency prices never. at most 50 subscriptions per experience.
 
 ## Robux transfers
 
@@ -91,17 +101,25 @@ grants that are not saved data (heal now, spawn a vehicle) still record the rece
 
 ## prices and the store ui
 
-- prices come from `GetProductInfoAsync(id, Enum.InfoType.Product | GamePass)` called on the client, so price tests and regional prices show the right number. never hardcode a price in ui.
+- prices come from `GetProductInfoAsync(id, Enum.InfoType.Product | GamePass)` called on the client, so price tests, Managed Pricing, regional prices and Roblox Plus discounts show the right number. never hardcode a price in ui, config or code.
 - the server never trusts a price from the client and never needs one: receipts carry what was paid.
+- spend is logged from receipts only (`receipt.CurrencySpent` into the economy log and analytics), never from a price table. a hard-coded price drifts from what was charged the first time a price test runs.
 - `RankProductsAsync` and `RecommendTopProductsAsync` personalize store order. both are rate limited: call once at join, in a spawned thread, and handle an empty list.
-- products, passes and subscriptions are all buyable from the experience page store tab without being in the game. receipt handling covers that by design.
+- products, passes and subscriptions are all buyable from the experience page store tab and the Roblox Shop without being in the game. receipt handling covers that by design.
+- products must be set to Listed for the Roblox Shop's personalized Top Picks ([monetization.md](monetization.md)).
+
+## the account section of the record
+
+- receipt ids, one-time claims (starter pack, bundle ids, ladder tiers, season premium, redeemed codes) and the purchase log live in one account section of the record.
+- progression resets (rebirth, prestige, wipe, season reset) replace the progression section and never touch the account section. a reset that copies a hand-kept list of account fields forward re-grants a paid item the first time someone adds a field and forgets the list.
+- the account section is never sent to the client whole; the client gets a derived "owned and claimed" snapshot.
 
 ## paid random items and trading
 
 - paid random items: anything random bought with Robux or with currency bought with Robux. eggs, crates, wheels, random-duration potions, chance upgrades, fusing for a better roll, and odds modifiers (luck boosts, pity, rate-up) all count.
-- before the spend, show every final outcome's odds as percentages that sum to exactly 100%, updated per user when outcomes can only be won once. odds modifiers show the new odds numerically. shown odds must equal rolled odds: see "honest odds" in [compliance.md](compliance.md).
+- before the spend, show every final outcome's odds as percentages that sum to exactly 100%, in a pop-up opened by a labelled word, not a lone (i). updated per user when outcomes can only be won once. luck items state their numerical effect and update the shown odds while active. shown odds must equal rolled odds: see "honest odds" in [compliance.md](compliance.md).
 - every product with a random outcome is gated, not only the main shop: paid spins, wheels, multi-packs, chests, random-duration items. the server checks policy when the prompt is requested and again in the grant handler.
-- when `ArePaidRandomItemsRestricted` is true, the paid roll is blocked on the server and the player gets one of the allowed treatments: a free earnable path to the same item, or a fixed outcome order disclosed before purchase.
+- when `ArePaidRandomItemsRestricted` is true, the paid roll is blocked on the server and the player gets one of the allowed treatments (earnable path, disclosed fixed order, direct sale at expected value, hide, block, remove the area): see [compliance.md](compliance.md).
 - random rewards not bought with anything (a found key opens a chest) need no disclosure.
 - trading of items bought with Robux or Robux-bought currency is blocked when `IsPaidItemTradingAllowed` is false.
 - the gate runs inside the server purchase or trade function. hiding the button is only a convenience. see [compliance.md](compliance.md).
@@ -130,5 +148,9 @@ grants that are not saved data (heal now, spawn a vehicle) still record the rece
 | pack bought, then inventory fills before the receipt | what fits is granted, the rest is in the mailbox, PurchaseGranted |
 | server shuts down during a paid server boost | remaining time saved as a credit or refunded |
 | pass bought mid-session | perk on now and on every rejoin |
+| pass free trial starts | live perk on; no permanent grant, `.Owned` is false |
+| pass free trial ends mid-session, or pass refunded | perk off at the next check, with no event; nothing saved says otherwise |
+| rebirth or prestige reset | receipts, one-time claims and purchase log unchanged; no one-time product can be bought or granted twice |
+| price changed on the dashboard or by a price test | ui shows the new price; spend log matches the receipt |
 | subscription lapses | perk off on the next status change or join |
 | policy blocks random items | prompt hidden and server rejects the buy |

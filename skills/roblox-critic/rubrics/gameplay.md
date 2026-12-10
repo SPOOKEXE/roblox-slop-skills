@@ -37,3 +37,9 @@
 - a random reward rolled at reveal instead of at purchase, so rejoining rerolls it
 - client-claimed movement progress (distance, pickups, milestones) accepted without bounds against elapsed time and speed
 - FOV restored from the live FieldOfView instead of composed from base and modifiers, so effects ratchet it
+- a chore timer or tedious manual step that exists to sell automation
+- a flat XP curve against level gates at 2, 3 and 5, so every gate lands in the first minutes
+- quests or stats that count clicks instead of meaningful actions
+- one currency named two ways across ui, quests and code
+- a free loop that is incomplete without a pass
+- solo instances that split friends into separate copies of the world

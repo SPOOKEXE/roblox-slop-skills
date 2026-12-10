@@ -11,6 +11,7 @@ the screens around the core loop: joining, being told what to do, buying and equ
 - "done" is latched (a local attribute or a module flag plus a `WhenDone(callback)` that runs at once if already done), so a listener that starts late still sees it.
 - the client tells the server when its screen drops. the server sets a replicated attribute on the Player, and other players see a "still loading" state on that player (nameplate, race bar, team list) until it flips.
 - post-join popups (daily reward, offers, update notes, tutorial) wait for the load-complete signal, then go through the prompt arbiter or the menu stack one at a time. never a pile of popups on top of a loading screen.
+- the rewards screen opens on join only when something is claimable. otherwise it stays a menu button.
 
 ## the instruction look
 
@@ -45,9 +46,21 @@ discovery nudges, for systems the tutorial never shows:
 - a bought cosmetic is worn at once. buying and then hunting for the equip button is a second purchase flow.
 - inventory conveniences, all in the first version: equip best, merge or fuse all, unequip all, favourite (protected from sell and merge), and a trash mode for selling many at once.
 - "new" badges on collection and inventory entries, with a gradient sweep. viewing them clears them with one server call, not one per item.
-- prices, odds and wheel text come from config, never from strings typed into the ui.
+- prices, odds and wheel text come from config, never from strings typed into the ui. Robux prices come from Roblox (`roblox-platform` purchases.md), never from config or the ui.
 - one rarity color resolver (`Theme.RarityOf`) used by every surface: reel, card, billboard, podium, odds panel. two surfaces with their own color tables drift.
 - the shop updates on events (wallet changed, stock changed), not a polling loop, and does nothing while closed.
+
+## paid items
+
+- paid items are a tab beside the normal Buy and Sell tabs, using the same grid and card, not a separate store screen.
+- a pass whose id is not set yet shows "soon", never a broken buy button.
+- a claimed one-time product hides itself. owned state flips live the moment a purchase lands, with no rejoin.
+- consumables are offered with x1, x5 and x10 buttons or a quantity picker. players buying one unit ten times in a row are a missing button.
+- place offers where the need is: intermission, the pre-run shop, 3D displays in the lobby, the moment the player hits a limit (bag full, slot cap). one offer at a time through the menu stack, never stacked purchase modals.
+- in-world buy buttons sit along the paths players already walk.
+- a daily rotating offer shows exactly what is inside before buying, then "sold out" until the next rotation.
+- wording stays calm for a young audience: "View", not "GET IT NOW". no fake timers or guilt copy (`roblox-platform` compliance.md).
+- season pass: a claim button plus a badge on its menu button when a tier is ready, rewards shown as 3D models in viewports, and the premium track visible to free players with its rewards locked.
 
 ## reveals
 
