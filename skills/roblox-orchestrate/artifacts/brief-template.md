@@ -10,7 +10,7 @@
 
 - skills: <domain skill>, roblox-engine, roblox-polish, roblox-verify, plus <other skills found for this domain>
 - glossary: roblox-orchestrate/GLOSSARY.md
-- game notes: docs/game/ (read style-brief.md and shot-list.md first)
+- game notes: docs/game/ (read style-brief.md, words.md and shot-list.md first)
 - references:
 
 ## the work

@@ -31,8 +31,8 @@ for _, player in Players:GetPlayers() do
 end
 
 game:BindToClose(function()
-	-- the server gets about 30 seconds. save every player in parallel, then wait for all of them.
-	-- ProfileStore releases sessions on close by itself; a custom data layer saves here.
+	-- only needed for a custom data layer: ProfileStore saves and releases sessions on close by itself.
+	-- the server gets about 30 seconds, so save every player in parallel, then wait for all of them.
 	local pending = 0
 	for _, player in Players:GetPlayers() do
 		pending += 1

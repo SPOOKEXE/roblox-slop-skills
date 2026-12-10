@@ -47,6 +47,14 @@ buildings fit their terrain: perched on cliffs, stilts in water, steps cut into 
 - rock formations (calcite spires, boulders, cliffs) come in groups with varied heights and lean, rising out of the ground or water.
 - plants grow where they would really grow: lily pads and reeds in shallow still water, moss on the wet and shaded side, flowers in sunny clearings.
 
+## terrain
+
+- terrain for ground, hills, cliffs, caves and water. parts and meshes for anything with hard edges or a set shape (roads, kerbs, buildings, hero rocks). anything under about 8 studs is a mesh, since terrain voxels are 4 studs.
+- generate or import a heightmap for the base, sculpt focal areas by hand, smooth every cut, then scatter props.
+- recolor terrain materials from the style brief palette (`SetMaterialColor`). MaterialVariants with TerrainDetail give different top and side textures.
+- water reads shallow over light sand and deep over dark floors. calm water uses a small wave size.
+- [terrain.md](terrain.md): read when sculpting or generating terrain, scripting voxel edits, setting water, or retexturing terrain materials.
+
 ## story and wear
 
 - every area answers "what happened here" (crashed cars, barricades, a last stand spot, abandoned bags).
@@ -78,3 +86,4 @@ done = the full shot list from `roblox-verify`, every path walkable, and the res
 
 example code and templates. copy and adapt them, they are starting points, not finished systems.
 - [artifacts/cluster-scatter.luau](artifacts/cluster-scatter.luau): mixed-size natural clusters dropped onto the ground, partly buried
+- [artifacts/terrain-heightfield.luau](artifacts/terrain-heightfield.luau): seeded noise terrain written in chunks with materials by height and slope, and water below a set level

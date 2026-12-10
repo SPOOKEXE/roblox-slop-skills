@@ -7,15 +7,17 @@ Collection of tailored skills for different parts of the Roblox workflow with or
 |---|---|
 | `roblox-orchestrate` | runs the build: game notes, briefs, skill and model picking, evidence checks |
 | `roblox-plan` | grilling, design references, style brief, piece graph |
-| `roblox-scripting` | Luau code bar, tests, comments, door example |
-| `roblox-environment` | composition, lighting, landmark rings, nature rules, blender models |
-| `roblox-ui` | themed UI from figma/html mockup to Luau |
+| `roblox-scripting` | Luau code bar, types, performance, code design, tooling, tests |
+| `roblox-environment` | composition, lighting, landmark rings, nature rules, terrain, blender models |
+| `roblox-ui` | game UI and UX: design principles, layout, accessibility, mockup handoff, menus |
+| `roblox-vfx` | effects: beat sheets, particles, beams, ability choreography, ui effects, cleanup, cost |
 | `roblox-animation` | key poses first, layering, procedural rules |
 | `roblox-audio` | sound layers, mix, variations |
-| `roblox-gameplay` | core loop, pacing, edge players, exploits |
+| `roblox-gameplay` | core loop, pacing, input, camera, movement, interaction, placement, tycoons |
 | `roblox-polish` | polish ladder, small details, polish tiers, reuse |
-| `roblox-verify` | evidence: tests, shot list, performance budgets |
+| `roblox-verify` | evidence: studio playtests, shot list, performance budgets |
 | `roblox-critic` | scores out of 10, done bar, research when fixes fail |
-| `roblox-engine` | Roblox platform reference: docs, studio mcp, client-server, data, quirks |
+| `roblox-engine` | engine reference: docs, studio mcp, client-server, streaming, spatial queries, runtime, quirks |
+| `roblox-platform` | backend services: player data, purchases, teleports, cross-server, analytics, web, compliance |
 
 Terms used across the skills are defined in [GLOSSARY.md](GLOSSARY.md). A copy ships inside `roblox-orchestrate`; keep the two in sync.

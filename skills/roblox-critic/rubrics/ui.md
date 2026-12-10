@@ -1,27 +1,42 @@
 # ui rubric
 
+judge strategy (does the screen solve the right problem), then structure (flow, hierarchy, tap count), then style. every finding is observation, impact, fix, with a number where one exists (px, contrast ratio, seconds, presses).
+
 | metric | what it checks |
 |---|---|
-| hierarchy | the most important thing is obvious on every screen |
-| readability | text legible at phone size, contrast over gameplay |
-| usability | tasks take few taps, no dead ends, clear back and close everywhere |
-| states | every state designed (empty, loading, error, disabled, first-time) |
-| feedback and juice | every action answers, rewards feel rewarding |
-| cross-platform | phone, tablet, desktop, console and gamepad all work |
+| hierarchy | one focal point per screen that does its job, three levels at most, passes the blur and five-second tests |
+| readability | body 14 px+ on phone and about 24 px on TV, 4.5:1 contrast over the real scene behind it (3:1 for large text and icons) |
+| usability | main actions in 3 taps or presses or fewer, no dead ends, clear back and close everywhere, B closes on gamepad |
+| states | every state designed (hover, selected, pressed, disabled with reason, empty, loading, error, first-time, not enough currency) |
+| feedback and juice | every press answers within 0.1s, motion has a job and the right easing, rewards scale with their size |
+| hud data | the right form per value (bar, number, pips, cooldown wipe), damage and deltas readable at a glance, the action center clear |
+| cross-platform | phone, tablet, desktop and TV layouts, safe insets, touch targets 44 px+, full gamepad navigation, prompts follow the active input |
+| accessibility | player text size, background transparency and reduced motion honored, nothing relies on color or sound alone |
 | onboarding | a new player understands what to do without reading a wall of text |
-| ui code | state apart from view, shared components, theme module used |
+| ui code | state apart from view, shared components, theme tokens used, one menu stack, no per-update instance creation |
 
 ## common mistakes
 
 - a generic look that ignores the theme
-- text too small on phone
-- buttons under the thumb zone, the jump button or the top bar
-- broken or missing gamepad navigation
-- no feedback on press
-- hud covering the action
-- offset-only sizing that breaks on other screens
+- everything emphasised: several bright accents, bold everywhere, no clear focal point
+- equal-sized cards with no featured item, or random gaps off the spacing scale
+- text too small on phone, or TextScaled labels each at a different size
+- text over the world with no stroke, backing panel or shadow, unreadable over sky or snow
+- rarity or status shown by color alone
+- buttons under the thumb zones, the jump button or the top bar, or under 44 px on phone
+- broken or missing gamepad navigation: selection escapes the menu, starts nowhere, or is lost on close
+- input prompts that show keyboard keys to gamepad or touch players
+- no feedback on press, or motion with no job (looping glows, pulsing icons, endless spinners)
+- slow or wrong easing: menus that take over 0.4s to open, exits slower than entries
+- hud covering the action, or showing everything all the time
+- offset-only sizing that breaks on other screens, or Scale panels with no aspect constraint stretching on ultrawide
+- interactive ui with ScreenInsets None, hidden behind a notch or the top bar
+- player text size or reduced motion settings ignored
+- blank empty, loading or error states, or errors that do not say what to do
 - numbers on screen that do not come from server state
 - phone layouts made by walking descendants and stripping constraints instead of building a phone layout
 - two separate optimistic-update mechanisms in one project
 - data updates that create new gui instances instead of updating existing ones
 - menus that leave gameplay or touch controls usable underneath, or leave a held action stuck
+- a modal with no full-screen backing, so clicks fall through to buttons or the world behind it
+- CanvasGroup wrapped around the whole hud, or its Size animated

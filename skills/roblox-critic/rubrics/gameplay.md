@@ -22,3 +22,8 @@
 - client and server timing windows on separate clocks with no authoritative resync
 - telegraphs drawn from different geometry than the hit test
 - no attack limit, so a crowd attacks at once
+- a ProximityPrompt or interaction trusted as fired: no server check of distance, hold time or state
+- placement or build positions taken from the client instead of grid cells re-fit on the server
+- a dev product that grants twice when its receipt is replayed, or a join that plays on when the data store is down
+- paid random items or ads shown without the server-side PolicyService check
+- an action only reachable with a mouse and keyboard, so gamepad-only or touch-only play gets stuck

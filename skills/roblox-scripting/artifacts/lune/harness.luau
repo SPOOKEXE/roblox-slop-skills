@@ -1,5 +1,6 @@
+--!strict
 -- Lune test harness: runs pure Luau modules (rules, validators, state machines) outside Studio, with a fake clock.
--- run from the repo root: lune run tests/<name>.luau
+-- run from the repo root: lune run lune/tests/<name>.test.luau
 -- modules that touch instances belong in Studio tests. keep rules pure so they can be tested here.
 
 local fs = require("@lune/fs")
@@ -9,7 +10,7 @@ local Harness = {}
 
 -- fake time: task.delay jobs and workspace:GetServerTimeNow() run on Harness.Advance, never on a real clock
 local now = 0
-local jobs: { { At: number, Fn: (...any) -> (), Args: { any } } } = {}
+local jobs: { { At: number, Fn: (...any) -> (), Args: { n: number, [number]: any } } } = {}
 
 local fakeTask = {
 	delay = function(seconds: number, fn: (...any) -> (), ...: any)
@@ -74,7 +75,7 @@ end
 local passed, failed = 0, 0
 
 function Harness.Test(name: string, fn: () -> ())
-	local ok, err = pcall(fn)
+	local ok, err = pcall(fn :: () -> any)
 	if ok then
 		passed += 1
 	else

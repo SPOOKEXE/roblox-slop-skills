@@ -1,6 +1,6 @@
 ---
 name: roblox-gameplay
-description: Design Roblox gameplay systems such as combat, npcs, economy, quests, progression, spawning and weather. Use when designing or reviewing how a Roblox game plays, or planning any gameplay system, including ones not listed here.
+description: Design Roblox gameplay systems such as combat, controls, camera, movement, interaction, building placement, tycoons, npcs, economy, quests, progression, spawning and weather. Use when designing or reviewing how a Roblox game plays, or planning any gameplay system, including ones not listed here.
 ---
 
 # roblox-gameplay
@@ -41,16 +41,48 @@ how a system plays. the code for it follows `roblox-scripting`, security and dat
 - soft targeting scores `distance * (2 - dot)`, preferring targets in front over targets that are merely close.
 - timed states (hitstun, stagger, knockdown) have priorities: higher replaces lower, and knockdown is never refreshed, only outranked.
 
+## controls and camera
+
+- actions are named by intent (Dash, Interact), bound per device through the Input Action System, and reachable on keyboard, gamepad and touch. input only sends intent; the server decides.
+- one owner per shared value: one modifier stack sets WalkSpeed, one mode switcher owns the camera, one state owner says stunned or dashing.
+- feel is numbers tuned in a playtest: walk 16, sprint 24, coyote time and jump buffer 0.1 s, dash 50 studs/s for 0.15 s.
+- camera and haptics are local presentation. shake and rumble respect reduced motion and a settings toggle, and are never the only signal.
+- [input.md](input.md): read when adding controls, touch or gamepad support, rebinding, or haptics.
+- [movement.md](movement.md): read when tuning walk, jump and sprint, adding movement abilities, or using the Character Controller Library.
+- [camera.md](camera.md): read when building camera modes, cutscenes, spectate or shake.
+
+## interaction and guidance
+
+- ProximityPrompt for world use. the server rechecks distance, hold time, cooldown and state, because exploits fire prompts from anywhere.
+- costly or irreversible actions use a hold (0.5 to 1.5 s). cheap or reversible ones are a tap.
+- every interaction registers its cleanup before it yields, and the cleanup runs on every exit path.
+- the server decides the current objective, the client shows it. guides hide near the target and can be turned off.
+- [interaction.md](interaction.md): read when adding prompts, pickups, doors, npc talk, machines or objective markers.
+
+## placement and plots
+
+- the client ghost and the server call the same fit check, so green always means placeable. the client sends grid cells, never a CFrame.
+- tycoons: unlock tree as config, buy checks at buy time, income on a server tick, drops are presentation.
+- [placement.md](placement.md): read when building build modes, base editors or purchase previews.
+- [tycoon.md](tycoon.md): read when designing a tycoon or plot-based unlock game.
+
 ## test arena
 
 build a test area into the place: dummies of each enemy type that never die, refill health, walk home and grant no rewards, plus one dummy that attacks so defence can be practised. debug commands spawn and reset them.
 
 ## done
 
-done = a playtest log showing the core loop works start to finish, plus the edge players tested (new, rejoining, maxed out, broke) and every reward source checked against the exploit tests in `roblox-scripting`.
+done = a playtest log showing the core loop works start to finish, plus the edge players tested (new, rejoining, maxed out, broke), the loop played gamepad-only and touch-only, and every reward source checked against the exploit tests in `roblox-scripting`.
 
 ## artifacts
 
 example code and templates. copy and adapt them, they are starting points, not finished systems.
 - [artifacts/spawn-table.luau](artifacts/spawn-table.luau): config-driven waves mixed by size, unlocked by progress, scaled by player count
 - [artifacts/timed-state.luau](artifacts/timed-state.luau): combat states with priority, server-time expiry in attributes, and revision-guarded timers
+- [artifacts/input-actions.client.luau](artifacts/input-actions.client.luau): input contexts and actions built from a table, one binding per device, rebinding with swap on conflict, save and load as key names
+- [artifacts/camera-shake.client.luau](artifacts/camera-shake.client.luau): trauma shake that undoes its offset each frame so the default camera never drifts, scaled by reduced motion
+- [artifacts/interactions.server.luau](artifacts/interactions.server.luau): one server entry point for all ProximityPrompts with distance, hold time, cooldown and lock checks
+- [artifacts/placement.luau](artifacts/placement.luau): shared grid snap, cell validation and fit check used by both the ghost and the server
+- [artifacts/placement-preview.client.luau](artifacts/placement-preview.client.luau): the placement ghost, snapped, gliding and tinted from the shared fit check
+- [artifacts/tycoon-unlocks.luau](artifacts/tycoon-unlocks.luau): tycoon unlock tree as pure functions: buy checks, available buttons, next goal, income, tree validation
+- [artifacts/objective-beam.client.luau](artifacts/objective-beam.client.luau): world-space guidance beam to the current objective, re-resolved twice a second

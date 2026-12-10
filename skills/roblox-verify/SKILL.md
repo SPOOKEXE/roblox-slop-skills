@@ -9,9 +9,15 @@ a thing is done only with **evidence**: output logs, test results, profiler numb
 
 ## done criteria
 
-each domain skill has a "done" section: `roblox-scripting`, `roblox-environment` (building and models), `roblox-ui`, `roblox-animation`, `roblox-audio`, `roblox-gameplay`. meet it and attach its evidence.
+each domain skill has a "done" section: `roblox-scripting`, `roblox-environment` (building and models), `roblox-ui`, `roblox-animation`, `roblox-audio`, `roblox-gameplay`, `roblox-vfx`. meet it and attach its evidence.
 
-vfx has no skill of its own: done = a frame strip of the effect from the player's view and one close-up, in real lighting, plus particle and light counts within the budgets below.
+## playtest
+
+any piece with code gets a playtest. read [playtest.md](playtest.md) before running one: mode per claim, the mcp loop, multi-client tests, the evidence block.
+- specs pass in the playtest (`TESTS passed=N failed=0`).
+- [artifacts/playtest-check.luau](artifacts/playtest-check.luau) on Server and on Client: ready, checks pass, zero errors, every warning explained.
+- anything two players share (shops, trades, doors, combat) runs with 2+ clients.
+- the evidence names the mode, clients and device, and what Studio could not prove.
 
 ## screenshots
 
@@ -82,6 +88,16 @@ run in the Device Emulator, and say it is the emulator, not a physical device.
 - opening a menu hides gameplay and touch controls. closing the last menu restores them, closing one of two keeps them hidden.
 - hold a control, then open a menu: the held action is released.
 - the close button works through the full-screen backing frame.
+- one pass with the player's text size at Largest, one with reduced motion on, and one grayscale screenshot (state never shown by color alone).
+
+### streaming and frame rate
+
+- with StreamingEnabled, play on a low-memory emulator device and walk away and back: ui, camera targets, tagged components and npc paths survive stream out and in.
+- code that uses frame time runs at 30 and 240 fps (frame rate cap in Studio settings) with the same speeds, cooldowns and distances.
+
+### backend
+
+- teleports, analytics and live secrets do not run in a Studio playtest. evidence for them comes from a published test place with two accounts, and says so (`roblox-platform`).
 
 ### combat
 
@@ -91,7 +107,7 @@ run in the Device Emulator, and say it is the emulator, not a physical device.
 
 ### static checks
 
-- unit tests (lune for pure modules), type check, lint with the real warning count, a rojo build, `git diff --check`.
+- the `roblox-scripting` check script: format check, lint with the real warning count, type check, lune tests, rojo build, `git diff --check`. paste its last lines into the evidence.
 
 ### cleanup
 
@@ -106,5 +122,7 @@ put the evidence where the orchestrator expects it, then call `roblox-critic` fo
 ## artifacts
 
 example code and templates. copy and adapt them, they are starting points, not finished systems.
+- [playtest.md](playtest.md): playtest modes, the mcp loop, multi-client tests with StudioTestService, the evidence block
 - [artifacts/capture-steps.md](artifacts/capture-steps.md): the capture run with the studio mcp tools
+- [artifacts/playtest-check.luau](artifacts/playtest-check.luau): execute_luau snippet: waits for systems, runs checks, counts output errors and warnings, returns one summary line
 - [artifacts/perf-snapshot.luau](artifacts/perf-snapshot.luau): prints frame rate, frame times, counts and network for the budget check

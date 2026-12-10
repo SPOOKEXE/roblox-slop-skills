@@ -72,12 +72,12 @@ every domain scores these:
 | fun / feel | satisfying to look at, use or play. juice where it belongs |
 
 then add the domain rubric, which also lists that domain's common mistakes:
-- [rubrics/scripting.md](rubrics/scripting.md)
+- [rubrics/scripting.md](rubrics/scripting.md) (also data, purchases and cross-server code from `roblox-platform`)
 - [rubrics/building.md](rubrics/building.md) (environment, architecture, city layout)
 - [rubrics/modeling.md](rubrics/modeling.md)
 - [rubrics/animation.md](rubrics/animation.md)
 - [rubrics/ui.md](rubrics/ui.md)
-- [rubrics/effects.md](rubrics/effects.md) (vfx, lighting, audio)
+- [rubrics/effects.md](rubrics/effects.md) (vfx, lighting, audio; see `roblox-vfx`)
 - [rubrics/gameplay.md](rubrics/gameplay.md)
 
 ## report

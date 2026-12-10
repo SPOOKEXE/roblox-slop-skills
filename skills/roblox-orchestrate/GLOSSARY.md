@@ -40,6 +40,10 @@ _Avoid_: art direction doc, mood board
 **Landmark ring**:
 The surroundings or supporting systems a central thing needs to work and to look believable.
 
+**Beat sheet**:
+The timed list of an effect or ability's stages (anticipation, travel, impact, dissipation), with what shows and what the gameplay does at each time.
+_Avoid_: storyboard, timeline
+
 ## Verification
 
 **Shot list**:
@@ -60,5 +64,5 @@ A group of AI models matched to work by difficulty: heavy, standard or light.
 _Avoid_: model tier
 
 **Game notes**:
-The per-project folder of lasting state (**Style brief**, **Shot list**, the **Piece** graph, scores, decisions) that every agent reads at the start and updates at the end.
+The per-project folder of lasting state (**Style brief**, **Shot list**, the **Piece** graph, scores, decisions, the game's words) that every agent reads at the start and updates at the end.
 _Avoid_: memory, scratchpad

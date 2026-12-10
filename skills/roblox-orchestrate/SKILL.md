@@ -1,6 +1,6 @@
 ---
 name: roblox-orchestrate
-description: Run a Roblox game build end to end across agents. Use when the user asks for a Roblox game, map, or system that spans more than one domain (scripting, building, modeling, ui, animation, audio), or asks to plan, dispatch, or track Roblox work across sessions.
+description: Run a Roblox game build end to end across agents. Use when the user asks for a Roblox game, map, or system that spans more than one domain (scripting, building, modeling, ui, vfx, animation, audio, data), or asks to plan, dispatch, or track Roblox work across sessions.
 ---
 
 # roblox-orchestrate
@@ -36,6 +36,7 @@ one folder per game project, `docs/game/`. every agent reads it at the start of 
 - `pieces.md`: every piece, its domain, what blocks it, its polish tier, its current ladder step and status.
 - `scores.md`: critic score tables per piece per round, so progress and stalls are visible.
 - `decisions.md`: user decisions and the reason behind each, one line each.
+- `words.md`: the game's terms, one word per concept, so code, ui text and saves use the same names as the design.
 - `evidence/<feature>.md`: a check | result table per feature, with honest caveats (simulator, not a device; lint not warning-free; baseline and final measured different things), plus the temporary test hooks that were removed.
 
 ## repo agent guide
@@ -56,12 +57,14 @@ every subagent brief carries:
 
 before dispatching, look through the available skills and mcp tools, and name the ones that fit the piece's domain in the brief:
 - scripting: `roblox-scripting`, `roblox-engine`, plus code design, tdd, debugging and code review skills.
+- data, purchases, teleports, cross-server, analytics, web: `roblox-platform`, `roblox-scripting`, `roblox-engine`.
 - building and environment: `roblox-environment`, `roblox-engine`, plus design skills and the blender and studio mcp tools.
 - modeling: `roblox-environment` (blender section), plus the blender mcp.
-- ui: `roblox-ui`, `roblox-engine`, plus frontend/ui design, design qa / audit, dataviz for stat-heavy screens, and figma or html preview tools.
+- ui: `roblox-ui`, `roblox-engine`, `roblox-vfx` for ui particles and juice, plus frontend/ui design, design qa / audit, dataviz for stat-heavy screens, and figma or html preview tools.
 - animation: `roblox-animation`, `roblox-engine`.
 - audio: `roblox-audio`, `roblox-engine`.
-- gameplay systems: `roblox-gameplay`, `roblox-scripting`, `roblox-engine`.
+- gameplay systems: `roblox-gameplay`, `roblox-scripting`, `roblox-engine`, plus `roblox-platform` when the system saves or sells.
+- vfx and abilities: `roblox-vfx`, `roblox-animation`, `roblox-audio`, `roblox-engine`.
 - planning: `roblox-plan`, plus grilling, prototype and ticket/breakdown skills.
 - critique: `roblox-critic`, plus code review and design qa / audit skills.
 - polish: `roblox-polish`, plus the domain skill.
@@ -87,5 +90,5 @@ pick the cheapest **model class** that can do the piece at the quality it needs.
 ## artifacts
 
 example code and templates. copy and adapt them, they are starting points, not finished systems.
-- [artifacts/game-notes/](artifacts/game-notes/): templates for the five game notes files. copy into `docs/game/` when a project starts
+- [artifacts/game-notes/](artifacts/game-notes/): templates for the six game notes files. copy into `docs/game/` when a project starts
 - [artifacts/brief-template.md](artifacts/brief-template.md): the subagent brief

@@ -25,6 +25,7 @@ sound is half of polish and the cheapest kind of juice. engine rules (SoundGroup
 
 - pitch tells the player something: each combo step raises the swing pitch, heavy hits play lower, and every hit gets about ±8% random pitch.
 - one-shot impacts play on an attachment at the hit point and are destroyed after their TimeLength.
+- timing: a swing whoosh starts 1 to 2 frames before the swing peaks. the impact sound plays on the same frame as the impact flash and hitstop (`roblox-vfx` choreography.md).
 
 ## done
 

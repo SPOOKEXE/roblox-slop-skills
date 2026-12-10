@@ -1,6 +1,7 @@
 --!strict
 -- SystemLoader: requires every ModuleScript in a folder, then calls Init on all of them, then defers every Start.
 -- systems never require each other directly. each Init receives its siblings by name, so a test can pass fakes instead.
+-- once every Start has begun, each loaded folder gets the attribute Started = true, so playtest checks can wait for it.
 --
 -- usage (one Script per side):
 --   local SystemLoader = require(ReplicatedStorage.SystemLoader)
@@ -20,8 +21,10 @@ local SystemLoader = {}
 
 local loaded: { [string]: System } = {}
 local order: { string } = {}
+local folders: { Instance } = {}
 
 function SystemLoader.Load(folder: Instance)
+	table.insert(folders, folder)
 	for _, child in folder:GetChildren() do
 		if child:IsA("ModuleScript") then
 			if loaded[child.Name] then
@@ -52,6 +55,11 @@ function SystemLoader.Run()
 			task.defer(start)
 		end
 	end
+	task.defer(function()
+		for _, folder in folders do
+			folder:SetAttribute("Started", true)
+		end
+	end)
 end
 
 return SystemLoader

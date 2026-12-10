@@ -23,8 +23,8 @@ the big jump in quality comes from step 3. one detailed piece looks fine. varian
 - city zones: districts as flat colored rectangles with main roads (1) -> block types, landmarks, side streets, what each zone is for (2) -> transitions between zones, variety per block, story spots, sightlines to landmarks (3).
 - modeling (in blender): primitive silhouette (1) -> detail, materials, variants like clean/worn/broken (2) -> kits and combos (stacked crates, gun + scope + mag) shown in context (3).
 - animation: key poses (1) -> in-betweens and easing (2) -> secondary motion, layered with the animations that play at the same time (3).
-- visual scripting and vfx: the base feature working plainly (1) -> each visual feature added on its own (tweens, particles, sounds, camera shake), each with an enable/disable option (2) -> all features combined and tuned together (3). toggle layers on and off in screenshots to show each one helps.
-- ui: grey wireframe mockup showing layout, hierarchy and flow (1) -> styled components from the theme with every state, real fonts, icons and copy (2) -> transitions, press feedback, sounds, reward particles, ui reacting to gameplay (3).
+- visual scripting and vfx (`roblox-vfx` has the per-effect ladder and beat sheets): the base feature working plainly (1) -> each visual feature added on its own (tweens, particles, sounds, camera shake), each with an enable/disable option (2) -> all features combined and tuned together (3). toggle layers on and off in screenshots to show each one helps.
+- ui: grey wireframe mockup showing layout, hierarchy and flow, put in front of 3 to 5 fresh players with every hesitation written down (`roblox-ui` design.md) (1) -> styled components from the theme with every state, real fonts, icons and copy (2) -> transitions, press feedback, sounds, reward particles, ui reacting to gameplay (3).
 - codebase: client/server/shared folders and module names as empty boxes, with what talks to what (1) -> each module with its interface, config and tests (2) -> modules linked with linked tests, profiling hooks and logging (3).
 
 ### show each step
@@ -49,8 +49,8 @@ each layer gets its own enable/disable option and a performance check, since par
 ## starting feel numbers
 
 tune from these, then adjust by feel in a playtest:
-- hitstop: 0.05s on light hits, 0.09s on heavy hits.
-- camera shake: 3 discrete offsets over 0.1s, then reset. no per-frame loop.
+- hitstop: 0.05s on light hits, 0.09s on heavy hits. the attack track and its impact emitters freeze together (`AdjustSpeed(0)`, emitter `TimeScale = 0`).
+- camera kick on light hits: 3 discrete offsets over 0.1s, then reset. no per-frame loop. slams and explosions use the trauma shake in `roblox-gameplay` camera.md, so the two never stack.
 - hit flash: 0.07s white Highlight on the victim.
 - fov punch: +4, eased back over 0.22s, with a flag so overlapping punches never ratchet the base fov.
 - the attacking player draws their own impact at once. the server's confirmation only draws it for other players, so nothing is drawn twice.

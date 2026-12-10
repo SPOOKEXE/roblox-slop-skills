@@ -1,4 +1,5 @@
--- example Lune test for a pure module with timers. run from the repo root: lune run tests/timed-state.test.luau
+--!strict
+-- example Lune test for a pure module with timers. run from the repo root: lune run lune/tests/timed-state.test.luau
 -- point the paths at where the harness and module live in your project.
 
 local Harness = require("./harness")
