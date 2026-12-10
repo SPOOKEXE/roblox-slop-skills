@@ -1,4 +1,6 @@
 
+# standardized-progression
+
 # work-validation-and-confirmation
 
 when you complete something, always validate and verify/confirm it works.
@@ -19,10 +21,87 @@ we always test each part of the code.
 we always make a few compound test for one module,
 and that tests for everything (we want to try trigger race conditions and whatnot, we want to verify that it behaves as it should, we want to verify we send in and receive out the correct data).
 
-for example; door system may seem simple, but we can have multiple types of doors for a game, we need to use collectionservice to handle doors streaming in and out, we need to make it easy to have various types of designs on the doors but a standardized 'door chassis' if you will. i.e. we have a hinge part, the door model is a Model, we use :GetPivot() and :PivotTo() and a configurable opening angle as the way to manage that door through the system. We can then handle various types of doors in the same way, we can have a :Toggle(enabled: boolean) function that does this toggle for us in each door, or we can have two separate function tables that take in door data and manage the state like;
+for example; door system may seem simple, but we can have multiple types of doors for a game, we want to separate client and server (client does visual, server does data, we tell client current states and when they update), we need to use collectionservice to handle doors streaming in and out, we need to make it easy to have various types of designs on the doors but a standardized 'door chassis' if you will. i.e. we have a hinge part, the door model is a Model, we use :GetPivot() and :PivotTo() and a configurable opening angle as the way to manage that door through the system. We can then handle various types of doors in the same way, we can have a :Toggle(enabled: boolean) function that does this toggle for us in each door, or we can have two separate function tables that take in door data and manage the state like;
+-- DoorsConfigs shared (ReplicatedStorage in a standardised spot)
+```luau
+local Module = {}
+
+Module.DoorKindEnums = {
+	SINGLE_VAR_A = 1,
+	DOUBLE_VAR_A = 2,
+}
+
+Module.DoorConfigs = {}
+
+function Module.GetDoorKindConfig(kind: number)
+	-- TODO
+end
+
+return Module
+```
+-- DoorsServer server
 ```luau
 -- IsLocked / FriendsOnly would be gameplay features that are specifically added in design (i.e. useful for roleplay games like cops and criminals, or city roleplays, etc).
-export type DoorData = {Id: string, Model: Model, IsOpen: boolean, IsLocked: boolean, FriendsOnly: boolean}
+-- in our case, if those options are enabled, we'll need to check them in 
+export type DoorDataServer = {Kind: number, Model: Model, IsOpen: boolean, IsLocked: boolean, FriendsOnly: boolean}
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local SharedDoorsConfigs = require(ReplicatedStorage:WaitForChild("Modules"):WaitForChild("DoorsConfigs"))
+
+local WOCache = {}
+local function WarnOnceStr(msg: string)
+	if WOCache[msg] then
+		return
+	end
+	warn(msg)
+	WOCache[msg] = true
+end
+
+-- Module code assumes a framework here
+local Module = {}
+
+-- we return boolean and string so we can give a reason to why you cannot interact with door
+function Module.CanPlayerInteractWithDoor(player: Player, door: Model): (boolean, string)
+	-- we check stuff like is locked (only owner can open it), friends only (check if player is friends), etc.
+	return false, "NotImplemented"
+end
+
+function Module.PlayerAttemptInteraction(player: Player, door: Model): (boolean, string)
+	return false, "NotImplemented"
+end
+
+--function Module.SetupDoorInstance(door: Model)
+-- local door_kind = door:GetAttribute("Kind")
+-- if not door_kind then
+-- WarnOnceStr(string.format("Invalid door at: %s", door:GetFullName()))
+-- return
+-- end
+-- local door_config = SharedDoorsConfigs.GetDoorKindConfig(door_kind)
+-- TODO
+--end
+
+--function Module.CleanupDoorInstance(door: Model)
+
+--end
+
+function Module.Init(_)
+
+end
+
+function Module.Start()
+	-- setup remote event OR use collection service to setup proximity prompts via SetupDoorInstance and CleanupDoorInstance, really depends on architecture choice here.
+end
+
+return Module
+```
+-- DoorsClient client (somewhere standardized in StarterPlayerScripts)
+```luau
+-- IsLocked / FriendsOnly would be gameplay features that are specifically added in design (i.e. useful for roleplay games like cops and criminals, or city roleplays, etc).
+-- for clients, it would show it via billboard or whatever design choice was made
+export type DoorDataClient = {Kind: number, Model: Model, IsOpen: boolean, IsLocked: boolean, FriendsOnly: boolean}
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local SharedDoorsConfigs = require(ReplicatedStorage:WaitForChild("Modules"):WaitForChild("DoorsConfigs"))
 
 local WOCache = {}
 local function WarnOnceStr(msg: string)
@@ -35,39 +114,36 @@ end
 
 local Module = {}
 
-Module.DOOR_HANDLERS = {}
-
-Module.DOOR_HANDLERS.DOOR_SINGLE_DOOR = {
-	Open = function(data: DoorData)
-		-- TODO: hinge + door model pivot + tween
-	end,
-	Close = function(data: DoorData)
-		-- TODO: hinge + door model pivot + tween
-	end,
+Module.DOOR_HANDLERS = {
+	[SharedDoorsConfigs.DoorKindEnums.SINGLE_VAR_A] = {
+		Open = function(data: DoorData)
+			-- TODO: hinge + door model pivot + tween
+		end,
+		Close = function(data: DoorData)
+			-- TODO: hinge + door model pivot + tween
+		end,
+	},
+	[SharedDoorsConfigs.DoorKindEnums.DOUBLE_VAR_A] = {
+		Open = function(data: DoorData)
+			-- TODO: two hinges + two separate door models + two tweens
+		end,
+		Close = function(data: DoorData)
+			-- TODO: two hinges + two separate door models + two tweens
+		end,
+	}
 }
-
-Module.DOOR_HANDLERS.DOOR_DOUBLE_DOOR = {
-	Open = function(data: DoorData)
-		-- TODO: two hinges + two separate door models + two tweens
-	end,
-	Close = function(data: DoorData)
-		-- TODO: two hinges + two separate door models + two tweens
-	end,
-}
-
-Module.DOOR_HANDLERS.DOOR_DOUBLE_DOOR_VARIANT = Module.DOOR_HANDLERS.DOOR_DOUBLE_DOOR
 
 function Module.ToggleDoor(data: DoorData, forced_state: boolean?)
-	local door_handler = Module.DOOR_HANDLERS[data.Id]
+	local door_handler = Module.DOOR_HANDLERS[tostring(data.Kind)]
 	if not door_handler then
-		WarnOnceStr(string.format("Door of id %s does not have a handler!", tostring(data.Id)))
+		WarnOnceStr(string.format("Door of kind %s does not have a handler!", tostring(data.Kind)))
 		return
 	end
 
-	if typeof(forced_state) ~= nil then
-		data.IsOpen = forced_state
-	else
+	if forced_state == nil then
 		data.IsOpen = not data.IsOpen
+	else
+		data.IsOpen = forced_state
 	end
 
 	if data.IsOpen then
@@ -82,19 +158,20 @@ return Module
 this may not match code standards, but its hella easy to manage and is far more readable and less bloated.
 you have to strike this important balance. the dev needs to be able to read it, and it needs to make sense.
 also note the lack of comments here, the code explains itself with a quick read, so no need for comments.
-also it is slightly ugly how i did the `Module.DOOR_HANDLERS`, but its split the code up instead of having one ugly big table, its easy to find the one you are after, and it makes more sense overall once you start reading it.
+its easy to find the one you are after, and it makes more sense overall once you start reading it.
+the enumerations make the code consistent everywhere, even if it chains a dependency. the enumeration names makes this simple though.
 
 # grill-to-max-quality
 
 - take the tasks
 - plan the tasks
 
-N iterations:
+N iterations (once it believes polish has reached most items to a reasonable level):
 - grill the plan
 - expand the plan
 - polish the plan
 
-N iterations
+N iterations  (once it believes build and verification has reached most items to a reasonable level):
 - build
 - verify
 - polish
