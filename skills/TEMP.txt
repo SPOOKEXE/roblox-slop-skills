@@ -2,11 +2,12 @@
 # work-validation-and-confirmation
 
 when you complete something, always validate and verify/confirm it works.
+a thing is done only when you have evidence: output logs, test results, or screenshots you actually looked at. "it should work" is not evidence.
 
-if its scripting, top-tier-code validation steps.
-if its modeling, always check the model itself and verify its highly polished or to the style the user wants.
-if its animating, always take keyframe screenshots and verify it moves as we want in the animation.
-if its building, always check architecture, layout, design, theme and 'taste' and quality that befits the theme of the game. if its realism, go realistic - look at every detail.
+if its scripting, run the top-tier-code tests, then run it in studio and read the output. done = tests pass and output has no errors or unexpected warnings.
+if its modeling, always check the model itself and verify its highly polished or to the style the user wants. done = screenshots from front, side, top and close-up, checked for normals, holes, z-fighting, and scale next to a standard character.
+if its animating, always take keyframe screenshots and verify it moves as we want in the animation. done = a screenshot of every keyframe plus one mid-tween, with priority and weights checked against what else plays at the same time.
+if its building, always check architecture, layout, design, theme and 'taste' and quality that befits the theme of the game. if its realism, go realistic - look at every detail. done = screenshots at player eye height and top-down, every path walkable, and the result matches the style brief from design-references.
 
 # top-tier-code
 
@@ -15,9 +16,17 @@ build for the future, modular, expandable, uses code designs like interfaces,
 includes hooks and profilings by default with enable/disable options in expensive paths,
 built-in per-module configuration where useful,
 specialised systems for the particular work (i.e. projectile module = we want more ecs-driven so its lightning fast, banking system = more interface, modular, verifiable, logging, locks and dupe-prevention, race condition handling via locking, structured, queue systems, etc).
+aim for deep modules: a small public surface with lots of behaviour behind it (the door example below has one `HandleState` call hiding every door kind).
+add an interface/adapter split when two real implementations vary across it (live datastore vs mock datastore, two door kinds). one implementation = plain module, add the split when the second one shows up.
+
 we always test each part of the code.
 we always make a few compound test for one module,
 and that tests for everything (we want to try trigger race conditions and whatnot, we want to verify that it behaves as it should, we want to verify we send in and receive out the correct data).
+how tests should look:
+- test through the module's public functions, the same ones other code calls. a test that pokes internals breaks on every refactor.
+- expected values are known literals (deposit 100 into 50 = 150), never recomputed the same way the code computes them.
+- race conditions: fire the same request many times in the same frame with task.spawn (double purchase, double trade, double equip) and assert the end state is exactly what one request gives.
+- remotes: send bad data on purpose (wrong types, nil, huge numbers, other players' instances) and assert the server rejects it with a reason.
 
 for example; door system may seem simple, but we can have multiple types of doors for a game, we want to separate client and server (client does visual, server does data, server writes state as attributes on the door model so it replicates and streams in with the door), we need to use collectionservice to handle doors streaming in and out, we need to make it easy to have various types of designs on the doors but a standardized 'door chassis' if you will. i.e. we have a hinge part, the door model is a Model, we use :GetPivot() and :PivotTo() and a configurable opening angle as the way to manage that door through the system. We can then handle various types of doors in the same way, we can have a :Toggle(enabled: boolean) function that does this toggle for us in each door, or we can have two separate function tables that take in door data and manage the state like;
 -- DoorsConfigs shared (ReplicatedStorage in a standardised spot)
@@ -177,10 +186,19 @@ repeat until most items in the plan reach a reasonable level of polish:
 - expand the plan
 - polish the plan
 
+grilling works as a design tree: every decision branches into the decisions that hang off it.
+each round, grill the frontier: every open decision whose parent decisions are already settled.
+facts (what services exist, what the place already has, how an api behaves) you look up yourself.
+decisions (gameplay, style, scope) go to the user as numbered questions, each with your recommended answer.
+the plan is ready when the frontier is empty: every branch visited, nothing silently assumed.
+
 repeat until most items are built, verified, and polished to a reasonable level:
 - build
 - verify
 - polish
+
+build tracer bullets first: the thinnest path that works end to end (click -> remote -> server check -> state change -> client visual), verified in studio.
+then widen it one feature at a time, verifying each before the next. a working thin system beats a wide one that has never run.
 
 examples:
 1. user says make gun system
@@ -203,6 +221,7 @@ also consider "possibilities" within each domain (scripting, modeling, building,
 # reuse-reuse-reuse
 
 build things you can re-use across other systems.
+set the standard first (the chassis, the rig, the size grid, the door hinge), then build variants on top of it. a piece is proven reusable once a second system uses it unchanged.
 
 scripting - modular code, adaptable design, interfaces, adapters, isolatable and testable code, live vs mock
 building - modular builds and re-usable pieces, set size standards, user-customisation, procedural generation using algorithms via scripts, props and furniture that are specific to environments but can be re-used across environments, try use same meshes and primitives with different scales and rotations for variation but efficient in engine-level.
@@ -218,17 +237,24 @@ animations - we try to re-use animations where possible but are usually built-sp
 
 dark, horror, scary => build it more gothic, zombie apocalypse, haunted house, or just 'dirty' and 'gritty'. build around the idea.
 
+done = a short style brief written down before building: theme, era, palette, materials, lighting mood, detail level (stylised vs realistic), and the references used.
+work-validation-and-confirmation checks the finished work against this brief.
+
 # atomic-parallel-work
 
 - take high level idea
 - break things into steps
 - break those into steps
 - build a 'graph' in your mind of what requires what to accomplish the goal.
+- write each piece down with what blocks it (the pieces that must be done first).
+- work the frontier: every piece whose blockers are all done can start now, in parallel.
+- each piece must be verifiable on its own, so it can be checked before anything links to it.
 
 take a `car system` for example for a city-rp game:
-- need a standardised car chassis
-- need a bunch of car models that support our chassis
-- need the car chassis code (that is multiplayer friendly)
+- need a standardised car chassis (blocked by: nothing)
+- need a bunch of car models that support our chassis (blocked by: chassis standard)
+- need the car chassis code (that is multiplayer friendly) (blocked by: chassis standard)
+chassis standard is the only frontier item at the start. once its done, car models and chassis code run in parallel.
 
 and then you need to polish on top of this as well:
 - car chassis supports tons of functionality; car lights, door open/closing, horn, engine sounds, gear changes, manual/automatic gear shift, durability/car-damage? (more on what gameplay entails), and configurations for all of these. not just the ones i included, think big and expand out the box of what each system would want.
@@ -237,4 +263,6 @@ and then you need to polish on top of this as well:
 
 - decide what goes where, what needs redesign and polish, what says its done but its not, what do i need to ask user about, what future work can i start preparing for whilst current work is being done (planning ahead of time).
 - decide what needs to link to who and at what stage of development. take mmorpgs for example; we want skills to apply to combat system, but we do them separately first then link them together so we can isolate test them, then have a set of tests for the combined linkage of both of them for combined-specific capabilities and mechanisms.
+- when handing work to a subagent, the brief carries: the piece to build, the sections of these skills that apply to its domain (scripting gets top-tier-code, building gets design-references and the style brief, etc), its done criteria from work-validation-and-confirmation, and what it is blocked by or blocks.
+- treat a subagent's "done" as a claim. check its evidence (logs, test output, screenshots) before marking the piece done.
 
