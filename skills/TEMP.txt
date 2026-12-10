@@ -292,8 +292,76 @@ user interface - one theme module (colors, fonts, text sizes, corner radius, str
 
 dark, horror, scary => build it more gothic, zombie apocalypse, haunted house, or just 'dirty' and 'gritty'. build around the idea.
 
+when looking at references, name what makes them work (depth layers, focal point, light sources, color accents, edge detail) using the environment-design terms, so the build copies the ideas, not the exact image.
+
 done = a short style brief written down before building: theme, era, palette, materials, lighting mood, detail level (stylised vs realistic), ui style (fonts, shapes, textures, icon style, how much ui lives in the world vs on screen), and the references used.
 work-validation-and-confirmation checks the finished work against this brief.
+
+# environment-design
+
+how to make a place look designed, believable and worth screenshotting. applies to building, city layout, terrain, interiors and scene lighting.
+
+### composition
+
+- every main view has three depth layers: foreground frames the view (a rail, a portal, branches), midground holds the subject, background gives scale (mountains, skyline, moon, planet).
+- one focal point per view, usually a landmark (windmill, statue, big tree, tower). everything else supports it.
+- leading lines guide the eye and the player to it: rivers, paths, roads, walkways, fences, rows of lanterns.
+- rhythm: repeated elements (arches, balconies, pillars, lanterns) make a space feel designed. break the rhythm once, at the focal point.
+- symmetry for grand, sacred or formal spaces (cathedral, throne room, temple). asymmetry for nature and lived-in places.
+- use height. stack spaces vertically where the theme allows (cliff villages, balconies, bridges between levels), so views have up and down, not just across.
+- a repeated accent color across the scene (red banners, pink blossoms) carries the eye from area to area.
+
+### lighting
+
+- every light has a visible source: lantern, lamp, window, fire, chandelier, screen, sun or moon. no light from nowhere.
+- warm against cool: warm practical lights against cool ambient (orange lanterns on a blue night), or a complementary accent (green lanterns in a red room).
+- pools of light under each source with darker gaps between. evenly lit scenes look flat.
+- golden hour and backlighting give silhouettes and rim light. pick the time of day per area on purpose.
+- distance fades into haze and takes on the sky color (Atmosphere density and haze). the cheapest depth there is.
+- god rays and mist only where light has something to pass through (trees, windows, waterfall spray).
+- check value contrast: the focal point is the brightest or the most contrasting thing in view.
+
+### the landmark ring
+
+every landmark brings what it needs to work, and what grows around it over time. ask "what does this need to function, and what would people build next to it?", then build that ring around it.
+- windmill: wheat fields, a stream or road, miller's house, storage, cart path.
+- cathedral: plaza, steps, stalls, graveyard, lodging.
+- dock: shallow water, reeds, boats, crates, fish market, rope and nets.
+- police station: parking, holding cells, a coffee shop nearby, patrol routes.
+- in a zombie city: a hospital gets abandoned ambulances, a military tent line, a mass of barricades. a gun shop gets broken windows, a looted street.
+buildings fit their terrain: perched on cliffs, stilts in water, steps cut into slopes, walkways between rocks.
+
+### nature rules
+
+- terrain follows height, slope and moisture: grass and plants low and flat, bare rock on steep faces, snow on peaks, moss and reeds where it is wet.
+- edges are where detail lives: shorelines, cliff bases, the foot of buildings, where a path meets grass.
+- water: color shifts from shallow turquoise to deep blue, with reflections, ripples, foam where it hits rock, and mist at waterfall bases.
+- natural things come in clusters of mixed size: one big, a few medium, many small, partly buried. never a grid, never all the same size or rotation.
+- rock formations (calcite spires, boulders, cliffs) come in groups with varied heights and lean, rising out of the ground or water.
+- plants grow where they would really grow: lily pads and reeds in shallow still water, moss on the wet and shaded side, flowers in sunny clearings.
+
+### level of development locks facts
+
+each ladder step locks in facts the next steps never change. scale and footprint are locked at blockout, structure and silhouette at detail and vary, finish at combine and layer. a later step that needs to change a locked fact means going back down the ladder.
+
+### the same ideas in every system
+
+these rules are not only for scenery. each one has a match in every other domain, including systems not built yet:
+| environment idea | scripting / systems | user interface | animation | audio | gameplay / npcs / economy |
+|---|---|---|---|---|---|
+| three depth layers | core logic / service layer / adapters | hud / world-space ui / menus | primary motion / secondary / tertiary (cloth, hair) | sfx / ambience / music | moment-to-moment / session goals / long-term progression |
+| one focal point | each module has one main job and one main public function | one most important thing per screen | one clear key pose per action | one lead sound per event | one core loop everything supports |
+| leading lines | clear data flow, one direction through the pipeline | onboarding arrows, highlights, the next button | anticipation leads into the action | sound cues lead the player (footsteps, a distant alarm) | quests, paths and rewards pull the player forward |
+| rhythm | consistent naming and module shape | consistent spacing and component sizes | timing beats, matching cadence across a set | musical tempo matches pacing | pacing of fights, rest and rewards |
+| every light has a source | every state change has a cause that is logged | every number on screen comes from server state | every motion has a cause (impact, weight, intent) | every sound has a source in the world | every reward and death has a cause the player can see |
+| warm against cool | contrast between hot paths (optimised) and cold paths (readable) | accent color only for interactables | contrast between fast and slow moves | loud against quiet | tense moments against safe moments |
+| landmark ring | a core system brings its supporting systems (a gun system brings ammo, reload, hit feedback, killfeed, stats, shop entries) | a main screen brings its toasts, confirmations, tooltips, empty states | a main action brings its transitions in and out | a main event brings its layers (impact, tail, debris) | a boss brings its arena, intro, music, rewards, retry flow |
+| edges hold detail | edge cases live at boundaries: remotes, respawn, streaming, datastore failures | empty, loading, error and disabled states | transitions and blends between clips | fade in/out, ducking, overlaps | first-time player, rejoining player, reconnecting player |
+| clusters of mixed size | modules of different depths, not every function the same size | a mix of large and small elements, not all equal cards | a mix of big and small motions | a mix of big and small sounds | enemy waves and loot drops mixed in size and rarity, never uniform |
+| nature rules | behaviour comes from data-driven rules (config tables), not hand placement | layout comes from layout rules (UIListLayout, theme), not hand positions | procedural layers follow rules (ik, look-at, lean from velocity) | sounds react to rules (reverb by room size, occlusion) | spawns, weather and economy follow rules tied to the world state |
+| level of development locks facts | interfaces locked before internals | layout and flow locked before styling | key poses locked before in-betweens | event list locked before mixing | core loop locked before content |
+
+when planning any system, run it through this table: what is its focal point, its depth layers, its landmark ring, its edges and its rules.
 
 # tools
 
@@ -428,6 +496,7 @@ no single detail makes a scene. many small ones together do. every finished piec
 - vfx: muzzle flashes, impacts and sparks, smoke, fire, trails and beams, hit flashes, screen effects (camera shake, blur on hit).
 - surface detail: decals and textures for grime, cracks, stains, puddles, wet surfaces, and material variation so no two surfaces read the same.
 - small props: debris, litter, wires, signs, posters, plants growing through cracks.
+- water and nature edges: foam where water hits rock, mist at waterfall bases, darker wet surfaces near water, caustics in shallow water, reeds and lily pads, moss on wet sides, rock clusters and spires in mixed sizes.
 - motion: swaying foliage and lights, flickering bulbs, spinning fans, drifting clouds, idle breathing and fidgets on characters.
 - sound: ambient beds (wind, distant sirens, birds), positional sounds on props (buzzing lights, dripping water), feedback sounds on every action.
 - ui feedback: hover states, button tweens, damage numbers, hit markers.
@@ -546,6 +615,10 @@ building / architecture / city layout:
 | diversity | district identity, variety between blocks, mixed props |
 | consistency | one scale standard, one material language per area |
 | lighting and atmosphere | mood matches the brief, readable in every play condition |
+| depth layers | every main view has a foreground, midground and background |
+| light sources | every light has a visible source, pools of light with darker gaps |
+| landmark rings | each landmark has the surroundings it needs to work |
+| edges and clusters | detail at edges, natural things in mixed-size clusters, nothing on a grid |
 
 modeling:
 | metric | what it checks |
