@@ -13,6 +13,13 @@ design principles for game screens. players glance at ui mid-action, on a phone 
 - show ui contextually. a category appears in the flow that needs it, not all the time.
 - checks: blur or squint (the focal point still wins), grayscale (hierarchy survives without color), five seconds (a fresh player names the screen's job and main action).
 
+## choosing a design
+
+- start from how the player looks at the screen: glancing mid-action (thin edge hud), reading while playing (a docked side panel with the world visible), or comparing many records (dense tables with pinned rows). [screen-space.md](screen-space.md) lists the patterns.
+- study two or three references from games whose players look the same way, and write a reference sheet for each (`roblox-plan` references.md). take patterns, not looks: worked ui examples are image7 (what to fix), image8 and image9 (what to take) in `roblox-plan` artifacts/reference-examples.
+- the ui follows the art style's shapes, strokes and color temperature (`roblox-plan` art-styles.md).
+- map each flow from the player's side before any screen: who they are (the motivations in the game notes), what they want here, every step and decision, where they could get lost.
+
 ## grid and spacing
 
 - 4 px base, one scale: 4, 8, 12, 16, 24, 32, 48, 64. padding inside components 8 to 16, gaps between groups 24 to 48. a value off the scale needs a reason.

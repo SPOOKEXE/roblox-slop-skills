@@ -69,6 +69,9 @@ worked expansions in [artifacts/reference-examples/](artifacts/reference-example
 | image4 | game ui | a desktop-only tooltip rebuilt for touch and gamepad; color never the only signal |
 | image5 | scene composition | complementary colors and framing kept; an empty field given its landmark ring |
 | image6 | biome | haze and the overgrowth rule kept; paths, species sets and budgets added |
+| image7 | hud, what to fix | overlapping slots, a center warning, a duplicated message, moved into a screen map and a queue |
+| image8 | hud and shop, what to take | the frame around a clear center, a docked list shop, tooltips beside the list |
+| image9 | dense menus, what to take | a pinned comparison row, fixed sortable columns, row anchors, the world kept visible |
 
 ## domains
 

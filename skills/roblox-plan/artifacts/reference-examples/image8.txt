@@ -1,0 +1,40 @@
+reference sheet: framed action hud with a docked shop (example of good ui)
+
+the user's ask (practice): "good ui: take what works here for our hud and shop"
+references: image8.png (739x415, a top-down team action game: hud frame, minimap, ability bar, docked shop)
+reading of the ask: take the screen layout and the shop pattern; rebuild them in this game's theme. confirmed with the user: yes, stated in the ask.
+
+EXPANSION
+- subject and purpose: the full play hud plus a shop that opens while the game keeps running.
+- layout:
+  - top bar, centered: team portraits on each side, the two team scores, and the clock in the middle. a thin strip, nothing below it in the center.
+  - bottom center: the player's portrait with level, a wide health bar (2373 / 2373) over a mana bar, stats with small icons, four ability icons with cooldown and cost numbers, small pips for ability levels.
+  - bottom left: the minimap in a stone frame.
+  - bottom right: the item slots and the gold count with a Shop button.
+  - right edge: the shop docked as a tall list: title "SECRET SHOP", rows of icon, name and price aligned right, the hovered row highlighted. under the list, a recipe tree for the selected item.
+  - tooltip: beside the list, toward the play area, never over the list: icon, name, price, the effect line ("+ 5 HP Regeneration") and a line of flavor text.
+- palette (estimated): frame stone grey #3A3A36, panel black #121416 at about 85%, gold #E9C46A, health green #3FA34D, mana blue #3B6FD1, text light grey #D8D8D8, accent teal for names #4FC3C7.
+- value structure: the play area is the brightest and most colorful; the frame is dark and desaturated, so the eye stays on the action.
+- style rules: a heavy themed frame (carved stone) at the bottom only, thin elements elsewhere, icons carry most meaning, numbers right aligned.
+- signature details: the clear center, the hud as a frame around the action, the docked list shop with prices aligned right and a tooltip beside it, the ability bar under the health bar.
+
+JUDGEMENT
+| trait | good or bad | why | action |
+| center left completely clear | good | the action is the focal point | keep (screen-space.md keep-clear box) |
+| hud hugs the edges, mostly the bottom | good | one place to look for own state | keep: own state bottom center, team state top |
+| shop docked at the side, world visible | good | shopping never blinds the player | keep for in-play shops |
+| prices right aligned, icon first | good | scan names left, compare prices right | keep |
+| tooltip beside the list | good | never hides the rows being compared | keep; on touch it is a fixed detail card |
+| recipe tree under the shop | good | shows what an item builds into | keep for crafted items |
+| dense bottom frame | bad on a phone | the stone frame eats about a fifth of a small screen | slimmer frame on phone, abilities near the jump button in thumb reach |
+| small text in stat icons | bad on a phone | 10 px numbers | 14 px minimum at phone scale |
+
+THE DELTA
+- keep: the zone layout, the docked shop pattern, aligned prices, tooltip placement, the recipe tree.
+- change: the frame weight per device (heavy on desktop, slim on phone).
+- fix: text sizes for phone.
+- add: gamepad navigation through the shop list, the can-afford state on rows (price in red when short).
+- remove: nothing.
+
+ONE-PARAGRAPH SPEC
+the hud frames the action: a thin top strip with team state and the clock, the player's portrait, health and mana bars and ability bar at the bottom center, the minimap in the bottom left and items and currency in the bottom right, with the center left bare. the shop docks to the right edge as a list of rows (icon, name, price aligned right, red when short) with the world still visible; the selected item's detail card sits beside the list toward the play area, with its effect line and the recipe it builds into. on phones the frame slims down and abilities move into thumb reach.

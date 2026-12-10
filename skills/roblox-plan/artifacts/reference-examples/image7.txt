@@ -1,0 +1,39 @@
+reference sheet: danger-zone hud (example of what to fix)
+
+the user's ask (practice): "this is bad ui: overlapping, a warning blocking the screen. fix it like good games do"
+references: image7.png (654x434, a Roblox driving game at night with a stream overlay; the facecam and chat text are the stream, not the game)
+reading of the ask: keep the information; move, merge and queue it so nothing overlaps and the center stays clear. confirmed with the user: yes, stated in the ask.
+
+EXPANSION
+- subject and purpose: the hud while driving into a danger zone: zone name and boss or zone health, a warning that the zone is too hard, the recommended stats, a ride prompt on the vehicle, timers and the next upgrade on the left, the player's health at the bottom.
+- layout as found:
+  - top center: a zone banner with skull icons and a red 420K / 420K bar. a second pill, "Deadly ring: turn back", sits on top of the banner and hides most of the zone name.
+  - center right: a large dark panel: "Recommended: Strength 14 · Vitality 15 · Armour 12 · Hedge Saber Lv 3 · Sunpetal Beacon", then "Deadly" in red and "Deadly for you. Turn back and upgrade at home." it covers the vehicle and part of its "Ride" prompt.
+  - left: stacked rounded panels: a timer with "6:43 · Ash Fog", "Next: Strength 4 · 6.6K" with a thin progress bar, a ticket line. they butt against each other with no list spacing.
+  - bottom center: a green HP bar, "25 / 25", with an "HP" label.
+- palette (estimated): panel brown-black #2A211B at about 85% opacity, text cream #F2E6D0, danger red #E0483E, health green #5BD16A, gold numbers #F2C230.
+- value structure: the scene is near black, so every panel reads strongly; the biggest bright block on screen is the warning panel in the center.
+- style rules: rounded dark panels with a thin light stroke, a bold rounded font, red for danger.
+- signature details (to keep): the rounded dark-panel style, red danger color, the clear bottom health bar.
+
+JUDGEMENT
+| trait | good or bad | why | action |
+| bottom center health bar | good | the player's state in a fixed spot | keep |
+| consistent rounded dark panels | good | one visual language | keep as the theme |
+| warning pill drawn over the zone banner | bad | hides the zone name; two elements fight for one slot | one top-center slot: the banner switches to its danger state (red stroke, skull pulse once) instead of a second pill |
+| center warning panel | bad | blocks the road and the vehicle, the most important thing on screen | move to the notification spot as one line, detail behind a tap or on the zone sign |
+| the same warning twice ("Deadly ring: turn back" and "Deadly for you. Turn back") | bad | two channels for one meaning | one key, one notice |
+| panel covering the "Ride" prompt | bad | hides the action the player came for | world prompts are inside the keep-clear rule |
+| recommended stats as a run-on line | bad | hard to scan at a glance | a short list in the detail card, with the player's current value beside each and red where short |
+| left stack with no spacing or limit | bad | panels touch and grow without bound | one list container, 8 px gaps, max count with "+N more" |
+| warning shown only as text | missing | easy to miss while driving | edge vignette tint and a low warning sound when entering, once |
+
+THE DELTA
+- keep: panel style, colors, health bar, the information itself.
+- change: the danger warning into the banner's danger state plus one queued notice; recommended stats into an edge detail card with comparisons.
+- fix: overlaps (one owner per slot), the center (clear), the duplicate message, the left list spacing.
+- add: an edge vignette and a sound on entering the danger zone, a "Details" button on the notice.
+- remove: the center panel and the second pill.
+
+ONE-PARAGRAPH SPEC
+the top center holds one zone banner: the zone name with its health bar, switching to a danger state (red stroke, one skull pulse) in a deadly zone. entering it tints the screen edges red, plays one low warning, and pushes a single critical notice to the notification spot: "Deadly zone: turn back", with a Details button that opens an edge card listing each recommended stat beside the player's own, short ones in red. the center of the screen stays clear for the road and the vehicle's Ride prompt. timers and the next upgrade sit in one spaced list on the left edge with a cap, and the health bar stays at the bottom center.

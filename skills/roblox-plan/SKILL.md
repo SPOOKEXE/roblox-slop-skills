@@ -86,6 +86,8 @@ every reference the user gives (an image, a game, a named asset, a style) is exp
 
 when looking at references, name what makes them work (depth layers, focal point, light sources, color accents, edge detail) with the `roblox-environment` terms, so the build copies the ideas, not the exact image. the style rules from each reference sheet join the style brief.
 
+no style fixed yet, or a named style: [art-styles.md](art-styles.md) has the style families and their rules.
+
 done = `style-brief.md` written before any visual building:
 - theme, era, palette, materials, lighting mood
 - detail level (stylised vs realistic)
@@ -128,5 +130,5 @@ repeat until every piece meets its done bar:
 
 example code and templates. copy and adapt them, they are starting points, not finished systems.
 - [artifacts/reference-sheet.md](artifacts/reference-sheet.md): the reference sheet template, with a worked ice sword: expansion, good and bad, the delta, the one-paragraph spec
-- [artifacts/reference-examples/](artifacts/reference-examples/): six worked expansions, `imageN.png` with its sheet in `imageN.txt`: an orb field render, a stackable hive diagram, a tycoon authoring plugin, an upgrade panel and tooltip, a night launch pad, an overgrown city
+- [artifacts/reference-examples/](artifacts/reference-examples/): nine worked expansions, `imageN.png` with its sheet in `imageN.txt`: an orb field render, a stackable hive diagram, a tycoon authoring plugin, an upgrade panel and tooltip, a night launch pad, an overgrown city, a cluttered danger hud to fix, a framed action hud with a docked shop, dense management windows
 - [artifacts/plan-example.md](artifacts/plan-example.md): a finished plan for a door system: decisions, lenses, pieces, tracer bullet

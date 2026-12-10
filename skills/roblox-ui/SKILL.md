@@ -17,6 +17,7 @@ read the one that matches the job:
 - [accessibility.md](accessibility.md): player text size, transparency and reduced motion settings, contrast, touch, gamepad navigation, input prompts, localization. read before calling any screen done.
 - [handoff.md](handoff.md): what a mockup must specify, figma structure, the design-to-roblox property map, asset export. read when porting a mockup.
 - [pitfalls.md](pitfalls.md): known roblox ui bugs with fixes, plus StarterGui, PlayerGui and SetCore. read when ui breaks on one device, or when reviewing ui code.
+- [screen-space.md](screen-space.md): the screen map (zones, owners, slot limits, the center keep-clear box), warnings, tooltips, the notification queue, overlap checks, and picking a hud design from references. read before placing any hud element, banner, toast, warning or tooltip, and when reviewing a screenshot for clutter.
 - [flows.md](flows.md): loading and join, the instruction look, prompt arbitration, shop and inventory, paid items and season pass, reveals, wheel spins and reward feeds. read before building any of those flows.
 - [store-page.md](store-page.md): game icon, thumbnails, logo, and pass and product icons and names. read before making or reviewing store art.
 
@@ -39,7 +40,8 @@ if the ui could be dropped into any other game unchanged, it is too generic. pic
 
 - one job per screen and one focal point that does it: the biggest, brightest or most central thing.
 - depth layers, each its own ScreenGui with a DisplayOrder from the theme: hud (always there, minimal), world-space ui (nameplates, prompts, markers), menus (full attention), modals, toasts.
-- hud zones: win-condition info (score, timer, objective) top center, peripheral status (health, ammo, currency, minimap) at the edges in the same spot every time, and the center kept clear for the action.
+- hud zones: win-condition info (score, timer, objective) top center, peripheral status (health, ammo, currency, minimap) at the edges in the same spot every time, and the center kept clear for the action. every element has a zone on the screen map, each zone one owner and a slot limit; a full zone queues or collapses, never overlaps ([screen-space.md](screen-space.md)).
+- notices go through one notification spot and queue: merged by key, ranked by priority, never in the center. one meaning is shown once, in one place.
 - the hud shows only what the player needs now. health when full, ammo when not armed and shop currency outside the shop fade out and come back when they matter.
 - in-world (diegetic) ui where the theme suits it: ammo on the gun, health on the character, screens inside the map. strong for horror and immersive games.
 - rhythm: a 4 px spacing scale (4, 8, 12, 16, 24, 32, 48, 64), gaps between groups at least twice the gaps inside them, and a few component sizes repeated everywhere.
@@ -113,6 +115,7 @@ done = screenshots in the Device Emulator on phone, tablet, desktop and console,
 - a pass using only a gamepad and one using only touch
 - one pass at the largest player text size and one with reduced motion on
 - a grayscale screenshot where every state is still distinguishable
+- the worst case on one screen (every queue full, a warning firing, chat and player list open, phone viewport, largest text): the overlap audit's summary line clean, and its screenshot
 
 ## artifacts
 
@@ -126,4 +129,6 @@ example code and templates. copy and adapt them, they are starting points, not f
 - [artifacts/prediction.luau](artifacts/prediction.luau): optimistic edits with request ids, save revision, expiry and reset
 - [artifacts/loading-screen.luau](artifacts/loading-screen.luau): loading screen with a watchdog armed before any yield, an easing bar, two-wave preload, iris close and a latched done signal
 - [artifacts/prompt-arbiter.luau](artifacts/prompt-arbiter.luau): one owner for the instruction banner and pointer, with a priority list, quiet gap, expiring claims and menu blocking
+- [artifacts/notification-queue.luau](artifacts/notification-queue.luau): the one notification spot: merge by key with counts, priority order, stale info dropped, critical pre-empts, waits while a menu is open
+- [artifacts/ui-overlap-audit.luau](artifacts/ui-overlap-audit.luau): execute_luau client snippet: overlapping panels, panels in the center keep-clear box, panels off screen, as one summary line
 - [artifacts/wheel-spin.luau](artifacts/wheel-spin.luau): three-beat wheel spin of a stored result, skippable, announced exactly once

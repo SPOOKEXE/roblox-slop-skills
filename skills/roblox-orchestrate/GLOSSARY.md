@@ -53,6 +53,10 @@ _Avoid_: proof, confirmation
 A named area that changes rules and presentation together (ui, music, lighting, spawns), read from one module.
 _Avoid_: region, area
 
+**Screen map**:
+The ui's zones (center keep-clear, top center, notification spot, edges, bottom center), each with one owner and a slot limit. A full zone queues or collapses, never overlaps.
+_Avoid_: hud layout, safe zone
+
 ## Polish
 
 **Ladder step**:

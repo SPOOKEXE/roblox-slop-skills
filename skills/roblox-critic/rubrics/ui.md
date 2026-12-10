@@ -10,6 +10,7 @@ judge strategy (does the screen solve the right problem), then structure (flow, 
 | states | every state designed (hover, selected, pressed, disabled with reason, empty, loading, error, first-time, not enough currency) |
 | feedback and juice | every press answers within 0.1s, motion has a job and the right easing, rewards scale with their size |
 | hud data | the right form per value (bar, number, pips, cooldown wipe), damage and deltas readable at a glance, the action center clear |
+| screen space | every element in its zone, no overlaps in the worst case, notices through one queue, one meaning shown once |
 | cross-platform | phone, tablet, desktop and TV layouts, safe insets, touch targets 44 px+, full gamepad navigation, prompts follow the active input |
 | accessibility | player text size, background transparency and reduced motion honored, nothing relies on color or sound alone |
 | onboarding | a new player understands what to do without reading a wall of text |
@@ -60,3 +61,8 @@ judge strategy (does the screen solve the right problem), then structure (flow, 
 - purchase modals stacked on each other, or on a loading screen
 - Robux prices typed into the ui instead of read from Roblox
 - a cluttered hud: many panels, fonts and colors fighting, where one small cue (a few stars for difficulty) would do
+- a non-critical panel in the center of the screen, over the action or a world prompt
+- two elements drawn in one slot (a warning pill over the zone banner)
+- one warning shown twice in two styles ("turn back" as a banner and as a center panel)
+- toasts and warnings from many systems with no shared queue, so they stack and overlap
+- edge lists (timers, quests, buffs) with no spacing and no limit

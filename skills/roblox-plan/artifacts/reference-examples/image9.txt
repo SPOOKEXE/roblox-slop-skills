@@ -1,0 +1,38 @@
+reference sheet: dense management windows (example of good ui)
+
+the user's ask (practice): "good ui: dense info done right, for our management screens"
+references: image9.png (640x360, a grand strategy game: a character window and a "select a spouse" list over the map)
+reading of the ask: take the patterns for showing many records with many stats; rebuild them in this game's theme. confirmed with the user: yes, stated in the ask.
+
+EXPANSION
+- subject and purpose: screens where the player compares many records (people, units, pets, items) on many stats and picks one.
+- layout:
+  - left window: a character sheet: a large portrait with the name and age in a header bar, crest icons, small portraits for heir and spouse, stats in a column with icons and numbers, titles as a row of small shields, tabs along the bottom (Family, Vassals, Court, Allies) with counts, and family rows of small portraits.
+  - right window: "Select a Spouse": a pinned header row for the current character (the "Groom") with the same columns as the list, a toggle ("Matrilineal Marriage"), then column headers as icons and words (Name, Dynasty, Culture, Realm, Age, then stat icons), then one row per candidate.
+  - each row: a round portrait, a parchment name strip, age, five stat numbers in colored boxes, a second line with crest, dynasty and culture, a strip of trait icons, a religion icon and a realm shield on the right.
+  - the map stays visible to the right of the windows.
+- palette (estimated): window charcoal #23262B, parchment strips #D9C7A3, stat boxes slate #3E4A5A / plum #5A3E4A / green #3E5A44, gold trim #C9A24A, text dark brown on parchment #2B2118, light grey on charcoal #CFCFCF.
+- value structure: parchment name strips are the lightest band in each row, so names scan first; numbers sit in small dark boxes in fixed columns.
+- style rules: a strong period theme (parchment, gold trim, heraldry) applied to a strict grid. every row has the same shape.
+- signature details: the pinned comparison row at the top, fixed stat columns with sortable headers, portraits as row anchors, trait icons in a strip, the map still visible.
+
+JUDGEMENT
+| trait | good or bad | why | action |
+| pinned row of the current character with the same columns | good | compare every candidate against yourself without memory | keep for any pick-one list |
+| fixed columns with sortable headers | good | find the best by any stat in one click | keep |
+| portrait anchors each row | good | rows are told apart by face first | keep, with icons for non-character records |
+| names cut with "..." at a fixed width | good | the grid holds; the full name is on hover or select | keep |
+| windows docked, map visible | good | the player keeps context | keep |
+| trait icons with no labels | bad for new players | many small symbols to learn | icon plus tooltip, and a legend toggle |
+| stat colors without labels | bad | color as the only signal for which stat is which | header icons above each column, color as a second cue |
+| tiny type | bad on a phone | about 9 px at phone scale | a phone layout with fewer columns and a detail card per row |
+
+THE DELTA
+- keep: pinned comparison row, column grid, sortable headers, row anchors, docked windows.
+- change: the theme to this game's, the column count per device.
+- fix: labels for icons and stats, text sizes on phone.
+- add: gamepad row navigation with the detail card following the selection, a "best for" quick sort.
+- remove: nothing.
+
+ONE-PARAGRAPH SPEC
+a pick-one list for many records: the current choice is pinned at the top with the same columns as every row below it, so each candidate is compared against it at a glance. columns are fixed and sortable by tapping the header, each header an icon with a label; every row is the same shape, anchored by a portrait or icon, with the name cut to the column, stats in fixed boxes and traits as icons with tooltips. the list docks beside the world, which stays visible. on phones the list shows fewer columns and each row opens a detail card; on gamepad the card follows the selected row.
