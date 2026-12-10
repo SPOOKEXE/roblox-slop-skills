@@ -611,6 +611,13 @@ the critic returns:
 - decide what goes where, what needs redesign and polish, what says its done but its not, what do i need to ask user about, what future work can i start preparing for whilst current work is being done (planning ahead of time).
 - decide what needs to link to who and at what stage of development. take mmorpgs for example; we want skills to apply to combat system, but we do them separately first then link them together so we can isolate test them, then have a set of tests for the combined linkage of both of them for combined-specific capabilities and mechanisms.
 - when handing work to a subagent, the brief carries: the piece to build, the sections of these skills that apply to its domain (scripting gets top-tier-code, building gets design-references and the style brief, etc), its done criteria from work-validation-and-confirmation, and what it is blocked by or blocks.
+- before dispatching, look through the available skills (and mcp tools) and pick the ones that fit each piece's domain. name them in the brief so the subagent loads them:
+  - scripting: code design, tdd, debugging/diagnosis, code review skills, plus roblox-everything.txt
+  - building, modeling, vfx, ui: design skills, frontend/ui design, design qa / audit, dataviz for stat-heavy ui, blender / figma / studio mcp tools
+  - planning: grilling, prototype, ticket/breakdown skills
+  - critique: quality-critic, code review, design qa / audit
+  - polish: hyper-polish plus the domain's design skills
+  a subagent also checks the skill list itself at the start of its work, and loads any skill that expands its toolset for its domain.
 - treat a subagent's "done" as a claim. check its evidence (logs, test output, screenshots) before marking the piece done.
 
 ## picking models
