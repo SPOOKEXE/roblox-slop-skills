@@ -23,3 +23,13 @@ Collection of tailored skills for different parts of the Roblox workflow with or
 | `roblox-platform` | backend services and live game: player data, purchases, monetization, growth metrics, live-ops, teleports, cross-server, compliance |
 
 Terms used across the skills are defined in [GLOSSARY.md](GLOSSARY.md). A copy ships inside `roblox-orchestrate`; keep the two in sync.
+
+## BEFORE/AFTER
+
+### BEFORE
+
+Fusion reactor in Blender, made without skills.
+
+![Fusion reactor without skills](demos/fusion_reactor_without_skills.png)
+
+### AFTER
