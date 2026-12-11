@@ -74,6 +74,6 @@ Roblox MCP I use: `https://github.com/chrrxs/robloxstudio-mcp`
 
 ![Conversation with skills](demos/Screenshot_20261212_001951.png)
 
-### SKILLS + DESCRIPTIVE PROMPT (28.5 minutes)
+### SKILLS + DESCRIPTIVE PROMPT (26.5 minutes)
 
 ![Conversation with start-anything skill and a detailed prompt](demos/Screenshot_20261212_005654.png)
