@@ -44,22 +44,36 @@ Roblox MCP I use: `https://github.com/chrrxs/robloxstudio-mcp`
 
 ## DEMOS (Opus 5.5 High)
 
-### BEFORE
+### BEFORE (4.5 minutes)
 
 `Do not use any skills. Make a fusion reactor model in blender.`
 
 ![Fusion reactor without skills](demos/fusion_reactor_without_skills.png)
 
-### AFTER
+### AFTER (7 minutes)
 
 `Use available relevant roblox skills for this by finding relevant ones. Make a fusion reactor model in blender.`
 
 ![Fusion reactor with skills](demos/fusion_reactor_with_skills.png)
 
-### START-ANYTHING-SKILL + SKILLS + DESCRIPTIVE PROMPT
+### SKILLS + DESCRIPTIVE PROMPT (28.5 minutes)
 
 `Use start-anything skill and relevant roblox skills for blender. Make a hyper realistic sci-fi star fusion reactor model in blender. I want the fusion reactor to be a full spherical with rods inserting towards the middle, like a sphere around it. I want some cool particles, visual effects and textures on it. Think the game "Space Engineers" but on drugs (more crazy, complex and sharp).`
 
 ![Fusion reactor with start-anything skill and a detailed prompt](demos/start-anything-and-detailed.png)
 
 ![Fusion reactor animation with start-anything skill and a detailed prompt](demos/start-anything-and-detailed.gif)
+
+## Conversation Evidence (T3 Code)
+
+### BEFORE (4.5 minutes)
+
+![Conversation without skills](demos/Screenshot_20261212_001935.png)
+
+### AFTER (7 minutes)
+
+![Conversation with skills](demos/Screenshot_20261212_001951.png)
+
+### SKILLS + DESCRIPTIVE PROMPT (28.5 minutes)
+
+![Conversation with start-anything skill and a detailed prompt](demos/Screenshot_20261212_005654.png)
