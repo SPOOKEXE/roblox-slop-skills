@@ -61,3 +61,5 @@ Roblox MCP I use: `https://github.com/chrrxs/robloxstudio-mcp`
 `Use start-anything skill and relevant roblox skills for blender. Make a hyper realistic sci-fi star fusion reactor model in blender. I want the fusion reactor to be a full spherical with rods inserting towards the middle, like a sphere around it. I want some cool particles, visual effects and textures on it. Think the game "Space Engineers" but on drugs (more crazy, complex and sharp).`
 
 ![Fusion reactor with start-anything skill and a detailed prompt](demos/start-anything-and-detailed.png)
+
+![Fusion reactor animation with start-anything skill and a detailed prompt](demos/start-anything-and-detailed.gif)
