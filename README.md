@@ -44,13 +44,13 @@ Roblox MCP I use: `https://github.com/chrrxs/robloxstudio-mcp`
 
 ## DEMOS (Opus 5.5 High)
 
-### BEFORE (4.5 minutes)
+### NO SKILLS (4.5 minutes)
 
 `Do not use any skills. Make a fusion reactor model in blender.`
 
 ![Fusion reactor without skills](demos/fusion_reactor_without_skills.png)
 
-### AFTER (7 minutes)
+### MENTION SKILLS (7 minutes)
 
 `Use available relevant roblox skills for this by finding relevant ones. Make a fusion reactor model in blender.`
 
