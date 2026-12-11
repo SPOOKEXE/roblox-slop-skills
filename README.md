@@ -9,8 +9,9 @@ Send this prompt to your agent:
 
 > Can you verify `github.com/SPOOKEXE/roblox-slop-skills` skill files are safe and are not harmful to install, then install them? Mention to the user they need to mention the `start-anything` skill for work whenever they prompt, or add it to an AGENTS.md file.
 
-
 ## Skills
+
+> They are built for Roblox but CAN be applied outside of Roblox completely fine - agents will adjust the language to that specific environment or work.
 
 | skill | job |
 |---|---|
@@ -33,7 +34,15 @@ Send this prompt to your agent:
 
 Terms used across the skills are defined in [GLOSSARY.md](GLOSSARY.md). A copy ships inside `roblox-orchestrate`; keep the two in sync.
 
-## DEMOS (with and without skills)
+## MCP Links
+
+Blender MCP I use: `https://github.com/ahujasid/mcp-for-blender`
+
+Roblox MCP I use: `https://github.com/chrrxs/robloxstudio-mcp`
+
+> You can ask your agents to install them for you - just send them the link and say "setup this MCP for me in [harness name].
+
+## DEMOS (Opus 5.5 High)
 
 ### BEFORE
 
@@ -46,3 +55,9 @@ Terms used across the skills are defined in [GLOSSARY.md](GLOSSARY.md). A copy s
 `Use available relevant roblox skills for this by finding relevant ones. Make a fusion reactor model in blender.`
 
 ![Fusion reactor with skills](demos/fusion_reactor_with_skills.png)
+
+### START-ANYTHING-SKILL + SKILLS + DESCRIPTIVE PROMPT
+
+`Use start-anything skill and relevant roblox skills for blender. Make a hyper realistic sci-fi star fusion reactor model in blender. I want the fusion reactor to be a full spherical with rods inserting towards the middle, like a sphere around it. I want some cool particles, visual effects and textures on it. Think the game "Space Engineers" but on drugs (more crazy, complex and sharp).`
+
+![Fusion reactor with start-anything skill and a detailed prompt](demos/start-anything-and-detailed.png)
