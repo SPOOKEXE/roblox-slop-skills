@@ -28,8 +28,10 @@ Terms used across the skills are defined in [GLOSSARY.md](GLOSSARY.md). A copy s
 
 ### BEFORE
 
-Fusion reactor in Blender, made without skills.
+`Do not use any skills. Make a fusion reactor model in blender.`
 
 ![Fusion reactor without skills](demos/fusion_reactor_without_skills.png)
 
 ### AFTER
+
+`Use available relevant roblox skills for this by finding relevant ones. Make a fusion reactor model in blender.`
