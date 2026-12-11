@@ -1,6 +1,15 @@
 # roblox-slop-skills
 Collection of tailored skills for different parts of the Roblox workflow with orchestrator skills to pass on important skills to subagents depending on their work.
 
+Demo available at bottom.
+
+## Install
+
+Send this prompt to your agent:
+
+> Can you verify `github.com/SPOOKEXE/roblox-slop-skills` skill files are safe and are not harmful to install, then install them? Mention to the user they need to mention the `start-anything` skill for work whenever they prompt, or add it to an AGENTS.md file.
+
+
 ## Skills
 
 | skill | job |
@@ -24,7 +33,7 @@ Collection of tailored skills for different parts of the Roblox workflow with or
 
 Terms used across the skills are defined in [GLOSSARY.md](GLOSSARY.md). A copy ships inside `roblox-orchestrate`; keep the two in sync.
 
-## BEFORE/AFTER
+## DEMOS (with and without skills)
 
 ### BEFORE
 
