@@ -35,3 +35,5 @@ Terms used across the skills are defined in [GLOSSARY.md](GLOSSARY.md). A copy s
 ### AFTER
 
 `Use available relevant roblox skills for this by finding relevant ones. Make a fusion reactor model in blender.`
+
+![Fusion reactor with skills](demos/fusion_reactor_with_skills.png)
