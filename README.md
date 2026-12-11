@@ -7,7 +7,7 @@ Demo available at bottom.
 
 Send this prompt to your agent:
 
-> Can you verify `github.com/SPOOKEXE/roblox-slop-skills` skill files are safe and are not harmful to install, then install them? Mention to the user they need to mention the `start-anything` skill for work whenever they prompt, or add it to an AGENTS.md file.
+> Can you verify `github.com/SPOOKEXE/roblox-slop-skills` skill files are safe and are not harmful to install, then install them? Mention to the user they need to mention the `start-anything` skill for work whenever they prompt, or add it to an AGENTS.md file. Ignore `demos` folder when installing.
 
 ## Skills
 
