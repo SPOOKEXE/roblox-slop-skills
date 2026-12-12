@@ -4,7 +4,7 @@
 |---|---|
 | silhouette | recognisable from its outline alone |
 | proportion and scale | right size next to a standard character and other props |
-| topology and cleanliness | normals, no loose verts or holes, sensible triangle count |
+| topology and cleanliness | normals face outward on the facing shots (face orientation and backface culling), no loose verts or holes, sensible triangle count |
 | render cost | triangles big enough on screen at play distance, no slivers, caps triangulated max area, hidden faces deleted, collision fidelity chosen on purpose |
 | edge flow | loops follow the form, enough to read round and no more, quads where it deforms, clean rings around round features |
 | shading | smoothing suits the style, highlights run unbroken on a glossy shot, hard edges only where the form turns |
@@ -14,7 +14,10 @@
 
 ## common mistakes
 
-- flipped normals, broken or non-manifold meshes, loose verts
+- flipped normals: red on the face orientation shot, holes on the backface culling shot or in studio
+- no facing shots, so normals are "not shown". an ordinary blender render draws both sides and proves nothing
+- `DoubleSided` on a closed mesh to cover flipped faces
+- broken or non-manifold meshes, loose verts
 - transforms not applied, so scale or rotation is wrong after import
 - pivot in the wrong place (a door not pivoting on its hinge)
 - over the per-mesh triangle limit, or far more triangles than the view needs

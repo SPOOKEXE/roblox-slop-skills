@@ -49,7 +49,7 @@ every writing session holds before a human playtest. a playtest during edits tes
 | combat | 2, 3, 4, 5 | combat, streaming and frame rate |
 | ui | 2, 3, 4, 5 | phone and menus, ui performance, optimistic ui and remotes |
 | maps, buildings, terrain, scatter | 4, 5 | generated builds, streaming and frame rate |
-| models | 4, 5 | none: shots alone and in context, the render audit after import |
+| models | 4, 5 | none: facing shots for normals (`roblox-environment` modeling.md, normals), shots alone and in context, the render audit after import |
 | animation, vfx | 3, 4, 5 | none: frame strips, the domain's done list |
 | audio | 3 | none: the playtest log, the audio audit, the user's listening pass |
 

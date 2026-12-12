@@ -1,6 +1,6 @@
-# modeling: topology, edge flow, shading, triangle cost, collision, export
+# modeling: topology, edge flow, shading, normals, triangle cost, collision, export
 
-read when modeling anything curved, round, swept or deforming in blender, when cleaning a sculpt, boolean or generated mesh, when a model's shading looks dented, wavy or faceted, when setting triangle density and collision for props, or when exporting from blender and importing into studio. worked examples: `roblox-plan` reference-examples image10 (boss on a curved panel), image11 (face loops), image12 (swept spiral).
+read "normals" and "checks" for every model. read the rest when modeling anything curved, round, swept or deforming in blender, when cleaning a sculpt, boolean or generated mesh, when a model's shading looks dented, wavy or faceted, when faces are missing, see-through or inside out, when setting triangle density and collision for props, or when exporting from blender and importing into studio. worked examples: `roblox-plan` reference-examples image10 (boss on a curved panel), image11 (face loops), image12 (swept spiral).
 
 ## loops follow the form
 
@@ -37,6 +37,20 @@ faces, joints and anything rigged:
 - smoothing decides how the faces read: flat shading for low poly styles, smooth by angle (or weighted normals) for everything else. roblox uses the exported normals.
 - try the smoothing angle as a set of variants (flat, smooth 60, smooth 80) on the real model, in studio lighting, on one comparison board (`roblox-verify` comparison boards), and pick per asset. trees, rocks and animals each want a different angle.
 - hard edges where the form really turns (a blade edge, a box corner), with a bevel or a split normal, so the highlight catches it.
+
+## normals
+
+every model gets this check, simple ones included. roblox draws only the front of a face, so a flipped face is a hole in game. blender draws both sides by default, in the viewport and in renders, so the same broken model looks fine there. only **facing shots** show it.
+
+1. clean first: apply transforms on each piece before joining (joining a mirrored piece that still has negative scale turns it inside out, and so does scaling by -1 in edit mode or with `mesh.transform`), merge by distance, then recalculate normals outside. recalculating guesses on open or non-manifold pieces (panels, cards, shells with holes), so the shots decide, not the operator.
+2. take the facing shots in solid shading: front, back, left, right, top and bottom, plus a close one into every opening and hollow (barrels, vents, window frames, interiors). two sets from the same angles:
+   - face orientation: `space.overlay.show_face_orientation = True`. red is the back of a face. the front is blue, or plain grey in newer blender.
+   - backface culling: `space.shading.show_backface_culling = True`. flipped faces vanish, which is how roblox will show the model.
+3. read every shot. it passes with no red and no holes, except the back of a card that will have `DoubleSided` on.
+4. flip the faces that fail and take both sets again. fix the face itself: `DoubleSided` on a closed mesh only hides the fault.
+5. after import, take the same angles in studio, with `DoubleSided` off on closed meshes. a hole here that blender did not show came from the export.
+
+with the blender mcp: `space` is the 3d viewport's active space. set the two flags with `execute_blender_code`, then `look` with mode `angles` and shading `solid`, bottom given as `[0, 0, -1]`. `look` defaults to `rendered`, and that and the `camera` mode hide the overlay, so a clean picture from those proves nothing. turn both flags back off after. with no viewport (background blender), render with the Workbench engine and `scene.display.shading.show_backface_culling = True`.
 
 ## triangle size and render cost
 
@@ -84,7 +98,7 @@ collision is a second, invisible model, and it costs memory even when nothing to
 
 ## export and import
 
-- one blender object per MeshPart, named for what it is. apply all transforms, apply modifiers, set the origin where the pivot belongs, and recalculate normals outward before export.
+- one blender object per MeshPart, named for what it is. apply all transforms, apply modifiers, set the origin where the pivot belongs, and pass the facing shots (normals, above) on the final mesh before export.
 - geometry roblox accepts: watertight, some thickness everywhere, inside the per-mesh triangle cap (triangle size, above). a single-sided card (leaf, hair, cloth, a decal plane) vanishes from behind unless `MeshPart.DoubleSided` is on, so turn it on for cards and leave it off for closed meshes.
 - fbx from blender: Apply Scalings set to FBX Unit Scale (the mesh then imports at the scale it has in blender), Add Leaf Bones off, Bake Animation off unless the file carries an animation, Path Mode Copy with Embed Textures when textures ride along. gltf and glb need no scale setting.
 - one unit standard for the whole project, written in the style brief, and a character-height reference object in every .blend, so pieces from different files meet at the same scale.
@@ -95,6 +109,7 @@ collision is a second, invisible model, and it costs memory even when nothing to
 
 ## checks
 
+- every model ships with its facing shots, face orientation and backface culling, from all six sides (normals, above).
 - every curved or deforming model ships with a wireframe shot and a glossy shaded shot from the same angle. a shiny material shows the dents, pinches and wobble a wireframe hides.
 - triangle count against the per-mesh limit and the piece's budget, noted beside the shots.
 - a wireframe shot from the normal play distance: if the wireframe reads as solid color, the triangles are too small for that distance.

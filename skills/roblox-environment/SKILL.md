@@ -12,7 +12,7 @@ how to make a place look designed, believable and worth screenshotting, and play
 - [buildings.md](buildings.md): read when building or reviewing any building, interior or floor plan. the kit standard, the six-layer detail ladder, breaking the box, rooms by function, diagonal and curved walls, building it in studio.
 - [levels.md](levels.md): read when placing spawns, laying out routes players must find their way through, building an arena or a round-based level, or putting text and displays in the world.
 - [terrain.md](terrain.md): read when sculpting or generating terrain, scripting voxel edits, importing a heightmap, setting water, or retexturing terrain materials.
-- [modeling.md](modeling.md): read when modeling curved, swept or deforming shapes, cleaning a sculpt, boolean or generated mesh, when shading looks dented or faceted, when setting triangle density and collision, or when exporting from blender and importing into studio.
+- [modeling.md](modeling.md): read "normals" before calling any model done. read the rest when modeling curved, swept or deforming shapes, cleaning a sculpt, boolean or generated mesh, when shading looks dented or faceted, when setting triangle density and collision, or when exporting from blender and importing into studio.
 
 ## order of work
 
@@ -144,7 +144,8 @@ done when the ring is written as a list before building, and every item on it is
 - a reference image, game or named asset from the user is expanded into a **reference sheet** before any work (`roblox-plan` references.md). the builder works from the sheet's parts list, palette and signature details, with the image beside it.
 - anything past simple part builds (organic shapes, weapons, vehicles, characters, detailed props) is modeled in blender through the blender mcp.
 - order: primitive silhouette checked next to a character-height reference, then forms and loops, then materials and wear, then variants (clean, worn, broken). the silhouette reads as the object in flat black before any detail is added.
-- modeling checks happen in blender: face orientation overlay for flipped normals, merge by distance for loose verts, applied transforms, clean uvs, bevels and modifiers applied before export.
+- normals are proven with **facing shots** on every model: the face orientation overlay (no red) and backface culling (no holes), from all six sides, looked at before export and again in studio. blender draws both sides of a face and roblox does not, so a normal render hides flipped faces (modeling.md, normals).
+- other modeling checks happen in blender: merge by distance for loose verts, applied transforms, clean uvs, bevels and modifiers applied before export.
 - topology: loops follow the form, enough to read round and no more, quads on anything that deforms, a quad ring around round features on curved surfaces, swept shapes built as sweeps ([modeling.md](modeling.md)).
 - set the origin where roblox needs the pivot (a door's origin on its hinge, a gun's at the grip), so `:GetPivot()` and `:PivotTo()` work without fixes.
 - take model shots from blender renders while iterating, then again in studio after import, since materials and lighting change.
@@ -165,7 +166,8 @@ a scene, map or building, each with its evidence:
 
 a model:
 - shots from front, side, top and close-up, alone and in context, in blender and again in studio.
-- checked for normals, holes, z-fighting and scale next to a standard character.
+- facing shots from all six sides with no red and no holes (modeling.md, normals).
+- checked for z-fighting and scale next to a standard character.
 - a wireframe and a glossy shot for curved or deforming models, and the checks list in modeling.md.
 
 ## artifacts
