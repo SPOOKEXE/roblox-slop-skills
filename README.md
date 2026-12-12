@@ -67,6 +67,7 @@ Roblox MCP I use: `https://github.com/chrrxs/robloxstudio-mcp`
 ### SKILLS + DESCRIPTIVE PROMPT (105 minutes)
 
 `$start-anything Using blender, can you create a fire dragon (magma-theme) that has multiple eyes (like one eyeball but multiple eyess in it), has a huge wingspan, texture it, make it look epic like a real rpg thing.  <REFIMAGE1> <REFIMAGE2>`
+
 <img src="demos/image.png" width=200px><img src="demos/image2.png" width=208px>
 
 Results:
