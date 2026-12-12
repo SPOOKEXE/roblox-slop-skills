@@ -64,6 +64,23 @@ Roblox MCP I use: `https://github.com/chrrxs/robloxstudio-mcp`
 
 ![Fusion reactor animation with start-anything skill and a detailed prompt](demos/start-anything-and-detailed.gif)
 
+### SKILLS + DESCRIPTIVE PROMPT (105 minutes)
+
+`$start-anything Using blender, can you create a fire dragon (magma-theme) that has multiple eyes (like one eyeball but multiple eyess in it), has a huge wingspan, texture it, make it look epic like a real rpg thing.  <REFIMAGE1> <REFIMAGE2>`
+<img src="demos/image.png" width=200px><img src="demos/image2.png" width=208px>
+
+Results:
+
+![Dragon Head View](demos/head.png)
+![Dragon Full Body View 1](demos/hero.png)
+![Dragon Full Body View 2](demos/MagmaDragon/rendered.png)
+![Dragon Wings Check View](demos/wings_check.jpg)
+
+`when i say animations, i mean rig the dragon and animate it. i want to import the dragon to roblox and use it in-game.`
+
+![Dragon Files View](demos/Screenshot_20261212_172440.png)
+![Dragon Import View](demos/Screenshot_20261212_172426.png)
+
 ## Conversation Evidence (T3 Code)
 
 ### BEFORE (4.5 minutes)
@@ -77,3 +94,14 @@ Roblox MCP I use: `https://github.com/chrrxs/robloxstudio-mcp`
 ### SKILLS + DESCRIPTIVE PROMPT (26.5 minutes)
 
 ![Conversation with start-anything skill and a detailed prompt](demos/Screenshot_20261212_005654.png)
+
+### SKILLS + DESCRIPTIVE PROMPT (105 minutes)
+
+`$start-anything Using blender, can you create a fire dragon (magma-theme) that has multiple eyes (like one eyeball but multiple eyess in it), has a huge wingspan, texture it, make it look epic like a real rpg thing. <REFIMAGE1> <REFIMAGE2>`
+
+`when i say animations, i mean rig the dragon and animate it. i want to import the dragon to roblox and use it in-game.`
+
+![Conversation with messages](demos/evic.png)
+
+![Conversation with messages](demos/evic2.png)
+Note: i squashed my second lot of prompts together, updated skills to do that automatically now.
