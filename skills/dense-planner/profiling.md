@@ -1,10 +1,10 @@
 # Profiling
 
-What the user asked for, in their words: "only count what we need then we'll compute averages and whatnot on a separate thread", "a simple counter", "timestamps so we can order". This file is how that ends up working, after several versions that did not.
+The aim: count only what is needed on the hot thread, order it by timestamps, and work out averages on another thread.
 
 ## Use the repo's own first
 
-Extend the profiler that exists. Two sets of timing code disagree. Only with none, start from [kit/probe.hpp](kit/probe.hpp) (C++), or port its shape; in this user's repos `defer.rs` and `timeline.rs` (victory-fork, Rust), `HookRing.hpp`, `Hooks.hpp`, `FrameGraph.hpp` and `Occupancy.hpp` (atomic-game-engine, C++), and `src/Profiler` (EverythingOptimisations, C#) are the worked forms.
+Extend the profiler that exists. Two sets of timing code disagree. Only with none, start from [kit/probe.hpp](kit/probe.hpp) (C++), or port its shape.
 
 An outside profiler (perf, Tracy, RenderDoc, a vendor tool) comes on day one. Your own is for what those cannot see: bytes, repeats, owners, ticks, queues.
 
@@ -54,7 +54,7 @@ GPU time: timestamps in one command list of N, read only when ready, in their ow
 
 ## Self checks
 
-Every profiler in the source projects lied, some for weeks. A plan whose numbers come from one starts here: pairs that must agree, checked in each report.
+Profilers lie, some for weeks. A plan whose numbers come from one starts here: pairs that must agree, checked in each report.
 
 | pair | catches |
 |---|---|

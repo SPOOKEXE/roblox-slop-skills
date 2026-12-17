@@ -4,19 +4,19 @@ A list to walk once, one line an area. Its job is to catch the join nobody menti
 
 ## What the ask leaves out
 
-These were unsaid in prompt after prompt and corrected after the build. Write the answer, or put it in Assumptions.
+These go unsaid in most prompts and get corrected after the build. Write the answer, or put it in Assumptions.
 
-| unsaid | ask yourself | what happened |
+| unsaid | ask yourself | when missed |
 |---|---|---|
-| lifetime | what survives a restart, a crash, a rejoin, an unload? | persistence was built, then removed six hours later: "the world starts afresh" |
-| actors | every kind that uses it: free, editor, scripted and spectator cameras; characters, parts, NPCs, scripts; a late joiner; a host and a guest | "Cameras flying into it do not traverse" |
-| variants | which shapes, kinds and sizes follow from the first? | "i want different shaped wormholes" minutes after the draft |
-| ranges | each setting: lowest, highest, zero, negative, not a number, two extremes together | "some combination of numbers crashes the engine" |
-| effect | does each setting change the output? | "half of clouds properties did not actually do anything" |
-| control | who may see it, who may change it, does it act live, at rejoin, at restart? | asked for after release: live config, operator-only options |
-| mixed versions | new with old on each end, with and without the mod or plugin | "works fine when clients join without" was asked, not planned |
-| generality | the two unrelated users | "you are not generalising this" |
-| proof | tests and demos, including an extreme one | "what tests and demos can you make" |
+| lifetime | what survives a restart, a crash, a rejoin, an unload? | persistence is built, then removed: each run was meant to start afresh |
+| actors | every kind that uses it: free, editor, scripted and spectator cameras; characters, parts, NPCs, scripts; a late joiner; a host and a guest | players pass through it, the free camera does not |
+| variants | which shapes, kinds and sizes follow from the first? | a second shape is asked for minutes after the draft |
+| ranges | each setting: lowest, highest, zero, negative, not a number, two extremes together | a pair of legal values crashes it |
+| effect | does each setting change the output? | half the settings do nothing |
+| control | who may see it, who may change it, does it act live, at rejoin, at restart? | live config and operator-only options are asked for after release |
+| mixed versions | new with old on each end, with and without the mod or plugin | one side without the mod cannot join |
+| generality | the two unrelated users | it serves one caller and is built again |
+| proof | tests and demos, including an extreme one | nothing shows it works at its limit |
 
 ## Areas
 

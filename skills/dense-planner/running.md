@@ -1,6 +1,6 @@
 # Running a plan
 
-For building, resuming or auditing a plan. The user runs goals over many agents and days, so most loss came from the run and not the design.
+For building, resuming or auditing a plan. Over many agents and days, most loss comes from the run and not the design.
 
 ## Start of every run
 
@@ -37,11 +37,11 @@ A shared rules file, then a short task: plan section and promise ids, files owne
 
 - A hard item gets a reproduction, a command in seconds, a pass number and a time box before theories.
 - Three failed theories, or the box is spent: read history, ask what different model removes the problem, tell the user in two lines.
-- The user's hunches were mostly right (race, batching, profiler cost, replay, making stale reads harmless). Test theirs first, cheaply.
+- The user's hunches are often right. Test theirs first, cheaply.
 
 ## Leftovers
 
-"Still open" lists were pasted back as the next goal time after time, and "defer or build?" was answered "build". So finish what can be finished. What stays open has one of three reasons: a missing outside thing, a user decision, a cost far above the gain with numbers. It goes where the repo keeps deferred work.
+A "still open" list comes back as the next goal. So finish what can be finished. What stays open has one of three reasons: a missing outside thing, a user decision, a cost far above the gain with numbers. It goes where the repo keeps deferred work.
 
 ## Keeping the plan true
 

@@ -116,7 +116,7 @@ Done when every old part named in Known has a disposition, or the plan says the 
 
 Each row: id, what, **done when** (a number or an observable fact, and the command that shows it), cost limit, stop rule. Number each promise (`P1`, `P2`) so a report must answer it. Words like "smooth", "rests" and "fast" get a number.
 
-Each slice a person can see or touch also lists its actors, its settings with legal ranges and what zero and junk do, and one walk through the real product. Passing tests with a broken product was the most common reason the user had to step in.
+Each slice a person can see or touch also lists its actors, its settings with legal ranges and what zero and junk do, and one walk through the real product. Passing tests with a broken product is the most common reason a user has to step in.
 
 Done when a stranger could tell, for each row, pass from fail.
 
@@ -144,5 +144,4 @@ The plan stays true or it is worse than none. [running.md](running.md) covers br
 | [performance.md](performance.md) | branch faster; the optimisation rounds |
 | [modernise.md](modernise.md) | old code is changed, replaced or removed |
 | [running.md](running.md) | a plan is being built, resumed or audited |
-| [evidence.md](evidence.md) | a rule here seems wrong for the case: what it came from, and how strong that is |
 | [kit/probe.hpp](kit/probe.hpp) | a C++ project has no profiler: tested counters, sampled spans, background drain |

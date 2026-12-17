@@ -7,7 +7,7 @@
 
 ## Residency table
 
-One row per piece of data. This is the question the user kept raising ("as much resident on the gpu as we can... only send updates"), so answer it before slices.
+One row per piece of data. Keep on the GPU what the GPU uses and send only changes. Answer this before slices.
 
 | column | rule |
 |---|---|
@@ -30,11 +30,11 @@ Plan all of these, or leave it on the CPU:
 7. **Passes**: what ends a render pass, which barriers order nothing, whether early depth survives (losing it cost 1.5 to 2 fps).
 8. **A CPU path** for no GPU, and the check that both agree within a stated tolerance.
 
-Techniques to weigh for a use row, each with its gate: indirect draws (many draws from few pipelines), two-phase occlusion culling (high overdraw, stable camera), meshlets (dense meshes, supported hardware), virtual textures (memory bound), half resolution with depth-aware upsample (low-frequency effects; the user likes both levels as options), temporal reuse (needs motion vectors and a reset rule). Check what the repo's graphics API exposes first; a plan once wanted hardware ray tracing that its layer did not offer.
+Techniques to weigh for a use row, each with its gate: indirect draws (many draws from few pipelines), two-phase occlusion culling (high overdraw, stable camera), meshlets (dense meshes, supported hardware), virtual textures (memory bound), half resolution with depth-aware upsample (low-frequency effects; offer both levels as a setting), temporal reuse (needs motion vectors and a reset rule). Check what the repo's graphics API exposes first; a plan once wanted hardware ray tracing that its layer did not offer.
 
 ## Threads
 
-- **Remove, remember, batch, then move.** In the mod project threads took a third of the work off the main thread; not repeating work gave 4 to over 100 times.
+- **Remove, remember, batch, then move.** In one game mod threads took a third of the work off the main thread; not repeating work gave 4 to over 100 times.
 - **Grain is time, not rows**: below about 30 us of serial work, run inline. Memory-bound loops stop near 1.3 times at any count.
 - **One owner of the pool per moment.** Nested parallel loops inside lanes ran serial while 22 workers idled. Name which level splits.
 - **Start with fork-join where the caller helps.** Nothing else runs meanwhile, so no snapshot is needed; 58 lines were enough for a whole mod. Build jobs that outlive a tick when the first one needs it.

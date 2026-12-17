@@ -1,6 +1,6 @@
 # Performance
 
-For the **faster** branch and the optimisation rounds. Order matters: most lost time in the source projects came from building a speed-up before finding out whether the thing it sped up was being waited for.
+For the **faster** branch and the optimisation rounds. Order matters: most lost time comes from building a speed-up before finding out whether the thing it sped up was being waited for.
 
 ## Order of work
 
@@ -46,7 +46,7 @@ One row each, before code:
 - **A/A first.** Two runs with the same settings. Their distance is the smallest effect a pair can show.
 - **Load-proof numbers first**: instructions, counts, bytes, calls. They hold on a busy machine; times do not. Each processor taken by other programs cost 4.9 % of one frame.
 - **On and off inside one process** when the switch can act live: off, on, on, off, so drift cancels. Several switches at once, each with its own pattern, beat one run a switch.
-- **Otherwise five paired runs**, interleaved, mean with lowest and highest, and p99. That is the size the user asked for; a longer protocol annoyed them and found no more.
+- **Otherwise five paired runs**, interleaved, mean with lowest and highest, and p99. A longer protocol found no more.
 - **Mean for frame rate.** Medians hid 5 ms. Say "no effect past ±x %", never "no effect".
 - **The fast path must be shown to run**: its counter moves, its output hash matches, someone looked at the picture. Two shortcuts shipped that never ran outside tests.
 - **Name** preset, backend, scene, size, settings beside each number. Debug builds misplace cost by 30 to 80 times; rank in optimised ones.
@@ -71,7 +71,7 @@ One row each, before code:
 | profile-guided build | 14 % of own threads' time | either half alone: 0 to 4 % |
 | work before the lock, not under it | 3.4 to 0.6 ms | |
 
-Numbers are from one machine and three projects: use them for direction, and probe your own case.
+Numbers are from one machine and a few projects: use them for direction, and probe your own case.
 
 ## The rejected table
 

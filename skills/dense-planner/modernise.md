@@ -41,7 +41,7 @@ For switches, settings, handlers, formats or copies, a table row each is unreada
 4. Read five of each class by hand. One wrong means the rule is wrong, not the item.
 5. Delete in batches of about ten names a commit, so a bad one is found by bisect.
 
-**Move defaults before deleting.** When a script or config turns the shipping path on, the tests run the old one: 80 of 184 settled switches in one repo were on only through `run.sh`. First make the code's own default the shipped one and run the tests, then delete.
+**Move defaults before deleting.** When a script or config turns the shipping path on, the tests run the old one: 80 of 184 settled switches in one repo were on only through the launch script. First make the code's own default the shipped one and run the tests, then delete.
 
 ## What to look for
 
