@@ -1,6 +1,6 @@
 # Roblox Slop Skills
 
-Skills that take a Roblox game idea from plan to polished, verified build, split across agents by domain.
+Skills that take a Roblox game idea from plan to polished, verified build, split across agents by domain. `dense-planner` plans complex systems outside Roblox.
 
 ## Work
 
@@ -106,6 +106,66 @@ _Avoid_: done, working
 **Done bar**:
 The minimum **Critic** score per metric for a **Polish tier**, with no major findings left.
 _Avoid_: acceptance criteria, quality gate
+
+## System planning
+
+Terms of `dense-planner`. Its files write **Plan slice** as "slice"; in every other skill "slice" is the playable **Slice**.
+
+**Plan file**:
+The one document a fresh agent can build a system from without asking, made of sourced facts, decisions, numbers and **Gates**.
+_Avoid_: design doc, spec, notes
+
+**Source tag**:
+The mark on a claim saying where it came from: measured, read in code, said by the user, from the web, or a guess.
+_Avoid_: citation, confidence
+
+**Unknown**:
+A question the design leans on that nobody has answered yet, written with its **Probe** and what each answer changes.
+_Avoid_: risk, concern, open item
+
+**Probe**:
+The cheapest test that settles an **Unknown**, doing the same operation the design will do.
+_Avoid_: spike, experiment, prototype
+
+**Join**:
+A place where two systems share data or a step, with one owner and a stated result when one side is missing.
+_Avoid_: integration, dependency
+
+**Link**:
+A reference from one thing to another, with a lifetime and a way to catch a stale one.
+_Avoid_: pointer, relation
+
+**Map**:
+The change of one form of data into another, stated as exact or lossy. Not a game map.
+_Avoid_: conversion, transform
+
+**Deciding rule**:
+The one sentence in a **Plan file** that settles cases nobody listed.
+_Avoid_: principle, guideline
+
+**Residency**:
+The one place a piece of data lives (processor, graphics card or disk), and what crosses when it changes.
+_Avoid_: location, storage
+
+**Disposition**:
+The fate a **Plan file** gives each old part: keep, modernise, replace or delete.
+_Avoid_: status, action
+
+**Plan slice**:
+One narrow step of a **Plan file** that leaves everything working and has its own **Gate** and **Stop rule**.
+_Avoid_: phase, milestone, sprint
+
+**Promise**:
+A numbered result a **Plan slice** must deliver, answered one by one when the slice is reported.
+_Avoid_: requirement, goal
+
+**Gate**:
+The number or observable fact, and the command that shows it, that a **Plan slice** passes or fails. Not a game gate that holds a player back.
+_Avoid_: acceptance criteria, done when it works
+
+**Stop rule**:
+The result that ends work on a **Plan slice** and sends it back to planning.
+_Avoid_: fallback, time limit
 
 ## Models
 
