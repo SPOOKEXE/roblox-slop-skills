@@ -1,5 +1,5 @@
 # roblox-slop-skills
-Collection of tailored skills for different parts of the Roblox workflow with orchestrator skills to pass on important skills to subagents depending on their work.
+Collection of tailored skills for different parts of the Roblox workflow with orchestrator skills to pass on important skills to subagents depending on their work. Also has `dense-planner`, for planning complex systems outside of Roblox.
 
 Demo available at bottom.
 
@@ -7,11 +7,11 @@ Demo available at bottom.
 
 Send this prompt to your agent:
 
-> Can you verify `github.com/SPOOKEXE/roblox-slop-skills` skill files are safe and are not harmful to install, then install them? Mention to the user they need to mention the `start-anything` skill for work whenever they prompt, or add it to an AGENTS.md file. Ignore `demos` folder when installing.
+> Can you verify `github.com/SPOOKEXE/roblox-slop-skills` skill files are safe and are not harmful to install, then install them? Mention to the user they need to mention the `start-anything` skill for work whenever they prompt, or add it to an AGENTS.md file. Ignore the `demos` folder and `CLAUDE.md` when installing.
 
 ## Skills
 
-> They are built for Roblox but CAN be applied outside of Roblox completely fine - agents will adjust the language to that specific environment or work.
+> The `roblox-*` skills are built for Roblox but CAN be applied outside of Roblox completely fine - agents will adjust the language to that specific environment or work.
 
 | skill | job |
 |---|---|
@@ -31,8 +31,13 @@ Send this prompt to your agent:
 | `roblox-critic` | scores out of 10 per metric, honest scoring rules, done bar and auto-fails, domain rubrics, research when fixes fail |
 | `roblox-engine` | engine reference: docs, what memory gets wrong, studio mcp, client-server, streaming and lod (SLIM, impostor cards), spatial queries, runtime, engine performance (shadows, batching, npcs, replication, memory), quirks |
 | `roblox-platform` | backend services and live game: player data, purchases, monetization, growth metrics, live-ops, teleports, cross-server, compliance |
+| `dense-planner` | plans for complex systems outside Roblox (engines, mods, tools): knowns and unknowns with probes, joins between systems, CPU, GPU and thread placement, profiling hooks, what to modernise or delete, small slices with gates. Has a script that checks a plan against the repo (needs Python 3 and git) and a small C++ profiling kit |
 
 Terms used across the skills are defined in [GLOSSARY.md](GLOSSARY.md). A copy ships inside `roblox-orchestrate`; keep the two in sync.
+
+## My CLAUDE.md
+
+[CLAUDE.md](CLAUDE.md) is the global instructions file I use with these skills, as an example. It holds my own preferences (writing style, UI look, commit rules), so take the lines you want and not the whole file. The `SKILLS` block is the useful part: it tells the agent when to load each skill. The `grug` skill it names is not in this repo.
 
 ## MCP Links
 

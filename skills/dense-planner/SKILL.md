@@ -123,7 +123,7 @@ Done when a stranger could tell, for each row, pass from fail.
 ## 9. Check, then ask
 
 1. Write the plan with [plan-template.md](plan-template.md).
-2. Run `python3 ~/.claude/skills/dense-planner/scripts/plan_check.py <plan.md> --repo <repo>`. It finds names, paths, `just`, `make` and `npm run` recipes that do not exist, gates with no number or command, unknowns with no probe. Fix every error; answer every warning. It cannot check counts or command options: run each command that exists today, or read its `--help`.
+2. Run `python3 <this skill's folder>/scripts/plan_check.py <plan.md> --repo <repo>`. It finds names, paths, `just`, `make` and `npm run` recipes that do not exist, gates with no number or command, unknowns with no probe. Fix every error; answer every warning. It cannot check counts or command options: run each command that exists today, or read its `--help`.
 3. For a plan over about five slices, one cold reader (a fresh read-only agent given only the plan path and the repo) answers: what could you not start on, which claim is false in the code, which join is missing. Fix facts. Findings may not add scope.
 4. Show the user: the goal, the rule, the slices, then up to six **decisions**, each with a recommendation and what changes if they say otherwise, then the **assumptions** to veto. Ask only what changes what people see, scope, publishing, or data kept; settle engine internals yourself and record them. Attach the picture when the question is about looks.
 5. Stop. Tweak and show again until they are happy. A good plan ends with a ready `/goal` line.
