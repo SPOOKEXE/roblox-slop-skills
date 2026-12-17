@@ -1,12 +1,21 @@
 <!-- PREFERENCES_START -->
 - Complete everything doable now; never leave TODO stubs or deferred follow-ups.
 - Never add AI co-author credits (Claude, Codex) or generated footers.
+- Never mention `grug` in commit messages.
 - Never use em dashes in code, docs, or responses.
 - Always load the `grug` skill (`/grug` also activates it).
 - On `/goal` or "fully implement" requests, implement end-to-end: handle edge cases and add lightweight profiling/debug hooks where useful, without over-engineering.
 - Ask concise questions when requirements are ambiguous rather than guessing.
 - Only stage and commit files you modified, and never revert or overwrite uncommitted changes that are not yours; other agents or the user may be working in parallel.
 <!-- PREFERENCES_END -->
+
+<!-- ACCURACY_START -->
+- Never invent facts: names, dates, numbers, quotes, URLs, citations, APIs, or technical details. If you do not know, say so. Sounding plausible is not evidence.
+- Educated guesses are welcome and are not inventing: label them as a guess, give the reasoning behind them, and say what would confirm them.
+- Say which parts are known, which are deduced, and which are uncertain. Never claim to have read, run, or verified something you did not.
+- Always web search when an answer rests on outside facts (library and API behavior, versions, products, people, events), unless told not to or no search tool is available. Read the code for facts about the code.
+- Be blunt and honest, even if it is rude; do not try to please. Correct false premises instead of building on them, and change a conclusion because of evidence, not because it was challenged.
+<!-- ACCURACY_END -->
 
 <!-- WORKFLOW_START -->
 - Inspect before acting: read the project files, dependencies, and live MCP scene before writing code or changing state. Reuse the repo's helpers instead of adding duplicates.
