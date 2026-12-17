@@ -1,6 +1,6 @@
 ---
 name: roblox-ui
-description: Roblox game UI and UX. Use when designing, building, porting from a figma or html mockup, or reviewing any HUD, menu, shop, inventory, prompt, notification, loading screen or world-space label, when UI overlaps, clutters, or breaks on phone, gamepad or TV, or when making the game icon, thumbnails or pass icons.
+description: Roblox UI and UX. Use when designing, building, porting or reviewing HUDs, menus, shops, prompts or world-space labels, fixing layout on phone, gamepad or TV, or making game icons and thumbnails.
 ---
 
 # roblox-ui

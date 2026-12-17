@@ -1,6 +1,6 @@
 ---
 name: roblox-platform
-description: Roblox backend and live-game services. Use when saving or loading anything (DataStore, ProfileStore, migrations), selling or granting anything (ProcessReceipt, passes, subscriptions, prices, the paid catalogue), moving players or state across servers (teleports, matchmaking, MemoryStore, MessagingService), calling the web or Open Cloud, adding analytics, live configs, a/b tests, codes, daily rewards, timed events, badges or notifications, setting retention targets, or gating by region or age (PolicyService, paid random items, chat and text filtering).
+description: Roblox backend and live services. Use for data saving, purchases, teleports, matchmaking, cross-server state, web calls and Open Cloud, analytics, live configs, codes, rewards, events, badges, notifications, or region, age and text-filter policy.
 ---
 
 # roblox-platform

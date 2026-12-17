@@ -1,6 +1,6 @@
 ---
 name: roblox-vfx
-description: Roblox visual effects (vfx) that read, sync and clean up, from the beat sheet to the performance budget. Use when making or reviewing particles, beams, trails, lightning, telegraphs, ability and hit effects, ui particles or ui interaction effects, when syncing an effect to animation, sound and the damage frame, or when effects leak, lag, pop, draw twice or fail to read.
+description: Roblox visual effects. Use when making, syncing or reviewing particles, beams, trails, telegraphs, hit or ui effects, or when effects leak, lag, pop or fail to read.
 ---
 
 # roblox-vfx

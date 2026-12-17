@@ -1,6 +1,6 @@
 ---
 name: roblox-engine
-description: Roblox engine reference, how the engine behaves and where to look it up. Use when writing or reviewing anything that touches Roblox APIs or the studio mcp - client-server and remotes, attributes and tags, characters and respawn, streaming and lod, raycasts and spatial queries, collision groups, pathfinding, RunService and tweens, the server authority model, engine performance (draw calls, shadows, npc and humanoid cost, replication volume) - or when unsure whether an api exists, is deprecated, or how it behaves.
+description: Roblox engine reference. Use when touching Roblox APIs or the studio mcp (remotes, characters, streaming, physics queries, pathfinding, server authority, engine performance), or when unsure how an api behaves.
 ---
 
 # roblox-engine

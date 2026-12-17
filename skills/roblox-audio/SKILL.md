@@ -1,6 +1,6 @@
 ---
 name: roblox-audio
-description: Roblox sound design and mix - sound effects, ambience, music, ui sounds, footsteps and 3d audio that carry meaning and never fatigue. Use when adding, sourcing, positioning, mixing, ducking, looping or reviewing sound in a Roblox game, when building a sound list for a feature, or when sounds stack, repeat, cut off, play from across the map, or fail to play.
+description: Roblox sound effects, music, ambience and mix. Use when sourcing, placing, mixing or reviewing sound, or when sounds stack, cut off or fail to play.
 ---
 
 # roblox-audio

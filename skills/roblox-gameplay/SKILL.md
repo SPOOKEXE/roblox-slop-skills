@@ -1,6 +1,6 @@
 ---
 name: roblox-gameplay
-description: Gameplay design for Roblox, how a game or system plays. Covers the core loop, combat and enemy ai, controls, camera, movement, interaction, zones, placement, economy and currency loops (tycoon, simulator, idle, clicker), quests and onboarding, character progression (stats, gear, status effects, abilities, loot tables), rounds and leaderboards, replayability, difficulty and balance. Use when designing, tuning or reviewing any gameplay system or its numbers, including a system not listed here.
+description: Roblox gameplay design. Use when designing, tuning or reviewing any system or its numbers, such as core loop, combat, enemy ai, controls, camera, economy, quests, progression, rounds or balance.
 ---
 
 # roblox-gameplay

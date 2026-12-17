@@ -1,6 +1,6 @@
 ---
 name: roblox-orchestrate
-description: Orchestrate a Roblox game build across agents and sessions - plan it, split it into pieces, brief domain agents, check their evidence, link the results. Use when the user asks for a Roblox game, map or system that spans more than one domain (scripting, building, modeling, ui, vfx, animation, audio, data), or asks to plan, dispatch, resume or track Roblox work across agents or sessions.
+description: Run a Roblox build across agents and sessions. Use when a game, map or system spans several domains, or to dispatch, resume or track Roblox work.
 ---
 
 # roblox-orchestrate

@@ -1,6 +1,6 @@
 ---
 name: roblox-environment
-description: Roblox environments and 3d models, from greybox to lit and dressed. Use when laying out, building, lighting, dressing or reviewing a Roblox map, city, building, interior or floor plan (diagonal and curved walls), terrain, props, spawns and routes, or a round-based level, or when modeling meshes in blender for Roblox (topology, shading, triangle size, collision fidelity, export).
+description: Roblox maps, buildings, interiors, terrain, props and lighting. Use when laying out, building or reviewing them, or when modeling meshes in blender for Roblox.
 ---
 
 # roblox-environment

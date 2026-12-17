@@ -1,6 +1,6 @@
 ---
 name: roblox-verify
-description: Evidence that Roblox work works and looks right - static checks, playtests, screenshots, comparison boards, world and render audits, performance numbers and honest status words. Use when a Roblox piece or ladder step is finished, before calling anything done or reporting a fix, or when asked whether something works.
+description: Prove Roblox work works and looks right with checks, playtests, screenshots and performance numbers. Use before calling a Roblox piece done or reporting a fix, or when asked if it works.
 ---
 
 # roblox-verify

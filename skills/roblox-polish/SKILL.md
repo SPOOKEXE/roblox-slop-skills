@@ -1,6 +1,6 @@
 ---
 name: roblox-polish
-description: Polish a Roblox piece up the three-step polish ladder (blockout, detail and vary, combine and layer), with polish tiers, stacked small-detail layers, game feel numbers and reusable kits. Use when polishing any Roblox build, model, ui, animation, effect or system, deciding how much polish a piece deserves, tuning hit feel and feedback (hitstop, camera kick, fov punch), or when work looks unfinished, default or cheap.
+description: Polish Roblox work from blockout to finished. Use when polishing any build, ui, animation, effect or system, tuning game feel (hitstop, camera kick), or when work looks unfinished or cheap.
 ---
 
 # roblox-polish

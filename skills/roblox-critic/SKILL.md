@@ -1,6 +1,6 @@
 ---
 name: roblox-critic
-description: Score Roblox work out of 10 per metric with fresh critic agents, and turn the scores into ranked, concrete fixes. Use after roblox-verify collects evidence for a piece or ladder step, when asked to review or rate Roblox work, or when work stops improving round after round.
+description: Score Roblox work out of 10 with fresh critic agents and rank the fixes. Use after roblox-verify, when asked to review or rate Roblox work, or when progress stalls.
 ---
 
 # roblox-critic

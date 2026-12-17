@@ -1,6 +1,6 @@
 ---
 name: roblox-scripting
-description: Luau code for Roblox to a high bar - language, types, module and system design, performance, tests and the rojo toolchain. Use when writing, reviewing, typing, optimising or testing any Roblox script or module (client, server, shared, ui logic, gameplay systems), or setting up rojo, luau-lsp, selene, stylua, wally or lune.
+description: Luau code for Roblox. Use when writing, reviewing, typing, optimising or testing any script or module, or setting up rojo, luau-lsp, selene, stylua, wally or lune.
 ---
 
 # roblox-scripting

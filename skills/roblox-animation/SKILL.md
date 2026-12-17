@@ -1,6 +1,6 @@
 ---
 name: roblox-animation
-description: Roblox character and object animation that reads at gameplay distance and layers cleanly. Use when posing, timing, keyframing, generating, scripting, layering, blending, looping or reviewing animations for Roblox rigs (weapon, combat, movement, companion, npc, procedural), when a clip has to be previewed or published, or when motion looks stiff, floaty or robotic, slides its feet, pops on loop, or never plays.
+description: Roblox animation. Use when making, scripting, blending, previewing, publishing or reviewing clips for rigs or objects, or when motion looks stiff, slides, pops or never plays.
 ---
 
 # roblox-animation

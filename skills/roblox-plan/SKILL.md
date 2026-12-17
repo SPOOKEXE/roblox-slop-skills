@@ -1,6 +1,6 @@
 ---
 name: roblox-plan
-description: Plan a Roblox game, system or map before it is built. Use when starting any Roblox feature, when the user gives a design reference (an image, a game, a named asset, a style) to expand into a reference sheet, when no art style is fixed yet, or when an idea must be grilled into decisions, a style brief and a dependency graph of solvable pieces.
+description: Plan a Roblox game, system or map before building. Use when starting a feature, expanding a design reference, fixing an art style, or turning an idea into decisions and pieces.
 ---
 
 # roblox-plan

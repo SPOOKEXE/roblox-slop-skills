@@ -1,6 +1,6 @@
 ---
 name: roblox-new-content-explore
-description: New content ideas for a Roblox game (features, items, zones, enemies, bosses, modes, events, quests, cosmetics, mechanics), researched, fit-checked against its theme and loop, and written as idea cards with a cheap kill test. Use when the user asks for ideas, what to add next, an update or content drop, or a new mechanic, or when a game has a retention gap, a progression stall or a content drought.
+description: Researched new content ideas for a Roblox game. Use when asked for ideas, what to add next, an update or a new mechanic, or when retention or progression stalls.
 ---
 
 # roblox-new-content-explore
