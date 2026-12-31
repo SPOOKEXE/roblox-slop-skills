@@ -80,12 +80,20 @@ Results:
 ![Dragon Head View](demos/head.png)
 ![Dragon Full Body View 1](demos/hero.png)
 ![Dragon Full Body View 2](demos/MagmaDragon/rendered.png)
-![Dragon Wings Check View](demos/wings_check.jpg)
 
-`when i say animations, i mean rig the dragon and animate it. i want to import the dragon to roblox and use it in-game.`
+## DEMOS (Opus 5.6 High)
 
-![Dragon Files View](demos/Screenshot_20261212_172440.png)
-![Dragon Import View](demos/Screenshot_20261212_172426.png)
+### SKILLS + DESCRIPTIVE PROMPT (68 minutes)
+
+`$start-anything Using blender, can you create a fire dragon (magma-theme) that has multiple eyes (like one eyeball but multiple eyes in it), has a huge wingspan, texture it, make it look epic like a real rpg thing. <REFIMAGE1> <REFIMAGE2>`
+
+<img src="demos/image.png" width=200px><img src="demos/image2.png" width=208px>
+
+Results:
+
+![Dragon Full Body View](demos/MagmaDragonOpus56/hero.png)
+
+<img src="demos/MagmaDragonOpus56/portrait.png" alt="Dragon Head View" width=50%><img src="demos/MagmaDragonOpus56/back.png" alt="Dragon Back View" width=50%>
 
 ## Conversation Evidence (T3 Code)
 
